@@ -49,3 +49,6 @@ desktop.ini
 # Git cannot ignore files by size. Any file over 50 MB must be listed here by
 # name (or kept out of the repository and re-created by a download script).
 # The large raw data file will be added here when it is downloaded.
+# State bacteria file (~400 MB): too large for GitHub. Re-download from the publisher;
+# see documentation/data_provenance.md.
+data/raw/safetoswim_geomeans_2020-present.csv

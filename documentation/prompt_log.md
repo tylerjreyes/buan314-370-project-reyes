@@ -13,3 +13,4 @@
 | 2026-11-18 | Pasted the course CLAUDE.md rules text (with "[R | ]" left in) | Confirmed CLAUDE.md already saved with the same rules and Language set to R; no change made | none |
 | 2026-11-18 | Prompt 3.2 (Connect the folder to GitHub), username tylerjreyes | Checked for files over 50 MB (none); put folder under Git; first commit 9539edd; I published it as a public repo with GitHub Desktop; confirmed GitHub main = 9539edd | .git (new), documentation/prompt_log.md |
 | 2026-11-18 | Prompt 1.4 (Critique my wording), three drafts of my statements | Listed problems only; counts fell from 5/6/7 to 1/2/3 to 0/0/1; saved my third draft verbatim to proposal.md | documentation/proposal.md, documentation/prompt_log.md |
+| 2026-11-30 | "how do I download them into github or whatever the directions want" | Explained: download to the Mac folder, not GitHub; added the 400 MB state CSV to .gitignore so it is never committed | .gitignore, documentation/prompt_log.md |
