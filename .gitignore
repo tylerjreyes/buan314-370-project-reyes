@@ -51,4 +51,4 @@ desktop.ini
 # The large raw data file will be added here when it is downloaded.
 # State bacteria file (~400 MB): too large for GitHub. Re-download from the publisher;
 # see documentation/data_provenance.md.
-data/raw/safetoswim_geomeans_2020-present.csv
+data/raw/safetoswim_geomeans_*.csv
