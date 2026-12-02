@@ -1,6 +1,6 @@
 # Wrangling log
 
-_Rewritten by scripts/03_clean_data.R on 2026-12-02 14:47 PST. Steps follow documentation/cleaning_plan.md (all option (a), approved 2026-12-02)._
+_Rewritten by scripts/03_clean_data.R on 2026-12-02 14:57 PST. Steps follow documentation/cleaning_plan.md (all option (a), approved 2026-12-02)._
 
 | Step | What changed | Why | Rows before | Rows after | Script |
 |---|---|---|---|---|---|
@@ -18,7 +18,7 @@ _Rewritten by scripts/03_clean_data.R on 2026-12-02 14:47 PST. Steps follow docu
 | 12 | Joined airport rainfall by sample date (many samples to one day); added rain_same_day_in, rain_prev_1d_in, rain_prev_3d_in, days_since_rain, within_72h_of_rain; 0 samples without a rainfall match | Rain is a driver in all three problem statements | 14,643 | 14,643 | 03_clean_data.R |
 | 13 | Added month (Jan to Dec, ordered) and wet_season (1 = October to April) | Season as a driver | 14,643 | 14,643 | 03_clean_data.R |
 | 14 | Added south_bay = 1 for all IB- stations plus EH-010, EH-030, EH-050, EH-060 (14 stations, 9318 rows) | South Bay shoreline, Mexico border to Coronado, as defined in the problem statements | 14,643 | 14,643 | 03_clean_data.R |
-| 15 | Not yet done: data/lookup/station_lookup.csv does not exist; beach_name set to station_name for now. Template written to data/lookup/station_lookup_TEMPLATE.csv | Waiting for Tyler's place names | 14,643 | 14,643 | 03_clean_data.R |
-| 16 | Not yet done: outlet_nearby left blank (missing) for all rows until the lookup is filled in | Waiting for Tyler's outlet assignments | 14,643 | 14,643 | 03_clean_data.R |
+| 15 | Added beach_name from data/lookup/station_lookup.csv (3297 rows got a supplied place name) | Readable beach names; 13 stations had only a code | 14,643 | 14,643 | 03_clean_data.R |
+| 16 | Added outlet_nearby (1 = near a river, lagoon or storm-drain mouth) from the lookup: 1989 rows yes, 12654 no, 0 not yet assigned | Named in all three problem statements; assigned by Tyler from County records | 14,643 | 14,643 | 03_clean_data.R |
 | 17 | Kept all rows although DataQuality is 'Unknown data quality' for every row (column not carried forward) | Not reviewed by the state, not failed; stated as a limitation | 14,643 | 14,643 | 03_clean_data.R |
 | 18 | Kept the largest rain day unchanged (2.73 in on 2024-01-22) | Matches a known storm; plausible | 14,643 | 14,643 | 03_clean_data.R |
