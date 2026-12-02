@@ -1,0 +1,79 @@
+station_code,place_name,place_name_source,outlet_nearby,outlet_basis
+EH-010,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-030,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-050,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-060,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-070,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-080,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-090,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-120,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-160,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-211,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-250,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-254,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-260,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-280,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-300,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-305,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-320,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-330,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-340,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-360,,,yes,County site name: 15th St. Near Outlet
+EH-380,,,yes,County site name: San Dieguito River Outlet
+EH-395,"Del Mar, north of San Dieguito River outlet",from coordinates; not on County list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-410,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-440,,,yes,County site name: Batiquitos Lagoon Outlet
+EH-460,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-470,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-475,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-480,,,yes,County site name: Buena Vista Lagoon Outlet
+EH-510,,,yes,County site name: Church's San Onofre Creek
+EH-520,,,yes,County site name: Trestles San Mateo Creek
+EH-574,La Jolla Shores area,from coordinates; not on County list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-575,"South San Diego Bay, Silver Strand bayside",from coordinates; not on County list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+EH-576,"South San Diego Bay, Silver Strand bayside",from coordinates; not on County list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+FM-010,,,yes,County site name: San Diego River Outlet - Dog Beach
+FM-030,,,yes,County site name: Tourmaline Drain Outlet
+FM-050,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+FM-070,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+FM-080,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+FM-100,,,yes,County site name: Los Peñasquitos Lagoon
+IB-010,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+IB-020,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+IB-030,,,yes,County site name: Tijuana Estuary mouth
+IB-050,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+IB-060,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+IB-068,Silver Strand - Guard Shack,County Samples Report site list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+IB-069,Silver Strand (between Guard Shack and N End),from coordinates; not on County list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+IB-070,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+IB-079,Avenida Lunar (Coronado),County Samples Report site list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+IB-080,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-015,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-041,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-045,Mission Bay (northeast shore),from coordinates; not on County list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-046,Mission Bay (northeast shore),from coordinates; not on County list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-047,Mission Bay (northeast shore),from coordinates; not on County list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-053,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-070,,,yes,County site name: Swim Area - 1st Drain East
+MB-080,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-085,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-100,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-115,South Mission Beach Jetty,County Samples Report site list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-120,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-131,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-170,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-203,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-205,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-223,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+MB-226,Mission Point Park,County Samples Report site list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+OC-022,,,yes,County site name: Loma Alta Creek Outlet
+OC-050,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+OC-080,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+OC-090,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+OC-100,,,yes,County site name: San Luis Rey River Outlet
+OC-110,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+PL-120,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+SE-050,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+SE-060,,,yes,County site name: San Elijo Lagoon Outlet
+SE-070,,,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"
+SI-010,1000 ft South of Scripps Pier,County Samples Report site list,no,"County site name does not name an outlet, river, lagoon, creek or drain (or site not on County list)"

@@ -29,3 +29,12 @@ Two sources are used. **A** = State Water Board bacteria results (and their data
 1. ~~A, file-level "last updated" date~~ Settled: Nov 26, 2026 (data.ca.gov resource page, checked by Tyler 2026-11-30).
 2. ~~A, publisher's preferred citation~~ Settled: no preferred citation on the page; author listed as California State Water Resources Control Board (checked by Tyler 2026-11-30).
 3. **A license terms:** settled: Water Boards Conditions of Use, Ownership section (public domain in general; caveats noted above). **B license terms:** settled as a checked finding: no explicit terms found; NCEI Privacy Policy read 2026-11-30 (see License field). No fields remain UNVERIFIED.
+
+## Hand-made lookup table
+
+| Field | Value | Supporting source |
+|---|---|---|
+| File | data/lookup/station_lookup.csv (78 stations) | data/lookup/README.md |
+| What it adds | place_name for 13 code-only stations; outlet_nearby (yes/no) for all 78 | Approved by Tyler 2026-12-02 (cleaning plan steps 15 and 16) |
+| Source | County of San Diego Beach & Bay Water Quality Program, Samples Report site list ("Name (Station ID)"), accessed 2026-12-02 | https://cosdapps.sandiegocounty.gov/sdbeachinfo/SamplesReport |
+| Known limits | 8 of the 13 code-only stations are not on the County's current list and were named from their coordinates; "near an outlet" follows the County's site names, not a measured distance | data/lookup/station_lookup.csv, columns place_name_source and outlet_basis |
