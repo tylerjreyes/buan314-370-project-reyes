@@ -52,3 +52,6 @@ desktop.ini
 # State bacteria file (~400 MB): too large for GitHub. Re-download from the publisher;
 # see documentation/data_provenance.md.
 data/raw/safetoswim_geomeans_*.csv
+
+# RStudio project and session files
+.RDataTmp
