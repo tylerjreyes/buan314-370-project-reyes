@@ -12,9 +12,9 @@ PAL <- list(
   area = c("South Bay shoreline" = "#D55E00",   # vermillion
            "Rest of county"      = "#0072B2"),  # blue
   outlet = c("At an outlet"      = "#009E73",   # bluish green
-             "Not at an outlet"  = "#999999"),  # grey
+             "Not at an outlet"  = "#C8C8C8"),  # light grey (lighter than the green so it still differs in color-blind vision)
   window72 = c("Within 72 h of rain" = "#E69F00",  # orange
-               "Outside 72 h"        = "#999999"), # grey
+               "Outside 72 h"        = "#C8C8C8"), # light grey
   exceeds = c("Above 1,413"       = "#CC79A7",  # reddish purple
               "At or below 1,413" = "#56B4E9"), # sky blue
   # Ordered categories get one hue from dark (just after rain) to light (long dry)
@@ -66,7 +66,7 @@ style_check <- function() {
   sw$variable <- factor(sw$variable, levels = names(PAL))
   p <- ggplot(sw, aes(i, variable)) +
     geom_tile(aes(fill = hex), width = 0.95, height = 0.8, color = "white") +
-    geom_text(aes(label = category), size = 2.4, color = ifelse(sw$hex %in% c("#999999", "#9ECAE1", "#E69F00", "#56B4E9"), "black", "white")) +
+    geom_text(aes(label = category), size = 1.9, color = ifelse(sw$hex %in% c("#C8C8C8", "#9ECAE1", "#E69F00", "#56B4E9"), "black", "white")) +
     scale_fill_identity() + scale_y_discrete(limits = rev(levels(sw$variable))) +
     labs(title = "Every category has one fixed color", x = NULL, y = NULL,
          caption = "Okabe-Ito colors; days since rain uses one hue from dark to light.") +

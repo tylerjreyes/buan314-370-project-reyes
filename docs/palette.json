@@ -1,0 +1,8 @@
+{
+  "area": {"South Bay shoreline": "#D55E00", "Rest of county": "#0072B2"},
+  "outlet": {"At an outlet": "#009E73", "Not at an outlet": "#999999"},
+  "window72": {"Within 72 h of rain": "#E69F00", "Outside 72 h": "#999999"},
+  "exceeds": {"Above 1,413": "#CC79A7", "At or below 1,413": "#56B4E9"},
+  "days_band": {"0 (rain that day)": "#08306B", "1": "#1D457B", "2": "#325C8C", "3": "#48719D", "4-7": "#5D88AE", "8-14": "#739DBF", "15-30": "#88B3D0", "31+": "#9ECAE1"}
+,  "standard_line": "#333333"
+}
