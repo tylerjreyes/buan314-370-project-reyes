@@ -55,6 +55,9 @@ Dropping Figures 2 and 4 would leave four figures; the course requires six, so t
 
 ## Tyler's decisions
 
-| Problem | Fix? |
+| Choice | Decision (2026-12-07) |
 |---|---|
-| | |
+| A. Figure 8: points without lines, plus a panel of points above own dry level | Yes |
+| B. Figure 11: 10 worst and 10 best with sample counts; new title; full list to the HTML report | Yes |
+| C. Heat map: project style, drop result-derived variables, lower triangle only | Yes (new file fig13_correlation_heatmap) |
+| D. Figures 2 and 4 | D2: replaced by Figure 7 (outlets) and Figure 10 (month); old images moved to scratch/retired_figures |
