@@ -1,84 +1,61 @@
 station_code,beach_name,area,samples,above,share,label
-IB-020,"IB-020-Border Field State Park, San Diego",South Bay shoreline,111,109,98.2,"Border Field State Park
-(IB-020)"
-IB-030,"IB-030-Tijuana Slough National Wildlife Refuge, San Diego",South Bay shoreline,125,120,96,"Tijuana Slough National
-Wildlife Refuge (IB-030)"
-IB-010,"IB-010-Border Field State Park, San Diego",South Bay shoreline,111,105,94.6,"Border Field State Park
-(IB-010)"
-IB-050,"IB-050-Imperial Beach municipal beach, other, San Diego",South Bay shoreline,1014,957,94.4,"Imperial Beach municipal
-beach, other (IB-050)"
-EH-010,"EH-010-Imperial Beach municipal beach, other, San Diego",South Bay shoreline,1060,996,94,"Imperial Beach municipal
-beach, other (EH-010)"
-EH-030,"EH-030-Imperial Beach pier area, San Diego",South Bay shoreline,1162,1087,93.5,"Imperial Beach pier area
-(EH-030)"
+IB-020,"IB-020-Border Field State Park, San Diego",South Bay shoreline,111,109,98.2,Border Field State Park (IB-020)
+IB-030,"IB-030-Tijuana Slough National Wildlife Refuge, San Diego",South Bay shoreline,125,120,96,"Tijuana Slough National Wildlife
+Refuge (IB-030)"
+IB-010,"IB-010-Border Field State Park, San Diego",South Bay shoreline,111,105,94.6,Border Field State Park (IB-010)
+IB-050,"IB-050-Imperial Beach municipal beach, other, San Diego",South Bay shoreline,1014,957,94.4,"Imperial Beach municipal beach, other
+(IB-050)"
+EH-010,"EH-010-Imperial Beach municipal beach, other, San Diego",South Bay shoreline,1060,996,94,"Imperial Beach municipal beach, other
+(EH-010)"
+EH-030,"EH-030-Imperial Beach pier area, San Diego",South Bay shoreline,1162,1087,93.5,Imperial Beach pier area (EH-030)
 IB-060,"IB-060-north Imperial Beach, San Diego",South Bay shoreline,1082,972,89.8,north Imperial Beach (IB-060)
 IB-069,Silver Strand (between Guard Shack and N End),South Bay shoreline,581,442,76.1,Silver Strand (IB-069)
-IB-070,"IB-070-Silver Strand State Beach, San Diego",South Bay shoreline,583,426,73.1,"Silver Strand State Beach
-(IB-070)"
-IB-068,Silver Strand - Guard Shack,South Bay shoreline,1166,848,72.7,"Silver Strand - Guard Shack
-(IB-068)"
-EH-050,"EH-050-Coronado, Central beach, San Diego",South Bay shoreline,582,373,64.1,"Coronado, Central beach
-(EH-050)"
+IB-070,"IB-070-Silver Strand State Beach, San Diego",South Bay shoreline,583,426,73.1,Silver Strand State Beach (IB-070)
+IB-068,Silver Strand - Guard Shack,South Bay shoreline,1166,848,72.7,Silver Strand - Guard Shack (IB-068)
+EH-050,"EH-050-Coronado, Central beach, San Diego",South Bay shoreline,582,373,64.1,"Coronado, Central beach (EH-050)"
 EH-060,"EH-060-Coronado north beach, San Diego",South Bay shoreline,572,341,59.6,Coronado north beach (EH-060)
 IB-079,Avenida Lunar (Coronado),South Bay shoreline,1166,632,54.2,Avenida Lunar (IB-079)
 FM-070,"FM-070-La Jolla Cove, San Diego",Rest of county,200,99,49.5,La Jolla Cove (FM-070)
 FM-010,"FM-010-Dog Beach, O.B., San Diego",Rest of county,176,80,45.5,"Dog Beach, O.B. (FM-010)"
-MB-205,"MB-205-Mission Bay, Vacation Isle, San Diego",Rest of county,193,70,36.3,"Mission Bay, Vacation Isle
-(MB-205)"
-EH-070,"EH-070-San Diego Bay Coronado Cays, San Diego",Rest of county,196,70,35.7,"San Diego Bay Coronado Cays
-(EH-070)"
+MB-205,"MB-205-Mission Bay, Vacation Isle, San Diego",Rest of county,193,70,36.3,"Mission Bay, Vacation Isle (MB-205)"
+EH-070,"EH-070-San Diego Bay Coronado Cays, San Diego",Rest of county,196,70,35.7,San Diego Bay Coronado Cays (EH-070)
 MB-041,"MB-041-Mission Bay, San Diego",Rest of county,108,34,31.5,Mission Bay (MB-041)
 MB-131,"MB-131-Mission Bay, Sail Bay, San Diego",Rest of county,36,11,30.6,"Mission Bay, Sail Bay (MB-131)"
 MB-085,"MB-085-Mission Bay, San Diego",Rest of county,102,28,27.5,Mission Bay (MB-085)
-MB-170,"MB-170-Mission Bay, Mariners Basin, San Diego",Rest of county,69,19,27.5,"Mission Bay, Mariners Basin
-(MB-170)"
+MB-170,"MB-170-Mission Bay, Mariners Basin, San Diego",Rest of county,69,19,27.5,"Mission Bay, Mariners Basin (MB-170)"
 OC-100,"OC-100-Harbor Beach, San Diego",Rest of county,166,43,25.9,Harbor Beach (OC-100)
-MB-120,"MB-120-Mission Bay, Fanuel Park, San Diego",Rest of county,103,26,25.2,"Mission Bay, Fanuel Park
-(MB-120)"
-MB-080,"MB-080-Mission Bay, Campland On The Bay, San Diego",Rest of county,187,47,25.1,"Mission Bay, Campland On The
-Bay (MB-080)"
+MB-120,"MB-120-Mission Bay, Fanuel Park, San Diego",Rest of county,103,26,25.2,"Mission Bay, Fanuel Park (MB-120)"
+MB-080,"MB-080-Mission Bay, Campland On The Bay, San Diego",Rest of county,187,47,25.1,"Mission Bay, Campland On The Bay
+(MB-080)"
 SE-060,"SE-060-Cardiff State Beach, San Diego",Rest of county,174,41,23.6,Cardiff State Beach (SE-060)
-EH-080,"EH-080-San Diego Bay Glorietta Bay, San Diego",Rest of county,111,26,23.4,"San Diego Bay Glorietta Bay
-(EH-080)"
+EH-080,"EH-080-San Diego Bay Glorietta Bay, San Diego",Rest of county,111,26,23.4,San Diego Bay Glorietta Bay (EH-080)
 EH-211,"EH-211-San Diego Bay, San Diego",Rest of county,65,15,23.1,San Diego Bay (EH-211)
 MB-100,"MB-100-Mission Bay, San Diego",Rest of county,105,24,22.9,Mission Bay (MB-100)
-MB-053,"MB-053-Mission Bay, Leisure Lagoon, San Diego",Rest of county,101,23,22.8,"Mission Bay, Leisure Lagoon
-(MB-053)"
-EH-380,"EH-380-San Dieguito River Beach, San Diego",Rest of county,169,36,21.3,"San Dieguito River Beach
-(EH-380)"
-EH-120,"EH-120-San Diego Bay Chula Vista, San Diego",Rest of county,105,21,20,"San Diego Bay Chula Vista
-(EH-120)"
-FM-030,"FM-030-Tourmaline Surfing Park, San Diego",Rest of county,161,31,19.3,"Tourmaline Surfing Park
-(FM-030)"
-MB-223,"MB-223-Mission Bay, Ventura Cove, San Diego",Rest of county,102,18,17.6,"Mission Bay, Ventura Cove
-(MB-223)"
+MB-053,"MB-053-Mission Bay, Leisure Lagoon, San Diego",Rest of county,101,23,22.8,"Mission Bay, Leisure Lagoon (MB-053)"
+EH-380,"EH-380-San Dieguito River Beach, San Diego",Rest of county,169,36,21.3,San Dieguito River Beach (EH-380)
+EH-120,"EH-120-San Diego Bay Chula Vista, San Diego",Rest of county,105,21,20,San Diego Bay Chula Vista (EH-120)
+FM-030,"FM-030-Tourmaline Surfing Park, San Diego",Rest of county,161,31,19.3,Tourmaline Surfing Park (FM-030)
+MB-223,"MB-223-Mission Bay, Ventura Cove, San Diego",Rest of county,102,18,17.6,"Mission Bay, Ventura Cove (MB-223)"
 FM-080,"FM-080-La Jolla Shores Beach, San Diego",Rest of county,192,33,17.2,La Jolla Shores Beach (FM-080)
-MB-070,"MB-070-Mission Bay, De Anza Cove, San Diego",Rest of county,104,16,15.4,"Mission Bay, De Anza Cove
-(MB-070)"
+MB-070,"MB-070-Mission Bay, De Anza Cove, San Diego",Rest of county,104,16,15.4,"Mission Bay, De Anza Cove (MB-070)"
 EH-090,"EH-090-San Diego Bay, San Diego",Rest of county,180,22,12.2,San Diego Bay (EH-090)
 EH-510,"EH-510-USMC Camp Pendleton, San Diego",Rest of county,67,8,11.9,USMC Camp Pendleton (EH-510)
 OC-090,"OC-090-Oceanside Pier area, San Diego",Rest of county,59,7,11.9,Oceanside Pier area (OC-090)
-FM-100,"FM-100-Torrey Pines State Beach, San Diego",Rest of county,184,21,11.4,"Torrey Pines State Beach
-(FM-100)"
+FM-100,"FM-100-Torrey Pines State Beach, San Diego",Rest of county,184,21,11.4,Torrey Pines State Beach (FM-100)
 MB-226,Mission Point Park,Rest of county,149,15,10.1,Mission Point Park (MB-226)
 EH-480,"EH-480-Carlsbad City Beach, San Diego",Rest of county,155,15,9.7,Carlsbad City Beach (EH-480)
-MB-203,"MB-203-Mission Bay, Vacation Isle, San Diego",Rest of county,31,3,9.7,"Mission Bay, Vacation Isle
-(MB-203)"
-EH-440,"EH-440-South Carlsbad State Beach, San Diego",Rest of county,174,15,8.6,"South Carlsbad State Beach
-(EH-440)"
-EH-520,"EH-520-San Onofre State Beach, San Diego",Rest of county,65,5,7.7,"San Onofre State Beach
-(EH-520)"
+MB-203,"MB-203-Mission Bay, Vacation Isle, San Diego",Rest of county,31,3,9.7,"Mission Bay, Vacation Isle (MB-203)"
+EH-440,"EH-440-South Carlsbad State Beach, San Diego",Rest of county,174,15,8.6,South Carlsbad State Beach (EH-440)
+EH-520,"EH-520-San Onofre State Beach, San Diego",Rest of county,65,5,7.7,San Onofre State Beach (EH-520)
 OC-022,"OC-022-Buccaneer Beach, San Diego",Rest of county,94,7,7.4,Buccaneer Beach (OC-022)
 MB-015,"MB-015-Mission Bay, San Diego",Rest of county,95,6,6.3,Mission Bay (MB-015)
 EH-160,"EH-160-San Diego Bay, San Diego",Rest of county,32,2,6.2,San Diego Bay (EH-160)
 OC-080,"OC-080-Oceanside Pier area, San Diego",Rest of county,65,4,6.2,Oceanside Pier area (OC-080)
 EH-460,"EH-460-Carlsbad State Beach, San Diego",Rest of county,147,9,6.1,Carlsbad State Beach (EH-460)
-MB-115,South Mission Beach Jetty,Rest of county,168,10,6,"South Mission Beach Jetty
-(MB-115)"
+MB-115,South Mission Beach Jetty,Rest of county,168,10,6,South Mission Beach Jetty (MB-115)
 EH-410,"EH-410-Swami's Park, San Diego",Rest of county,175,8,4.6,Swami's Park (EH-410)
 OC-110,"OC-110-Harbor Beach, San Diego",Rest of county,173,8,4.6,Harbor Beach (OC-110)
-EH-360,"EH-360-Powerhouse Park 15th Street, San Diego",Rest of county,175,7,4,"Powerhouse Park 15th Street
-(EH-360)"
-EH-395,"Del Mar, north of San Dieguito River outlet",Rest of county,53,0,0,"Del Mar, north of San Dieguito
-River outlet (EH-395)"
+EH-360,"EH-360-Powerhouse Park 15th Street, San Diego",Rest of county,175,7,4,Powerhouse Park 15th Street (EH-360)
+EH-395,"Del Mar, north of San Dieguito River outlet",Rest of county,53,0,0,"Del Mar, north of San Dieguito River
+outlet (EH-395)"
 EH-475,"EH-475-Carlsbad City Beach, San Diego",Rest of county,53,0,0,Carlsbad City Beach (EH-475)

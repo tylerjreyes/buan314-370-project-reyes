@@ -40,4 +40,4 @@ Summary that updates: share above 1,413 and its sample count for the chosen area
 
 All six report figures are in the table (7, 8, 10, 11, 12, 13), three are interactive with a reason each (11, 8, 10), and the explorer has two controls, starting values and an updating summary.
 
-Prompt 7.4 (quick throwaway trials of each interaction) was skipped at Tyler's choice to save time; the reasons above stand in for it.
+Prompt 7.4 (quick throwaway trials of each interaction) has not been run; it can be done before building if Tyler wants to test an interaction first.
