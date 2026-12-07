@@ -45,7 +45,7 @@ theme_project <- function(base_size = 13) {
 }
 theme_set(theme_project())
 
-CAPTION_SOURCE <- "Source: State Water Resources Control Board (San Diego County ddPCR enterococcus, May 2022-Dec 2025); NOAA rainfall, San Diego International Airport."
+CAPTION_SOURCE <- "Source: State Water Resources Control Board (San Diego County ddPCR enterococcus, May 2022-Dec 2025);\nNOAA rainfall, San Diego International Airport."
 save_fig <- function(p, name, height = 4.5) {
   dir.create("output/figures", showWarnings = FALSE, recursive = TRUE)
   ggsave(file.path("output/figures", paste0(name, ".png")), p, width = 6.5, height = height, dpi = 300, bg = "white")
