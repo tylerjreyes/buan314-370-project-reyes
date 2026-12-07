@@ -126,7 +126,9 @@ p11 <- ggplot(t11, aes(share, label, color = area)) +
        x = "Above 1,413 copies/100 mL (%)", y = NULL,
        caption = paste0(CAPTION_SOURCE, "\n", sum(t11$samples) |> format(big.mark = ","), " samples at these 20 of the ", nrow(all11),
                         " beaches with 30+ samples; full list in the HTML report.")) +
-  theme(axis.text.y = element_text(size = 8, lineheight = 0.8), panel.grid.major.y = element_blank(), panel.spacing.y = unit(1, "lines"))
+  coord_cartesian(clip = "off") +
+  theme(axis.text.y = element_text(size = 8, lineheight = 0.8), panel.grid.major.y = element_blank(), panel.spacing.y = unit(1, "lines"),
+        plot.margin = margin(6, 45, 6, 6))
 save_fig(p11, "fig11_beaches_ranked", height = 8)
 show(t11 |> arrange(group, desc(share)) |> select(group, station_code, label, area, samples, above, share), "Figure 11: 10 worst and 10 best beaches",
      "x = share above 1,413 (numeric, %); y = beach (category, ordered by x); color = area (category, 2); panels = worst 10 / best 10; label = share and sample count")
