@@ -166,3 +166,107 @@ save(q12c, "q12c_samples_after_5_biggest_storms.csv", "Q12c Samples on each of t
 
 sink()
 cat("\nSaved", length(list.files("output/tables", pattern = "^q")), "tables in output/tables\n")
+
+# =====================================================================
+# Prompt 6.4: correlation matrix of every numeric variable (including the
+# yes-or-no target and every other 0/1 variable), saved as a table and a heat map.
+# =====================================================================
+suppressPackageStartupMessages(library(ggplot2))
+sink("scratch/06_correlation_report.txt", split = TRUE)
+
+# Codebook labels (short forms for the heat map). 0/1 coding is in documentation/codebook.md.
+corr_vars <- c(
+  log10_bacteria      = "Bacteria, log10 (numeric target)",
+  exceeds_1413        = "Above 1,413 (1 = yes; yes/no target)",
+  result_copies_100ml = "Bacteria (copies/100 mL)",
+  rain_same_day_in    = "Rain on sample day (in)",
+  rain_prev_1d_in     = "Rain day before (in)",
+  rain_prev_3d_in     = "Rain in previous 3 days (in)",
+  days_since_rain     = "Days since 0.2 in of rain",
+  within_72h_of_rain  = "Within 72 h of rain (1 = yes)",
+  wet_season          = "Wet season Oct-Apr (1 = yes)",
+  south_bay           = "South Bay shoreline (1 = yes)",
+  outlet_nearby       = "At an outlet (1 = yes)",
+  latitude            = "Latitude (degrees N)",
+  longitude           = "Longitude (degrees)",
+  below_limit         = "Below test limit (1 = yes)",
+  above_limit         = "Capped at upper limit (1 = yes)")
+
+cm_data <- d[, names(corr_vars)]
+rows_used <- sum(complete.cases(cm_data))
+cm <- cor(cm_data)
+cm_tab <- as.data.frame(round(cm, 2))
+cm_tab <- cbind(Variable = unname(corr_vars[rownames(cm_tab)]), cm_tab)
+names(cm_tab)[-1] <- unname(corr_vars[names(cm_tab)[-1]])
+write_csv(cm_tab, "output/tables/q13_correlation_matrix.csv")
+cat("========== Correlation matrix ->", "q13_correlation_matrix.csv ==========\n")
+cat("Rows used:", rows_used, "of", nrow(d), "(no missing values)\n")
+print(cm_tab, row.names = FALSE)
+
+# Pairs with |r| >= 0.2, strongest first
+pairs <- which(upper.tri(cm), arr.ind = TRUE)
+pair_tab <- tibble(
+  `Variable 1` = unname(corr_vars[rownames(cm)[pairs[, 1]]]),
+  `Variable 2` = unname(corr_vars[colnames(cm)[pairs[, 2]]]),
+  Correlation  = round(cm[pairs], 2)) |>
+  filter(abs(Correlation) >= 0.2) |>
+  arrange(desc(abs(Correlation))) |>
+  mutate(`Rows used` = rows_used)
+write_csv(pair_tab, "output/tables/q13b_correlation_pairs_0.2_or_more.csv")
+cat("\n========== Pairs with correlation of 0.2 or more in absolute value ->", "q13b_correlation_pairs_0.2_or_more.csv ==========\n")
+print(as.data.frame(pair_tab), row.names = FALSE)
+
+# Heat map: value in every cell, color scale centered on zero
+lv <- unname(corr_vars)
+hm <- as.data.frame(as.table(cm)) |>
+  mutate(Var1 = factor(corr_vars[as.character(Var1)], levels = rev(lv)),
+         Var2 = factor(corr_vars[as.character(Var2)], levels = lv))
+p <- ggplot(hm, aes(Var2, Var1, fill = Freq)) +
+  geom_tile(color = "white") +
+  geom_text(aes(label = sprintf("%.2f", Freq)), size = 2.6) +
+  scale_fill_gradient2(low = "#2166AC", mid = "#FFFFFF", high = "#B2182B", midpoint = 0, limits = c(-1, 1),
+                       name = "Correlation") +
+  labs(title = "Location on the coast relates to bacteria far more than rain does",
+       x = NULL, y = NULL,
+       caption = paste0("Source: State Water Resources Control Board (San Diego County, ddPCR enterococcus, May 2022-Dec 2025) ",
+                        "and NOAA rainfall at San Diego International Airport.\n", format(rows_used, big.mark = ","), " water samples.")) +
+  theme_minimal(base_size = 10) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1), panel.grid = element_blank(),
+        plot.title.position = "plot", plot.caption = element_text(hjust = 0, size = 7))
+dir.create("output/figures", showWarnings = FALSE, recursive = TRUE)
+ggsave("output/figures/fig_correlation_heatmap.png", p, width = 9, height = 7.5, dpi = 200, bg = "white")
+ggsave("output/figures/fig_correlation_heatmap.pdf", p, width = 9, height = 7.5, bg = "white")
+cat("\nHeat map saved: output/figures/fig_correlation_heatmap.png and .pdf\n")
+
+# Verify: compare with the Prompt 2.3 screen (all beaches, scripts/00_screen_correlation.R,
+# values copied from scratch/00_correlation_report.txt on 2026-11-30)
+screen <- tribble(
+  ~v1,              ~v2,                  ~r_screen,
+  "log10_bacteria", "exceeds_1413",        0.77,
+  "log10_bacteria", "rain_same_day_in",    0.04,
+  "log10_bacteria", "rain_prev_1d_in",     0.03,
+  "log10_bacteria", "rain_prev_3d_in",     0.04,
+  "log10_bacteria", "days_since_rain",    -0.09,
+  "log10_bacteria", "within_72h_of_rain",  0.05,
+  "log10_bacteria", "wet_season",         -0.01,
+  "log10_bacteria", "latitude",           -0.56,
+  "log10_bacteria", "south_bay",           0.60,
+  "exceeds_1413",   "rain_same_day_in",    0.03,
+  "exceeds_1413",   "rain_prev_1d_in",     0.03,
+  "exceeds_1413",   "rain_prev_3d_in",     0.04,
+  "exceeds_1413",   "days_since_rain",    -0.08,
+  "exceeds_1413",   "within_72h_of_rain",  0.05,
+  "exceeds_1413",   "wet_season",          0.04,
+  "exceeds_1413",   "latitude",           -0.54,
+  "exceeds_1413",   "south_bay",           0.59,
+  "result_copies_100ml", "log10_bacteria", 0.52,
+  "result_copies_100ml", "exceeds_1413",   0.20)
+cmp <- screen |> mutate(`Variable 1` = unname(corr_vars[v1]), `Variable 2` = unname(corr_vars[v2]),
+                        `Prompt 2.3 screen` = r_screen, `Cleaned data` = round(cm[cbind(v1, v2)], 2),
+                        Change = round(`Cleaned data` - `Prompt 2.3 screen`, 2),
+                        `Changed by more than 0.05` = ifelse(abs(Change) > 0.05, "yes", "")) |>
+  select(`Variable 1`, `Variable 2`, `Prompt 2.3 screen`, `Cleaned data`, Change, `Changed by more than 0.05`)
+write_csv(cmp, "output/tables/q13c_compare_with_screen.csv")
+cat("\n========== Comparison with the Prompt 2.3 screen -> q13c_compare_with_screen.csv ==========\n")
+print(as.data.frame(cmp), row.names = FALSE)
+sink()

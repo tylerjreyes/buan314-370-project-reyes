@@ -1,0 +1,29 @@
+Variable 1,Variable 2,Correlation,Rows used
+Latitude (degrees N),Longitude (degrees),-0.97,14643
+"Bacteria, log10 (numeric target)","Above 1,413 (1 = yes; yes/no target)",0.77,14643
+South Bay shoreline (1 = yes),Latitude (degrees N),-0.76,14643
+South Bay shoreline (1 = yes),Longitude (degrees),0.75,14643
+Rain on sample day (in),Within 72 h of rain (1 = yes),0.68,14643
+"Bacteria, log10 (numeric target)",South Bay shoreline (1 = yes),0.6,14643
+"Above 1,413 (1 = yes; yes/no target)",South Bay shoreline (1 = yes),0.59,14643
+At an outlet (1 = yes),Latitude (degrees N),0.58,14643
+"Bacteria, log10 (numeric target)",Latitude (degrees N),-0.56,14643
+"Bacteria, log10 (numeric target)",Longitude (degrees),0.55,14643
+At an outlet (1 = yes),Longitude (degrees),-0.55,14643
+"Above 1,413 (1 = yes; yes/no target)",Latitude (degrees N),-0.54,14643
+"Bacteria, log10 (numeric target)",Bacteria (copies/100 mL),0.52,14643
+Rain in previous 3 days (in),Within 72 h of rain (1 = yes),0.52,14643
+"Above 1,413 (1 = yes; yes/no target)",Longitude (degrees),0.52,14643
+Bacteria (copies/100 mL),Capped at upper limit (1 = yes),0.52,14643
+South Bay shoreline (1 = yes),At an outlet (1 = yes),-0.47,14643
+"Bacteria, log10 (numeric target)",Below test limit (1 = yes),-0.44,14643
+"Above 1,413 (1 = yes; yes/no target)",Below test limit (1 = yes),-0.41,14643
+Latitude (degrees N),Below test limit (1 = yes),0.4,14643
+Rain day before (in),Rain in previous 3 days (in),0.39,14643
+South Bay shoreline (1 = yes),Below test limit (1 = yes),-0.37,14643
+Longitude (degrees),Below test limit (1 = yes),-0.37,14643
+"Bacteria, log10 (numeric target)",At an outlet (1 = yes),-0.28,14643
+"Above 1,413 (1 = yes; yes/no target)",At an outlet (1 = yes),-0.28,14643
+At an outlet (1 = yes),Below test limit (1 = yes),0.23,14643
+Rain day before (in),Within 72 h of rain (1 = yes),0.22,14643
+"Above 1,413 (1 = yes; yes/no target)",Bacteria (copies/100 mL),0.2,14643
