@@ -20,3 +20,7 @@ Data: data/processed/beach_samples_clean.csv (14,643 samples). Variable names ar
 | 12 | Where are the unusual values and gaps, and do they change the answers? | below_limit, above_limit, result_copies_100ml, days_since_rain, sample_date | Where below-limit and capped results fall (by group); medians with and without them; samples per day in the week after each 0.2-inch rain compared with dry weeks | Table; samples-per-day chart around storms | "compare bacteria levels"; "days since rainfall" (sampling after rain) | they dont test when it matters most for this project: 0.5 and 0.7 samples per day on days 1 and 2 after rain vs 12.3 in dry weather, with no samples for at least 3 days after each of the 5 wettest days. Leaving out below-limit and capped results moves the share above 1,413 from 18.7% to 25.6% (rest of county) and 79.5% to 81.4% (South Bay). |
 
 The correlation matrix and heat map (Prompt 6.4) are separate from these sub-questions.
+
+## Findings chosen for figures (Tyler, 2026-12-07)
+
+Sub-questions **2, 4, 5, 8 and 11**, plus the correlation heat map (Prompt 6.4): six figures in all.
