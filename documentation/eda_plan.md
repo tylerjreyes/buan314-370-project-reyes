@@ -23,4 +23,4 @@ The correlation matrix and heat map (Prompt 6.4) are separate from these sub-que
 
 ## Findings chosen for figures (Tyler, 2026-12-07)
 
-Sub-questions **2, 4, 5, 8 and 11**, plus the correlation heat map (Prompt 6.4): six figures in all.
+Sub-questions **2, 4, 8, 11 and 12**, plus the correlation heat map (Prompt 6.4): six figures in all. (Changed the same day: #5 dropped because it repeats #4 split at day 3; #12, the sampling gap after rain, added.)
