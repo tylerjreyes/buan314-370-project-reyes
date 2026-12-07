@@ -1,0 +1,9 @@
+Days since 0.2 in of rain,Samples (n),"Above 1,413 (n)","Share above 1,413 (%)",Median enterococcus (copies/100 mL),Median log10 bacteria,Fewer than 30 samples
+0 (rain that day),273,186,68.1,4587,3.66,
+1,20,17,85,2876.5,3.46,yes
+2,21,17,81,4392,3.64,yes
+3,119,87,73.1,6458,3.81,
+4-7,1064,709,66.6,3723,3.57,
+8-14,1493,970,65,3107,3.49,
+15-30,1953,1115,57.1,2055,3.31,
+31+,9700,5305,54.7,1852,3.27,

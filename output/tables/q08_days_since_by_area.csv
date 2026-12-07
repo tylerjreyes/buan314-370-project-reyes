@@ -1,0 +1,17 @@
+South Bay shoreline,Days since 0.2 in of rain,Samples (n),"Above 1,413 (n)","Share above 1,413 (%)",Median enterococcus (copies/100 mL),Median log10 bacteria,Fewer than 30 samples
+Rest of county,0 (rain that day),93,26,28,476,2.68,
+Rest of county,1,8,5,62.5,1810.5,3.25,yes
+Rest of county,2,10,7,70,4820.5,3.68,yes
+Rest of county,3,40,14,35,1136.5,3.06,
+Rest of county,4-7,377,102,27.1,671,2.83,
+Rest of county,8-14,535,153,28.6,668,2.83,
+Rest of county,15-30,692,122,17.6,475.5,2.68,
+Rest of county,31+,3570,568,15.9,386,2.59,
+South Bay shoreline,0 (rain that day),180,160,88.9,16140.5,4.21,
+South Bay shoreline,1,12,12,100,13514.5,4.13,yes
+South Bay shoreline,2,11,10,90.9,4392,3.64,yes
+South Bay shoreline,3,79,73,92.4,24665,4.39,
+South Bay shoreline,4-7,687,607,88.4,12697,4.1,
+South Bay shoreline,8-14,958,817,85.3,7818.5,3.89,
+South Bay shoreline,15-30,1261,993,78.7,5865,3.77,
+South Bay shoreline,31+,6130,4737,77.3,6715.5,3.83,

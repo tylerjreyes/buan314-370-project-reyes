@@ -1,0 +1,9 @@
+Days since 0.2 in of rain,Calendar days (n),Days with no samples (n),Average samples per day
+0 (rain that day),54,29,5.1
+1,38,33,0.5
+2,32,28,0.7
+3,32,20,3.7
+4-7,97,9,11
+8-14,128,5,11.7
+15-30,167,3,11.7
+31+,789,15,12.3

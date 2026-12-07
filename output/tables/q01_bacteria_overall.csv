@@ -1,0 +1,12 @@
+Measure,Enterococcus (copies/100 mL)
+Samples (n),14643
+Minimum,0
+First quartile,553
+Median,2165
+Mean,59584
+Third quartile,15668
+Maximum,4000000
+"Above 1,413 (n)",8406
+"Share above 1,413 (%)",57.4
+"Below the test's limit, '375 or less' (n)",1639
+Capped at the upper limit (n),21

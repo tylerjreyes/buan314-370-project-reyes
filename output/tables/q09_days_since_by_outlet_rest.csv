@@ -1,0 +1,17 @@
+At an outlet,Days since 0.2 in of rain,Samples (n),"Above 1,413 (n)","Share above 1,413 (%)",Median enterococcus (copies/100 mL),Median log10 bacteria,Fewer than 30 samples
+Not at an outlet,0 (rain that day),40,13,32.5,822,2.91,
+Not at an outlet,1,7,4,57.1,1456,3.16,yes
+Not at an outlet,2,3,1,33.3,1028,3.01,yes
+Not at an outlet,3,20,9,45,1288,3.11,yes
+Not at an outlet,4-7,216,61,28.2,768,2.89,
+Not at an outlet,8-14,321,93,29,680,2.83,
+Not at an outlet,15-30,441,91,20.6,515,2.71,
+Not at an outlet,31+,2413,400,16.6,430,2.63,
+At an outlet,0 (rain that day),53,13,24.5,387,2.59,
+At an outlet,1,1,1,100,3053,3.48,yes
+At an outlet,2,7,6,85.7,6233,3.79,yes
+At an outlet,3,20,5,25,954,2.98,yes
+At an outlet,4-7,161,41,25.5,523,2.72,
+At an outlet,8-14,214,60,28,636.5,2.8,
+At an outlet,15-30,251,31,12.4,383,2.58,
+At an outlet,31+,1157,168,14.5,374,2.57,

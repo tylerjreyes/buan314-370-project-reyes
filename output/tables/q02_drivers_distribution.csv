@@ -1,0 +1,21 @@
+Variable,Level,Samples (n),Share of samples (%)
+Days since 0.2 in of rain,0 (rain that day),273,1.9
+Days since 0.2 in of rain,1,20,0.1
+Days since 0.2 in of rain,2,21,0.1
+Days since 0.2 in of rain,3,119,0.8
+Days since 0.2 in of rain,4-7,1064,7.3
+Days since 0.2 in of rain,8-14,1493,10.2
+Days since 0.2 in of rain,15-30,1953,13.3
+Days since 0.2 in of rain,31+,9700,66.2
+Rain in previous 3 days (in),none,12495,85.3
+Rain in previous 3 days (in),0.01-0.1,1707,11.7
+Rain in previous 3 days (in),0.11-0.5,407,2.8
+Rain in previous 3 days (in),over 0.5,34,0.2
+Within 72 h of rain,Outside 72 h,14210,97
+Within 72 h of rain,Within 72 h of rain,433,3
+South Bay shoreline,Rest of county,5325,36.4
+South Bay shoreline,South Bay shoreline,9318,63.6
+At an outlet,Not at an outlet,12654,86.4
+At an outlet,At an outlet,1989,13.6
+Season,Dry season (May-Sep),7461,51
+Season,Wet season (Oct-Apr),7182,49
