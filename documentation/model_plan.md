@@ -70,4 +70,6 @@ Note on c: days_since_rain is partly not known in the morning (273 samples with 
 
 Slopes hold the other four predictors fixed. 14,643 rows in both models.
 
-**Tyler's explanation for b, in his words (2026-12-09):** "the south bay effect from the tijuana sewege was too big thst the small runoff from outlets had no effect"
+**Tyler's first explanation for b, in his words (2026-12-09):** "the south bay effect from the tijuana sewege was too big thst the small runoff from outlets had no effect"
+
+**Tyler's revised explanation for b, in his words (2026-12-09):** "theres not enough outlet data directly after it rains for their to be a significant descreoency. most days teh outlets are not in effect because it wasnt raining": only 84 of 1,989 outlet samples (4.2%) were taken within 3 days of 0.2 in of rain. Outside the South Bay, within 3 days of rain, 25 of 81 outlet samples (30.9%) and 27 of 70 other samples (38.6%) were above 1,413; both groups are small.
