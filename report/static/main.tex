@@ -1,0 +1,55 @@
+% main.tex -- static report for the San Diego County beach-program manager
+% Compiles with pdfLaTeX on Overleaf (the default compiler). Main file at the top level.
+% Standing rules (Part 10 and the Overleaf quick guide):
+%  - One file per section in sections/; the words are Tyler's, from report/draft/report_draft.md.
+%  - Figures (figures/) and tables (tables/) are copied or generated from output/ by the scripts;
+%    no number is typed by hand. Numbers used in sentences come from tables/numbers.tex.
+%  - All mathematics in math mode; display equations numbered; every figure, table and section labelled.
+%  - Citations author-year from references.bib only. No code listings.
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}               % text and math fonts match
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{caption}
+\usepackage{float}
+\usepackage[authoryear,round]{natbib}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\graphicspath{{figures/}}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+% Comments for Tyler (unclear wording is marked, never rewritten)
+\newcommand{\tylernote}[1]{\textcolor{red}{[Note for Tyler: #1]}}
+
+\IfFileExists{tables/numbers.tex}{\input{tables/numbers.tex}}{}
+
+\begin{document}
+\input{sections/00_title}
+\input{sections/00_executive_summary}
+\clearpage
+\tableofcontents
+\clearpage
+\input{sections/01_business_problem}
+\input{sections/02_data}
+\input{sections/03_preparing_data}
+\input{sections/04_exploratory_analysis}
+\input{sections/05_predictive_models}
+\input{sections/06_findings_recommendations}
+\input{sections/07_limitations}
+\input{sections/08_next_steps}
+\clearpage
+\bibliographystyle{plainnat}
+\nocite{swrcb_fib, menne_ghcnd}
+\bibliography{references}
+\clearpage
+\appendix
+\input{sections/09_appendix_a_codebook}
+\input{sections/10_appendix_b_wrangling_log}
+\input{sections/11_appendix_c_ai_use}
+\end{document}
