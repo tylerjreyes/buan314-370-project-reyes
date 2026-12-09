@@ -20,12 +20,13 @@ for (d in c("scratch", "data/processed", "output/tables", "output/figures", "doc
   dir.create(d, showWarnings = FALSE, recursive = TRUE)
 
 STEPS <- data.frame(
-  script = c("00_inspect_raw_data.R", "00_screen_correlation.R", "01_download_data.R",
+  # 01 runs first: in a fresh copy the 416 MB state file is not there until it downloads it
+  script = c("01_download_data.R", "00_inspect_raw_data.R", "00_screen_correlation.R",
              "02_audit_raw_data.R", "03_clean_data.R", "03b_validate_data.R",
              "04_build_codebook.R", "05_explore.R", "06_figure_style.R", "07_figures.R",
              "08_models.R", "08b_scenarios.R", "09_record_versions.R"),
-  what = c("Inspect the raw bacteria file", "Screen correlations (rain vs bacteria)",
-           "Download raw data (skips files already present)", "Audit the raw data",
+  what = c("Download raw data (skips files already present)", "Inspect the raw bacteria file",
+           "Screen correlations (rain vs bacteria)", "Audit the raw data",
            "Clean and join into the processed file", "Validate the processed data (33 tests)",
            "Build the codebook", "Exploration tables and correlation matrix",
            "Figure style, palette and color-vision check", "Report figures",

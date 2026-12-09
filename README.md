@@ -73,9 +73,9 @@ To restore the same versions, open `documentation/software_versions.txt` and pas
 
 | Order | Script | What it does | Reads | Writes | Packages |
 |---|---|---|---|---|---|
-| 1 | `00_inspect_raw_data.R` | Read-only first look at the raw state file | `data/raw/safetoswim_geomeans_2020-present.csv` | `scratch/00_inspect_report.txt` | readr, dplyr |
-| 2 | `00_screen_correlation.R` | Read-only correlation screen of rain vs bacteria (all beaches, South Bay, rest of county) | raw state file, raw NOAA file | `scratch/00_correlation_report.txt` | readr, dplyr |
-| 3 | `01_download_data.R` | Downloads raw files that are missing; records size, MD5 and download facts | the three source URLs | `data/raw/*`, `documentation/raw_checksums.csv`, Download record in `documentation/data_provenance.md` | readr |
+| 1 | `01_download_data.R` | Downloads raw files that are missing; records size, MD5 and download facts | the three source URLs | `data/raw/*`, `documentation/raw_checksums.csv`, Download record in `documentation/data_provenance.md` | readr |
+| 2 | `00_inspect_raw_data.R` | Read-only first look at the raw state file | `data/raw/safetoswim_geomeans_2020-present.csv` | `scratch/00_inspect_report.txt` | readr, dplyr |
+| 3 | `00_screen_correlation.R` | Read-only correlation screen of rain vs bacteria (all beaches, South Bay, rest of county) | raw state file, raw NOAA file | `scratch/00_correlation_report.txt` | readr, dplyr |
 | 4 | `02_audit_raw_data.R` | Audits the raw data before cleaning (report only) | raw state file, raw NOAA file | `documentation/data_audit.md` | readr, dplyr |
 | 5 | `03_clean_data.R` | Carries out the 18 approved cleaning steps, joins rainfall and the station lookup; stops if counts differ | raw files, `data/lookup/station_lookup.csv` | `data/processed/beach_samples_clean.csv`, `documentation/wrangling_log.md` | readr, dplyr |
 | 6 | `03b_validate_data.R` | 33 tests on the processed data; stops if any fails | processed file, wrangling log, raw state file | `output/tables/validation_results.csv` | readr, dplyr |
