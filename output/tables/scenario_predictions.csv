@@ -1,0 +1,4 @@
+case,south_bay,outlet_nearby,days_since_rain,rain_prev_3d_in,month,predicted_log10_bacteria,predicted_copies_per_100ml,predicted_probability_above_1413,range_check,similar_samples_in_data
+"1. Spring storm, regular beach",0,0,2,0.5,Apr,3.206,1605,0.416,all values inside the data range,5
+"2. Dry fall day, regular beach",0,0,30,0,Oct,2.56,362,0.11,all values inside the data range,40
+3. Summer day in the South Bay,1,0,112,0,Jul,3.973,9400,0.778,all values inside the data range,607
