@@ -50,7 +50,7 @@ To restore the same versions, open `documentation/software_versions.txt` and pas
 4. Restart R (**Session → Restart R**).
 5. In the Console, run `source("run_all.R")`. It runs every script in order and lists the files it wrote.
 
-**Expected run time:** 1 to 20 minutes, plus the time to download the 416 MB state file on the first run. On my Mac (2026-12-09) one run took 1.1 minutes and the next 17.1 minutes; almost all of the difference was in the three steps that read the 416 MB file (00, 02, 03).
+**Expected run time:** about 1 minute (1.1 minutes on my Mac, 2026-12-09), plus the time to download the 416 MB state file on the first run.
 
 ## Folder map
 
