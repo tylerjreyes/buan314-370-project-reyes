@@ -41,5 +41,33 @@ Nothing has been fitted. The choice of predictors is Tyler's.
 
 | Model | Predictors chosen | For each: why I expect it to matter, and in which direction |
 |---|---|---|
-| Numeric target (log10 bacteria) | | |
-| Yes-or-no target (above 1,413) | | |
+| Numeric target (log10 bacteria) | south_bay, outlet_nearby, days_since_rain, rain_prev_3d_in, month | See the sentences below (the same for both models) |
+| Yes-or-no target (above 1,413) | south_bay, outlet_nearby, days_since_rain, rain_prev_3d_in, month | See the sentences below (the same for both models) |
+
+Tyler's choice, 2026-12-07: "use the set" (the five predictors in both models; latitude left out).
+
+**Expected direction for each predictor, in Tyler's words (written before any model was fitted):**
+
+| | Predictor | Expected direction | Tyler's words (verbatim) | Recorded |
+|---|---|---|---|---|
+| a | south_bay = yes | higher | "higher becaue te tijuana sewage runs off there" | 2026-12-09 |
+| b | outlet_nearby = yes | higher | "yes the outlet runs more ewege and bacteria into the ocean" | 2026-12-09 |
+| c | days_since_rain (more days) | lower | "lower, water clears over time" | 2026-12-07 |
+| d | rain_prev_3d_in (more rain) | higher | "higher, rain washes stuff in" | 2026-12-07 |
+| e | month | higher in spring | "higher in spring, more rain then" | 2026-12-07 |
+
+Note on c: days_since_rain is partly not known in the morning (273 samples with 0, see Flags). Tyler kept it in the set.
+
+## Expected vs. estimated direction (after fitting, scripts/08_models.R)
+
+| | Predictor | Expected | Model 1 slope (log10 units) | Model 2 slope (probability) | Same direction? |
+|---|---|---|---|---|---|
+| a | south_bay | higher | +1.248 (95% CI 1.218 to 1.278) | +0.606 (0.591 to 0.621) | Yes |
+| b | outlet_nearby | higher | +0.023 (-0.019 to 0.065) | -0.009 (-0.030 to 0.012) | No: both ranges include 0 |
+| c | days_since_rain | lower | -0.00082 per day (-0.00100 to -0.00064) | -0.00034 per day (-0.00043 to -0.00025) | Yes |
+| d | rain_prev_3d_in | higher | +0.562 per inch (0.343 to 0.780) | +0.267 per inch (0.157 to 0.378) | Yes |
+| e | month | higher in spring | Feb-May +0.06 to +0.11 vs Jan (only May's range excludes 0); Sep-Dec -0.14 to -0.28 | Feb-Apr +0.04 to +0.08 vs Jan; Sep-Nov -0.06 to -0.12 | Mostly |
+
+Slopes hold the other four predictors fixed. 14,643 rows in both models.
+
+**Tyler's explanation for b, in his words (2026-12-09):** "the south bay effect from the tijuana sewege was too big thst the small runoff from outlets had no effect"
