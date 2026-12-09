@@ -2,13 +2,13 @@
 
 ## Download record
 
-_Written by scripts/01_download_data.R on 2026-11-30 15:27 PST._
+_Written by scripts/01_download_data.R on 2026-12-09 15:09 PST._
 
 | File | Address | Downloaded (date and time) | How | Size (bytes) | MD5 checksum | Rows | Columns | Checksum check |
 |---|---|---|---|---|---|---|---|---|
-| safetoswim_geomeans_2020-present.csv | https://data.ca.gov/dataset/6723ab78-4530-4e97-ba5e-6ffd17a4c139/resource/15a63495-8d9f-4a49-b43a-3092ef3106b9/download/safetoswim_geomeans_2020-present.csv | 2026-11-30 14:41 PST | already present; not downloaded again | 415,784,983 | d89c3783fc8afb185192df53716af9af | 631,235 | 81 | first record |
-| safe-to-swim_data-dictionary_2025-11-06.pdf | https://publish.data.ca.gov/dataset/6723ab78-4530-4e97-ba5e-6ffd17a4c139/resource/5e8e1314-6511-4447-a392-5be07c821e92/download/safe-to-swim_data-dictionary_2025-11-06.pdf | 2026-11-30 14:41 PST | already present; not downloaded again |     139,936 | 79fe4d10805d608c49c8319e4e2ae472 | n/a | n/a | first record |
-| noaa_rainfall_USW00023188_2021-10_2025-12.csv | https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00023188&startDate=2021-10-01&endDate=2025-12-31&dataTypes=PRCP&units=standard&format=csv&includeStationName=true | 2026-11-30 15:08 PST | already present; not downloaded again |     116,506 | 7591fd421d2b53cf21c4deccfb1fec1b |   1,553 | 4 | first record |
+| safetoswim_geomeans_2020-present.csv | https://data.ca.gov/dataset/6723ab78-4530-4e97-ba5e-6ffd17a4c139/resource/15a63495-8d9f-4a49-b43a-3092ef3106b9/download/safetoswim_geomeans_2020-present.csv | 2026-11-30 14:41 PST | already present; not downloaded again | 415,784,983 | d89c3783fc8afb185192df53716af9af | 631,235 | 81 | matches recorded checksum |
+| safe-to-swim_data-dictionary_2025-11-06.pdf | https://publish.data.ca.gov/dataset/6723ab78-4530-4e97-ba5e-6ffd17a4c139/resource/5e8e1314-6511-4447-a392-5be07c821e92/download/safe-to-swim_data-dictionary_2025-11-06.pdf | 2026-11-30 14:41 PST | already present; not downloaded again |     139,936 | 79fe4d10805d608c49c8319e4e2ae472 | n/a | n/a | matches recorded checksum |
+| noaa_rainfall_USW00023188_2021-10_2025-12.csv | https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&stations=USW00023188&startDate=2021-10-01&endDate=2025-12-31&dataTypes=PRCP&units=standard&format=csv&includeStationName=true | 2026-11-30 15:08 PST | already present; not downloaded again |     116,506 | 7591fd421d2b53cf21c4deccfb1fec1b |   1,553 | 4 | matches recorded checksum |
 
 ## Provenance fields
 

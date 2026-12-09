@@ -7,6 +7,7 @@
 
 suppressPackageStartupMessages({ library(readr); library(dplyr) })
 options(readr.show_progress = FALSE)
+dir.create("scratch", showWarnings = FALSE)
 sink("scratch/08b_scenarios_report.txt", split = TRUE)
 
 d <- read_csv("data/processed/beach_samples_clean.csv",
