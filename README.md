@@ -6,13 +6,15 @@
 
 **Interactive report:** https://tylerjreyes.github.io/buan314-370-project-reyes/
 
+**Postmortem:** [documentation/postmortem.md](documentation/postmortem.md)
+
 ## Deliverables
 
 | Deliverable | Link |
 |---|---|
 | Static report (PDF) | [report/report.pdf](report/report.pdf) (LaTeX source in `report/static`, compiled in Overleaf) |
 | Interactive report (GitHub Pages) | [https://tylerjreyes.github.io/buan314-370-project-reyes/](https://tylerjreyes.github.io/buan314-370-project-reyes/) |
-| Postmortem | _[link to come]_ |
+| Postmortem | [documentation/postmortem.md](documentation/postmortem.md) (evidence: [documentation/postmortem_evidence.md](documentation/postmortem_evidence.md)) |
 
 ## Problem statements
 
