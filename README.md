@@ -4,12 +4,14 @@
 **Course:** BUAN 314-370, University of San Diego, Knauss School of Business
 **Language:** R
 
+**Interactive report:** https://tylerjreyes.github.io/buan314-370-project-reyes/
+
 ## Deliverables
 
 | Deliverable | Link |
 |---|---|
 | Static report (PDF) | [report/report.pdf](report/report.pdf) (LaTeX source in `report/static`, compiled in Overleaf) |
-| Interactive report (GitHub Pages) | _[link to come]_ |
+| Interactive report (GitHub Pages) | [https://tylerjreyes.github.io/buan314-370-project-reyes/](https://tylerjreyes.github.io/buan314-370-project-reyes/) |
 | Recorded presentation | _[link to come]_ |
 | Slides (PDF) | _[link to come]_ |
 | Postmortem | _[link to come]_ |
