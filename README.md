@@ -12,8 +12,6 @@
 |---|---|
 | Static report (PDF) | [report/report.pdf](report/report.pdf) (LaTeX source in `report/static`, compiled in Overleaf) |
 | Interactive report (GitHub Pages) | [https://tylerjreyes.github.io/buan314-370-project-reyes/](https://tylerjreyes.github.io/buan314-370-project-reyes/) |
-| Recorded presentation | _[link to come]_ |
-| Slides (PDF) | _[link to come]_ |
 | Postmortem | _[link to come]_ |
 
 ## Problem statements
@@ -67,7 +65,6 @@ To restore the same versions, open `documentation/software_versions.txt` and pas
 | `output/tables/` | Summary tables, model estimates and predictions |
 | `output/figures/` | Figures for the reports (PNG and PDF) |
 | `report/static/` | LaTeX source for Overleaf, and the compiled PDF |
-| `presentation/` | Slides and the link to the recording |
 | `docs/` | The interactive report (`index.html`), served by GitHub Pages; `palette.json` |
 | `scratch/` | Printed reports from each run (not in the repository) |
 
