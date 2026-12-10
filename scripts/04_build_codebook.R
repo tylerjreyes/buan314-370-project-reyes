@@ -1,7 +1,8 @@
 # 04_build_codebook.R
 # Prompt 5.4: build documentation/codebook.md from the processed data.
 # Labels, units, sources and definitions are written below by hand (definitions quoted
-# from the publisher's data dictionary where it has one; UNDOCUMENTED where it does not).
+# from the publisher's data dictionary where it has one; where the publisher states nothing, the note says
+# what was checked, how the field is read, and that this is a limitation (revised 2026-12-10).
 # Type, share missing and range/values are COMPUTED from the data, so they always match it.
 # Also checks each variable against its expected range and prints any mismatch.
 # Reads data/processed/beach_samples_clean.csv; changes no data.
@@ -44,7 +45,7 @@ cb <- list(
        paste0(DICT, ": \"Refers to the date the sample was collected in the field.\""),
        function(x) all(x >= as.Date("2022-05-05") & x <= as.Date("2025-12-31"))),
   list("sample_datetime", "Date and time the water sample was collected", "text, YYYY-MM-DD HH:MM", "SampleDateTime", "Renamed; seconds removed",
-       paste0(DICT, ": \"Combines the date value from the SampleDate field and the time value from the CollectionTime field.\" Time zone: UNDOCUMENTED."),
+       paste0(DICT, ": \"Combines the date value from the SampleDate field and the time value from the CollectionTime field.\" Time zone: not stated in the dictionary. The California Open Data Portal's publisher guidance (CA-Data docs-publishers-guide, date-and-time) says date and time fields are local Pacific time unless the data dictionary says otherwise, so read as local Pacific time; not confirmed for this file (a limitation). The analysis uses only the date."),
        function(x) all(grepl("^\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}$", x))),
   list("month", "Month the sample was collected", "Jan to Dec (ordered)", "SampleDate", "Month abbreviation of sample_date (step 13)",
        "Derived; not in the dictionary.", function(x) all(x %in% month.abb)),
@@ -54,18 +55,18 @@ cb <- list(
        paste0(DICT, ": \"Final numeric result of a given analyte, stored as text to retain trailing zeros.\" Unit column: copies/100 mL; method ddPCR."),
        function(x) all(x >= 0)),
   list("result_qualifier", "Result qualifier code", "\"=\", \"<\" or \">\"", "ResultQualCode", "Renamed only",
-       paste0(DICT, ": \"A code that indicates specific details about the analytical result... Default value is '=', which means that the recorded result is the actual result.\" Meaning of \"<\" and \">\": UNDOCUMENTED in the dictionary (it points to an external list); read as below/above the test's limit."),
+       paste0(DICT, ": \"A code that indicates specific details about the analytical result... Default value is '=', which means that the recorded result is the actual result.\" Meaning of \"<\" and \">\": not defined in the dictionary (it points to an external list). Water Boards data-entry guidance uses this field to record \">\" and non-detect results; in this file every \"<\" result is recorded as 375 and every \">\" result as 3,333,333 or 4,000,000, so read as below the test's lower limit and above its upper limit. Not confirmed by the publisher (a limitation); read as below/above the test's limit."),
        function(x) all(x %in% c("=", "<", ">"))),
   list("below_limit", "Result is below the test's limit (recorded as 375, meaning 375 or less)", "1 = yes, 0 = no", "ResultQualCode",
-       "1 if result_qualifier is \"<\" (step 5)", "Derived. See result_qualifier for the UNDOCUMENTED meaning of \"<\".", function(x) all(x %in% c(0, 1))),
+       "1 if result_qualifier is \"<\" (step 5)", "Derived. \"<\" read as below the test's lower limit (recorded as 375); not confirmed by the publisher, see result_qualifier (a limitation).", function(x) all(x %in% c(0, 1))),
   list("above_limit", "Result is capped at the test's upper limit (true value is higher)", "1 = yes, 0 = no", "ResultQualCode",
-       "1 if result_qualifier is \">\" (step 6)", "Derived. See result_qualifier for the UNDOCUMENTED meaning of \">\".", function(x) all(x %in% c(0, 1))),
+       "1 if result_qualifier is \">\" (step 6)", "Derived. \">\" read as above the test's upper limit (true value is higher); not confirmed by the publisher, see result_qualifier (a limitation).", function(x) all(x %in% c(0, 1))),
   list("log10_bacteria", "Enterococcus level on a log scale (numeric target)", "log10 of (DNA copies per 100 mL + 1)", "Result",
        "log10(result_copies_100ml + 1) (step 10)", "Derived. 0 = a result of 0; 3.15 = the 1,413 standard.", function(x) all(x >= 0)),
   list("exceeds_1413", "Above the state safety standard (yes-or-no target)", "1 = above 1,413 copies per 100 mL, 0 = not", "Result",
        "1 if result_copies_100ml > 1,413 (step 11)", "Derived. Standard: 1,413 DNA copies per 100 mL (San Diego County ddPCR threshold).", function(x) all(x %in% c(0, 1))),
   list("rain_same_day_in", "Rainfall on the sample date", "inches", "PRCP (NOAA)", "Joined by date (step 12)",
-       paste0(NOAA, ". PRCP = daily precipitation. Exact hours of the observation day: UNDOCUMENTED here."), function(x) all(x >= 0)),
+       paste0(NOAA, ". PRCP = daily precipitation. Hours of the observation day: not stated in the GHCN-Daily readme checked 2026-12-10; read as the calendar day at the airport. A limitation for samples taken early in the morning, when part of a storm may fall on the previous day's total."), function(x) all(x >= 0)),
   list("rain_prev_1d_in", "Rainfall on the day before the sample", "inches", "PRCP (NOAA)", "PRCP of sample_date minus 1 day (step 12)",
        NOAA, function(x) all(x >= 0)),
   list("rain_prev_3d_in", "Total rainfall over the 3 days before the sample", "inches", "PRCP (NOAA)", "Sum of PRCP for sample_date minus 1, 2 and 3 days (step 12)",
