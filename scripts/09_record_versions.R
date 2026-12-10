@@ -5,7 +5,7 @@
 # Run from the project folder:  source("scripts/09_record_versions.R")
 
 # Packages the project loads (found by reading every script for library() and pkg:: calls)
-PKGS <- c("readr", "dplyr", "tidyr", "ggplot2", "stringr")
+PKGS <- c("readr", "dplyr", "tidyr", "ggplot2", "stringr", "jsonlite")
 
 # Check: is any package loaded by a script missing from PKGS?
 # (this script is skipped: its install lines mention remotes:: as text for the reader, not as a package it loads)

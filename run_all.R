@@ -11,7 +11,7 @@
 if (!file.exists("buan314-370-project-reyes.Rproj"))
   stop("Run this from the project folder: open buan314-370-project-reyes.Rproj in RStudio first.")
 
-needed <- c("readr", "dplyr", "tidyr", "ggplot2", "stringr")
+needed <- c("readr", "dplyr", "tidyr", "ggplot2", "stringr", "jsonlite")
 missing <- needed[!vapply(needed, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing)) stop("Missing packages: ", paste(missing, collapse = ", "),
                           ". Restore them first (see README, step 3).")
@@ -25,14 +25,15 @@ STEPS <- data.frame(
              "02_audit_raw_data.R", "03_clean_data.R", "03b_validate_data.R",
              "04_build_codebook.R", "05_explore.R", "06_figure_style.R", "07_figures.R",
              "08_models.R", "08b_scenarios.R", "09_record_versions.R",
-             "10_report_tables.R"),
+             "10_report_tables.R", "11_page_data.R"),
   what = c("Download raw data (skips files already present)", "Inspect the raw bacteria file",
            "Screen correlations (rain vs bacteria)", "Audit the raw data",
            "Clean and join into the processed file", "Validate the processed data (33 tests)",
            "Build the codebook", "Exploration tables and correlation matrix",
            "Figure style, palette and color-vision check", "Report figures",
            "Fit both regression models", "Scenario predictions",
-           "Record R and package versions", "Report tables, equations and figures"),
+           "Record R and package versions", "Report tables, equations and figures",
+           "Data for the interactive page"),
   stringsAsFactors = FALSE)
 
 run_start <- Sys.time()

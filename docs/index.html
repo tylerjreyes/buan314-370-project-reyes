@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>When Is It Safe to Surf After Rain? Bacteria Levels at San Diego Beaches</title>
+<!--
+  Interactive report (Part 11). One hand-written file: HTML, CSS and JavaScript only.
+  No library, font or image is loaded from anywhere. The data block near the end is written by
+  scripts/11_page_data.R from data/processed/beach_samples_clean.csv; do not edit it by hand.
+  Report text: Tyler Reyes (from report/static). Colors: docs/palette.json.
+-->
+<style>
+:root{--ink:#222;--muted:#555;--line:#E5E5E5;--bg:#fff;--card:#F6F8FA;--sb:#D55E00;--rest:#0072B2;--accent:#0072B2}
+*{box-sizing:border-box}
+html{font-size:17px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;line-height:1.55}
+main{max-width:860px;margin:0 auto;padding:1.2rem 1rem 4rem}
+header.hero{border-bottom:4px solid var(--rest);padding:1rem 0 1rem;margin-bottom:1.2rem}
+h1{font-size:1.9rem;line-height:1.2;margin:.2rem 0 .3rem}
+.sub{color:var(--muted);margin:0}
+h2{font-size:1.45rem;margin:2.6rem 0 .6rem;padding-top:.6rem;border-top:1px solid var(--line)}
+h3{font-size:1.12rem;margin:1.8rem 0 .4rem}
+p{margin:.55rem 0}
+a{color:var(--accent)}
+nav.toc{background:var(--card);border-radius:10px;padding:.8rem 1.1rem;margin:1rem 0}
+nav.toc ol{margin:.3rem 0 0 1.1rem;padding:0;columns:2;column-gap:2rem}
+nav.toc li{margin:.15rem 0;break-inside:avoid}
+@media (max-width:600px){nav.toc ol{columns:1}html{font-size:16px}h1{font-size:1.5rem}}
+.links{display:flex;flex-wrap:wrap;gap:.5rem;margin:.7rem 0 0}
+.links a{border:1px solid var(--rest);border-radius:999px;padding:.2rem .8rem;text-decoration:none;font-size:.9rem}
+.statement{background:var(--card);border-left:4px solid var(--rest);border-radius:0 8px 8px 0;padding:.6rem .9rem;margin:.6rem 0}
+figure{margin:1.2rem 0 1.6rem;padding:.8rem;border:1px solid var(--line);border-radius:10px}
+figure .ftitle{font-weight:700;font-size:1.02rem;margin:0 0 .15rem}
+figure .fsub{color:var(--muted);font-size:.88rem;margin:0 0 .4rem}
+figcaption{color:var(--muted);font-size:.82rem;margin-top:.4rem}
+figcaption b{color:var(--ink)}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit;fill:#333}
+.controls{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:center;font-size:.9rem;margin:.2rem 0 .4rem}
+.controls label{display:inline-flex;align-items:center;gap:.35rem;cursor:pointer;min-height:44px}
+.controls input[type=checkbox],.controls input[type=radio]{width:1.15rem;height:1.15rem}
+.controls select{font:inherit;padding:.35rem .5rem;min-height:44px;border-radius:6px;border:1px solid #bbb}
+.swatch{display:inline-block;width:.8rem;height:.8rem;border-radius:50%}
+.hint{font-size:.85rem;color:var(--muted);margin:.1rem 0 .3rem}
+#tip{position:fixed;pointer-events:none;background:#fff;border:1px solid #999;border-radius:6px;padding:.4rem .6rem;font-size:.82rem;line-height:1.35;box-shadow:0 2px 8px rgba(0,0,0,.15);display:none;z-index:10;max-width:260px}
+table.data{border-collapse:collapse;width:100%;font-size:.86rem;margin:.6rem 0}
+table.data th,table.data td{padding:.3rem .45rem;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+table.data th:first-child,table.data td:first-child{text-align:left}
+table.data th{border-bottom:2px solid #999}
+.tablewrap{overflow-x:auto}
+.wide{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:600px){.wide svg{min-width:600px}}
+.tcap{font-size:.82rem;color:var(--muted)}
+.summary{font-size:1.05rem;background:var(--card);border-radius:8px;padding:.7rem .9rem;margin:.5rem 0}
+.warn{color:#8a3b00;font-weight:600}
+.explorer{border:2px solid var(--rest)}
+.focusable:focus{outline:2px solid #000;outline-offset:1px}
+footer{margin-top:3rem;font-size:.85rem;color:var(--muted);border-top:1px solid var(--line);padding-top:1rem}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+<h1>When Is It Safe to Surf After Rain?</h1>
+<p class="sub">Bacteria Levels at San Diego Beaches · Tyler Reyes · BUAN 314-370, University of San Diego, Knauss School of Business · December 2026</p>
+<div class="links">
+<a href="https://github.com/tylerjreyes/buan314-370-project-reyes">Repository on GitHub</a>
+<a href="https://github.com/tylerjreyes/buan314-370-project-reyes/blob/main/report/report.pdf">Static report (PDF)</a>
+</div>
+</header>
+
+<nav class="toc" aria-label="Contents"><b>Contents</b>
+<ol>
+<li><a href="#summary">Executive summary</a></li>
+<li><a href="#problem">Business problem</a></li>
+<li><a href="#data">Data</a></li>
+<li><a href="#prep">Preparing the data</a></li>
+<li><a href="#eda">Exploratory analysis</a></li>
+<li><a href="#explorer">Explorer: Can I go in?</a></li>
+<li><a href="#models">Predictive models</a></li>
+<li><a href="#findings">Findings and recommendations</a></li>
+<li><a href="#limits">Limitations</a></li>
+<li><a href="#next">Next steps</a></li>
+<li><a href="#ai">AI-use statement</a></li>
+</ol></nav>
+
+<section id="summary"><h2>Executive summary</h2>
+<p>San Diego County currently recommends avoiding the ocean for 72 hours following significant rainfall. This project examines whether that advisory accurately reflects bacteria contamination across different beaches and whether historical data can help the county make more informed decisions.</p>
+<p>The analysis uses 14,643 water samples collected across 78 sampling stations in San Diego County between May 2022 and December 2025, combined with daily rainfall data from San Diego International Airport.</p>
+<p>Three main findings emerged. First, geographic location had a strong relationship with contamination, with 79.5% of South Bay samples exceeding the safety standard compared to 18.7% outside the South Bay. Second, outside the South Bay, approximately 27–29% of samples exceeded the standard between 4 and 14 days after rainfall, compared to 15.9% after extended dry periods. Third, only 3% of samples were collected within 72 hours of significant rainfall, limiting the ability to evaluate the current advisory.</p>
+<p>Two predictive models were developed to estimate bacteria levels and the probability of exceeding the safety standard. The classification model correctly classified 80.2% of historical samples, although neither model was tested on new data.</p>
+<p>Based on these findings, I recommend increasing sampling immediately following rainfall, evaluating separate advisory approaches for the South Bay and the rest of the county, and using predictive models to prioritize water testing. Further analysis is necessary before determining whether the current 72-hour advisory should be replaced.</p>
+</section>
+
+<section id="problem"><h2>1. Business problem</h2>
+<h3>Setting</h3>
+<p>San Diego County's Beach and Bay Water Quality Monitoring Program is responsible for monitoring bacteria levels and determining when warnings should be posted or lifted at local beaches. The county currently recommends that people avoid entering the ocean for 72 hours following significant rainfall because runoff can introduce bacteria and other contaminants into the water. As someone who surfs in San Diego, I wanted to understand whether this rule accurately reflects water conditions across different beaches or if certain areas remain contaminated for longer than others. Understanding these differences could help the county make more informed decisions while allowing surfers and swimmers to better understand the risks of entering the ocean.</p>
+<h3>Problem statements</h3>
+<div class="statement"><b>Descriptive (what happened).</b> The San Diego County beach-program manager wants to compare bacteria levels and the percentage of samples above the state safety standard of 1,413 DNA copies per 100 mL across San Diego County beaches from May 2022 through December 2025. Each row represents one water sample, compared by month, days since rainfall of at least 0.2 inches, whether the site is near a river, lagoon, or storm-drain outlet based on county records, and whether the beach is along the South Bay shoreline (yes/no), to determine if the 72-hour warning rule should change. The South Bay shoreline includes beaches from the Mexico border to Coronado that may be affected by Tijuana River flows.</div>
+<div class="statement"><b>Predictive (what could happen).</b> Each morning before lab results come back, the San Diego County beach-program manager wants to predict bacteria levels in DNA copies per 100 mL and whether they will exceed 1,413 DNA copies per 100 mL. Using individual water samples from May 2022 through December 2025, the predictions would consider rainfall totals from the previous 1–3 days, days since rain, month, beach location, nearby outlets identified in county records, and whether the beach is along the South Bay shoreline (yes/no) to help decide whether to post or lift warnings.</div>
+<div class="statement"><b>Prescriptive (what should be done).</b> The San Diego County beach-program manager needs to decide how many days to keep warnings posted at each beach after rainfall of at least 0.2 inches, using individual water samples collected from May 2022 through December 2025. The goal is to minimize warning days when bacteria levels are below 1,413 DNA copies per 100 mL while keeping the percentage of sampled days without warnings that exceed this standard under 5%, using the current number of weekly water samples. The recommended warning length may differ for South Bay beaches because elevated bacteria levels can also occur during dry weather.</div>
+<h3>Scope of the report</h3>
+<p>This report focuses on the descriptive and predictive problem statements, while the prescriptive problem statement will be addressed as an opportunity for future analysis in Section 8.</p>
+</section>
+
+<section id="data"><h2>2. Data</h2>
+<p>The bacteria data used in this project came from the California State Water Resources Control Board, while rainfall data came from NOAA's weather station at San Diego International Airport. The original bacteria dataset contained 631,235 rows and 81 columns, which was narrowed down to 14,643 water samples across 78 sampling stations in San Diego County between May 5, 2022, and December 31, 2025. Each row represents an individual water sample measured using the ddPCR testing method, with bacteria levels measured in DNA copies per 100 mL and compared against the safety standard of 1,413 copies. Daily rainfall records covering 1,553 days were joined to the bacteria dataset by date, allowing me to examine how recent rainfall and the number of days since significant rainfall relate to bacteria levels. Of the final samples, 9,318 were collected along the South Bay shoreline and 5,325 were collected throughout the rest of the county.</p>
+</section>
+
+<section id="prep"><h2>3. Preparing the data</h2>
+<p>The first step in preparing the data was filtering the original statewide dataset to include only San Diego County enterococcus samples collected using the ddPCR testing method. I chose to begin the analysis in May 2022 because this was when San Diego County transitioned to the new testing method, allowing bacteria levels to be compared consistently throughout the study. This reduced the dataset from 631,235 rows to 14,643.</p>
+<p>I decided to keep the 1,639 samples recorded as 375 or less and the 21 samples with capped bacteria levels rather than remove potentially valuable observations. These samples were flagged to acknowledge their measurement limitations. Additionally, because bacteria levels ranged from 0 to 4 million DNA copies per 100 mL, I used a log<sub>10</sub> transformation to make the highly skewed distribution easier to analyze.</p>
+<p>Rainfall data were then joined by date, with every water sample successfully matching a rainfall record. I also categorized each sampling station based on whether it was located in the South Bay and whether it was near a river, lagoon, or storm-drain outlet. These variables allowed me to compare geographic differences in contamination. No additional rows were removed after the initial filtering, leaving 14,643 observations with no missing values in the final dataset.</p>
+</section>
+
+<section id="eda"><h2>4. Exploratory analysis</h2>
+<h3>4.1 How often do samples fail, and where?</h3>
+<p>Across all 14,643 water samples, 57.4% exceeded the safety standard of 1,413 DNA copies per 100 mL, with a median bacteria level of 2,165. However, when separating the South Bay from the rest of San Diego County, there was a significant difference in contamination levels. Approximately 79.5% of South Bay samples exceeded the standard, compared to only 18.7% throughout the rest of the county. This demonstrates that contamination is not evenly distributed across San Diego and that the South Bay experiences consistently worse water quality.</p>
+
+<h3>4.2 Do outlet beaches fail more?</h3>
+<p>Initially, I expected beaches near river, lagoon, or storm-drain outlets to have higher bacteria levels because these outlets carry runoff into the ocean. However, only 22.4% of samples near outlets exceeded the safety standard, compared to 62.9% of samples not near outlets. This result is largely influenced by the South Bay, where only 125 of the 9,318 samples were classified as being near an outlet. When excluding the South Bay, the difference was much smaller, with 17.4% of outlet samples exceeding the standard compared to 19.4% of non-outlet samples, suggesting that being near an outlet does not have as large of an effect as I originally expected.</p>
+<figure id="fig1"><p class="ftitle">Outlets don't have as big an effect as the South Bay</p>
+<p class="fsub">Only 1 of the 14 South Bay beaches is at an outlet</p>
+<div class="controls" id="fig1-legend"></div>
+<svg id="fig1-svg" viewBox="0 0 640 330" role="img" aria-label="Bar chart: share of samples above 1,413 at outlet and non-outlet sites, by area"></svg>
+<figcaption><b>Figure 1.</b> Share of samples above 1,413 DNA copies per 100 mL at outlet and non-outlet sites, for all beaches, the rest of the county and the South Bay shoreline. Source: State Water Resources Control Board (San Diego County ddPCR enterococcus, May 2022–Dec 2025); NOAA rainfall, San Diego International Airport. <span class="nrows"></span> water samples.</figcaption></figure>
+
+<h3>4.3 How long after rain until beaches are back to normal?</h3>
+<p>One of the most important findings was that a return to normal bacteria levels does not necessarily mean that the water is safe. Outside the South Bay, approximately 27–29% of samples exceeded the safety standard between 4 and 14 days after rainfall, compared to 15.9% after at least 31 days without significant rainfall. Both geographic areas only returned to within five percentage points of their normal dry-weather exceedance rates after 15–30 days, while the South Bay still had a dry-weather exceedance rate of 77.3%. These findings suggest that elevated contamination may persist beyond the current 72-hour advisory, although the limited number of samples collected immediately after rainfall makes it difficult to determine exactly how long the advisory should last.</p>
+<figure id="fig2"><p class="ftitle">Both areas take 2–4 weeks, not 72 hours, to get back to normal</p>
+<p class="fsub">Top: share above 1,413. Bottom: percentage points above each area's own level after 31+ dry days.</p>
+<div class="controls" id="fig2-controls"></div>
+<p class="hint">Turn an area on or off; hover or tap a point for its numbers. Hollow points rest on fewer than 30 samples.</p>
+<div class="wide"><svg id="fig2-svg" viewBox="0 0 640 470" role="img" aria-label="Share of samples above 1,413 by days since rain, by area"></svg></div>
+<figcaption><b>Figure 2.</b> Share of samples above 1,413 by days since at least 0.2 inch of rain, for the South Bay shoreline and the rest of the county. Dashed lines: each area's level after 31+ dry days (top) and zero (bottom). Bands are not equal in length, so points are not joined. Source as Figure 1; <span class="nrows"></span> water samples.</figcaption></figure>
+
+<h3>4.4 Does the time of year matter?</h3>
+<p>Outside the South Bay, bacteria contamination was more common during the spring than during the fall. Approximately 28.2% of samples in March and 28.6% in April exceeded the safety standard, compared to only 12.0% in October. However, the South Bay experienced exceedance rates of approximately 79–80% during both the wet and dry seasons. This suggests that seasonality is more useful for understanding water quality outside the South Bay, where contamination is less consistently elevated throughout the year.</p>
+<figure id="fig3"><p class="ftitle">Spring is worse than fall if you aren't in the South Bay</p>
+<p class="fsub">Rest of county: 28–29% in March–April vs 12% in October</p>
+<div class="controls" id="fig3-legend"></div>
+<p class="hint">Hover or tap a month for both areas' numbers.</p>
+<svg id="fig3-svg" viewBox="0 0 640 320" role="img" aria-label="Share above 1,413 by month, by area"></svg>
+<figcaption><b>Figure 3.</b> Share of samples above 1,413 by month, for the South Bay shoreline and the rest of the county. Source as Figure 1; <span class="nrows"></span> water samples.</figcaption></figure>
+
+<h3>4.5 Which beaches are worst and best?</h3>
+<p>The beaches with the highest percentage of samples exceeding the safety standard were concentrated along the southern portion of San Diego County. Border Field had exceedance rates between 94.6% and 98.2%, followed by Tijuana Slough at 96.0% and Imperial Beach between 89.8% and 94.4%. In comparison, Del Mar, north of the San Dieguito River outlet, and Carlsbad City Beach had the lowest exceedance rates, with none of their 53 samples at each location exceeding the safety standard, followed by Powerhouse Park at 4.0% and Swami's and Harbor Beach at 4.6%. These differences further demonstrate why a single countywide approach may not accurately represent the contamination risks at individual beaches.</p>
+<figure id="fig4"><p class="ftitle">Worst beaches fail over 70% of the time; best, under 7%</p>
+<p class="fsub">All <span id="fig4-n"></span> beaches with 30 or more samples (the PDF shows the 10 worst and 10 best)</p>
+<div class="controls" id="fig4-controls"></div>
+<p class="hint">Turn an area on or off; hover or tap a beach for its numbers.</p>
+<div class="wide"><svg id="fig4-svg" viewBox="0 0 640 900" role="img" aria-label="Beaches ranked by share of samples above 1,413"></svg></div>
+<figcaption><b>Figure 4.</b> Every beach with at least 30 samples, ranked by share of samples above 1,413, with the number of samples. Source as Figure 1.</figcaption></figure>
+
+<h3>4.6 Are samples taken when it matters?</h3>
+<p>One of the most surprising findings was how infrequently water samples were collected immediately following rainfall. On the first and second days after significant rainfall, the county averaged only 0.5 and 0.7 samples per day, respectively, compared to 12.3 samples per day during dry weather. Additionally, no samples were collected for at least three days following each of the five largest rainfall days in the dataset. Since the project focuses on the effectiveness of the 72-hour advisory, the lack of sampling during this period makes it difficult to understand when bacteria levels peak and how quickly they decrease.</p>
+<figure id="fig5"><p class="ftitle">The County almost stops testing 1–2 days after rain</p>
+<div class="controls" id="fig5-legend"></div>
+<svg id="fig5-svg" viewBox="0 0 640 320" role="img" aria-label="Average samples per calendar day by days since rain"></svg>
+<figcaption><b>Figure 5.</b> Average number of samples collected per calendar day, by days since at least 0.2 inch of rain; every calendar day from May 5, 2022 to Dec 31, 2025, including days with no samples (<span id="fig5-days"></span> days). Source as Figure 1.</figcaption></figure>
+
+<h3>4.7 Correlation matrix</h3>
+<p>The correlation matrix shows that being located in the South Bay had the strongest individual relationship with bacteria levels and exceeding the safety standard, with correlations of 0.60 and 0.59, respectively. In comparison, all rainfall variables had correlations below 0.10 in magnitude, suggesting that rainfall alone had a relatively weak linear relationship with contamination in the available data. Latitude and longitude were also highly correlated at -0.97, while South Bay location and latitude had a correlation of -0.76, demonstrating that several geographic variables capture similar information.</p>
+<figure id="fig6"><p class="ftitle">Location on the coast relates to bacteria far more than rain does</p>
+<div class="wide"><svg id="fig6-svg" viewBox="0 0 640 600" role="img" aria-label="Correlation matrix heat map"></svg></div>
+<figcaption><b>Figure 6.</b> Pearson correlations among the numeric and yes/no variables (1 = yes, 0 = no). Source as Figure 1; <span class="nrows"></span> water samples.</figcaption></figure>
+</section>
+
+<section id="explorer"><h2>Explorer: Can I go in?</h2>
+<figure class="explorer"><p class="ftitle">How often was the water above the safety standard, this many days after rain?</p>
+<p class="hint">Choose an area and the number of days since at least 0.2 inch of rain; the chart and the sentence below it update.</p>
+<div class="controls" role="radiogroup" aria-label="Area" id="ex-area"></div>
+<div class="controls"><label for="ex-band">Days since 0.2 inch of rain</label><select id="ex-band"></select></div>
+<p class="summary" id="ex-summary" aria-live="polite"></p>
+<svg id="ex-svg" viewBox="0 0 640 300" role="img" aria-label="Share above 1,413 by days since rain for the chosen area"></svg>
+<figcaption>Share of samples above 1,413 DNA copies per 100 mL in each days-since-rain band for the chosen area; the chosen band is highlighted and the dashed line is the area's level after 31+ dry days. Days 0–3 fall inside the County's 72-hour advisory. Source as Figure 1.</figcaption></figure>
+</section>
+
+<section id="models"><h2>5. Predictive models</h2>
+<h3>5.1 Why these predictors</h3>
+<p>I chose five predictors for both models: South Bay location, proximity to an outlet, days since significant rainfall, total rainfall over the previous three days, and month. I expected higher bacteria levels in the South Bay due to ongoing sewage contamination near the Tijuana River and higher levels near outlets because of runoff entering the ocean. I also expected bacteria levels to decrease as more time passed after rainfall, increase with greater amounts of recent rainfall, and generally be higher during the spring than the fall. Most of these expectations were supported by the models, except for proximity to an outlet, which did not have a clear relationship with bacteria levels after accounting for the other predictors. One possible explanation is the limited number of samples collected near outlets immediately following rainfall, when runoff would be expected to have the greatest impact.</p>
+<h3>5.2 Model 1: Bacteria level (regression)</h3>
+<p>The first model predicts bacteria levels using a log<sub>10</sub> scale. Holding the other predictors fixed, being located in the South Bay is associated with an increase of 1.25 log<sub>10</sub> units, meaning predicted bacteria levels are approximately 18 times higher than outside the South Bay. Each additional inch of rainfall over the previous three days is associated with an increase of 0.56 log<sub>10</sub> units, or approximately 3.6 times the predicted bacteria level.</p>
+<p>Holding the other predictors fixed, each additional day since rainfall is associated with a decrease of 0.0008 log<sub>10</sub> units in predicted bacteria levels, which is approximately a 0.2% decrease in bacteria levels per day. This is a relatively small decrease compared to the relationship between bacteria levels and geographic location.</p>
+<p>The model has an R-squared of 0.38, meaning that approximately 38% of the variation in log-transformed bacteria levels is explained by the selected predictors. The RMSE of 0.78 log<sub>10</sub> units represents an error of approximately a factor of six when converted back to the original scale. While the model helps identify general patterns in contamination, it is not accurate enough to determine the exact bacteria level at a beach on a given day.</p>
+<figure id="fig7"><p class="ftitle">Model 1: predicted against actual bacteria level</p>
+<p class="fsub">log<sub>10</sub> copies per 100 mL; dashed line = perfect prediction; darker = more samples</p>
+<svg id="fig7-svg" viewBox="0 0 640 420" role="img" aria-label="Model 1 predicted against actual"></svg>
+<figcaption><b>Figure 7.</b> Model 1: predicted against actual bacteria level, drawn as counts of samples in 0.1 × 0.1 cells. Source as Figure 1; <span class="nrows"></span> water samples.</figcaption></figure>
+<figure id="fig8"><p class="ftitle">Model 1: prediction errors against predicted values</p>
+<p class="fsub">Error = actual minus predicted (log<sub>10</sub> units); darker = more samples</p>
+<svg id="fig8-svg" viewBox="0 0 640 330" role="img" aria-label="Model 1 errors against predicted values"></svg>
+<figcaption><b>Figure 8.</b> Model 1: prediction errors against predicted values, drawn as counts of samples in 0.1 × 0.1 cells. Source as Figure 1; <span class="nrows"></span> water samples.</figcaption></figure>
+<div class="tablewrap"><table class="data" id="tab-est"></table></div>
+<p class="tcap"><b>Table 1.</b> Estimated slopes of both models with 95% confidence intervals. Model 1: change in log<sub>10</sub> bacteria; Model 2: change in the probability of being above 1,413. Each holds the other predictors fixed; months are compared with January.</p>
+<div class="tablewrap"><table class="data" id="tab-fit"></table></div>
+<p class="tcap"><b>Table 2.</b> How well each model fits the rows it was fitted on (no separate test data).</p>
+
+<h3>5.3 Model 2: Above 1,413 yes/no (linear probability model)</h3>
+<p>The second model predicts the probability that a water sample will exceed the safety standard of 1,413 DNA copies per 100 mL. Holding the other predictors fixed, South Bay beaches are 60.6 percentage points more likely to exceed the safety standard than beaches outside the South Bay. Holding the other predictors fixed, each additional inch of rain in the previous three days is associated with a 26.7 percentage point increase in the probability of exceeding the safety standard.</p>
+<p>Overall, Model 2 correctly classified 80.2% of samples using a probability cutoff of 0.5, compared to 57.4% by always predicting above the safety standard. However, the R-squared values of 0.38 for Model 1 and 0.37 for Model 2 show that much of the variation remains unexplained. Both models were evaluated using the same data they were trained on, so they may not perform as well on new samples.</p>
+<p>Another limitation of the linear probability model is that predicted probabilities can fall outside the range of zero to one. In this model, 16 predictions, or approximately 0.1% of all observations, exceeded one, while none fell below zero. Although this affected only a small percentage of observations, it demonstrates why a different classification model could be more appropriate in the future.</p>
+<div class="tablewrap"><table class="data" id="tab-conf"></table></div>
+<p class="tcap"><b>Table 3.</b> Model 2 predictions against actual results, calling a predicted probability of 0.5 or more a prediction of "above 1,413". Counts of samples.</p>
+<figure id="fig9"><p class="ftitle">Model 2: predicted probability of being above 1,413</p>
+<p class="fsub">Split by the actual result; dashed = 0.5 cutoff; dotted = 0 and 1</p>
+<svg id="fig9-svg" viewBox="0 0 640 400" role="img" aria-label="Model 2 predicted probability by actual result"></svg>
+<figcaption><b>Figure 9.</b> Model 2: predicted probability of being above 1,413 (not capped), shown separately for samples that were actually above and actually at or below. Source as Figure 1; <span class="nrows"></span> water samples.</figcaption></figure>
+
+<h3>5.4 Predictions for three days the manager would ask about</h3>
+<p>For a beach outside the South Bay two days after half an inch of rainfall in April, the models predicted a bacteria level of 1,605 DNA copies per 100 mL and a 41.6% chance of exceeding the safety standard, although only five similar samples were available. For a beach outside the South Bay after 30 dry days in October, the predicted bacteria level decreased to 362 copies, with an 11.0% chance of exceeding the standard. In comparison, a South Bay beach after 112 dry days in July still had a predicted bacteria level of 9,400 copies and a 77.8% chance of exceeding the standard. These scenarios demonstrate how the models could help the manager identify higher-risk conditions and prioritize testing, but they should not be used independently to determine whether the water is safe.</p>
+<div class="tablewrap"><table class="data" id="tab-scen"></table></div>
+<p class="tcap"><b>Table 4.</b> Predictions from both models for three days the manager would ask about. Every predictor value lies inside the range seen in the data.</p>
+</section>
+
+<section id="findings"><h2>6. Findings and recommendations</h2>
+<h3>Answer to the descriptive statement</h3>
+<p>Based on my analysis, I believe San Diego County should reconsider whether a single 72-hour rainfall advisory is appropriate for every beach. Outside the South Bay, the percentage of samples exceeding the safety standard remained elevated between 4 and 14 days after rainfall compared to extended periods of dry weather. This suggests that the risk of contamination does not necessarily return to normal immediately after the current advisory ends.</p>
+<p>However, the South Bay presents a different problem. With approximately 79.5% of all samples and 77.3% of samples during extended dry periods exceeding the safety standard, rainfall is clearly not the only factor associated with contamination. Extending a rainfall advisory alone would not adequately address the ongoing water-quality issues in this area.</p>
+<p>Although the findings support reconsidering the current approach, I would not recommend immediately replacing the 72-hour rule with a specific number of days. The lack of samples collected immediately after rainfall makes it difficult to determine an appropriate advisory length. More testing is needed before making a change that could affect public health.</p>
+<h3>What the models add</h3>
+<p>The predictive models provide additional insight into how geographic location, rainfall, and season relate to bacteria contamination. The classification model correctly identified approximately 80% of historical samples, demonstrating that these variables can help distinguish between higher-risk and lower-risk conditions.</p>
+<p>The models also reinforce the importance of separating the South Bay from the rest of San Diego County. Even after accounting for rainfall, season, and proximity to an outlet, being located in the South Bay was associated with substantially higher bacteria levels and a greater probability of exceeding the safety standard.</p>
+<p>However, the models should be used as a tool to support the county's decisions rather than replace actual water testing. Predicting a lower probability of contamination does not guarantee that a beach is safe, especially given the amount of variation that remains unexplained.</p>
+<h3>What the manager should do next</h3>
+<p>My first recommendation is to increase water sampling during the first three days following significant rainfall. Only 3% of the samples in this analysis were collected within the current 72-hour advisory period, making it difficult to evaluate whether the rule is effective. Increasing sampling during and immediately after this period would provide a better understanding of how quickly bacteria levels return to normal.</p>
+<p>My second recommendation is to evaluate separate advisory approaches for the South Bay and the rest of San Diego County. The consistently high bacteria levels in the South Bay suggest that contamination in this area requires an approach that considers more than just recent rainfall.</p>
+<p>My third recommendation is to evaluate whether advisory lengths should differ by beach, season, and rainfall amount. Rather than assuming every beach responds to rainfall in the same way, the county could use historical contamination patterns to identify areas that require additional monitoring before warnings are lifted.</p>
+<p>Finally, I recommend using predictive models to help prioritize where and when samples should be collected. Although the current models are not accurate enough to independently determine whether the ocean is safe, they could help the county allocate its testing resources toward beaches and conditions associated with higher contamination risks.</p>
+</section>
+
+<section id="limits"><h2>7. Limitations</h2>
+<p>There are several limitations to this analysis that should be considered before using the findings to make changes to San Diego County's current beach advisory policies.</p>
+<p>First, the analysis only includes San Diego County water samples collected between May 2022 and December 2025. Additionally, all rainfall data came from a single weather station at San Diego International Airport. Rainfall can vary significantly throughout the county, meaning that the recorded rainfall may not accurately represent the conditions at every beach.</p>
+<p>Second, the limited number of samples collected immediately after rainfall is one of the largest limitations of the project. Only 433 samples were collected within 72 hours of significant rainfall, and sampling was particularly limited during the first two days. As a result, the data may not fully capture peak contamination levels or how quickly bacteria levels decrease after a storm. The dataset also does not include records of when actual beach warnings were posted or lifted, preventing a direct evaluation of past advisory decisions.</p>
+<p>There are also limitations related to how bacteria levels were measured and recorded. A total of 1,639 samples were recorded as 375 copies or less, while 21 samples had capped bacteria levels, meaning their exact values were unknown. Every observation was also labeled as having unknown data quality by the state. Although these observations were retained, their measurement limitations should be considered when interpreting the results. Additionally, the classification of beaches near outlets was created manually, which introduces the possibility of misclassification.</p>
+<p>Finally, this analysis identifies relationships between variables rather than establishing cause and effect. Other factors, such as sewage discharges, ocean currents, tides, and local runoff, could help explain bacteria levels but were not included in the models. Both predictive models were also evaluated using the same observations they were trained on, meaning their performance on new data has not yet been established.</p>
+</section>
+
+<section id="next"><h2>8. Next steps</h2>
+<p>In BUAN 381, I would like to build on this project by testing both predictive models using water samples collected in 2026 that were not included in the original analysis. This would provide a better understanding of how accurately the models perform on new observations. I would also like to explore other classification methods, such as logistic regression, to address the limitations of the linear probability model.</p>
+<p>Additionally, incorporating rainfall data from multiple weather stations, sewage discharge records, ocean currents, and tidal conditions could help explain more of the variation in bacteria levels. Collecting more observations immediately after rainfall would also improve the ability to evaluate the current 72-hour advisory.</p>
+<p>The next stage of this project would address the prescriptive problem statement by determining how long beach advisories should remain posted following significant rainfall. The objective would be to minimize unnecessary advisory days while keeping the percentage of unposted days with bacteria levels above the safety standard below 5% and remaining within the county's sampling capacity.</p>
+<p>To complete this analysis, I would need historical records of when warnings were posted and lifted at individual beaches, along with more frequent water-quality measurements. This would allow me to compare alternative advisory policies and evaluate whether they could improve beach access without increasing public health risks.</p>
+</section>
+
+<section id="ai"><h2>AI-use statement</h2>
+<p>I used Claude to help write R scripts, find data sources, create visualizations, and check my wording throughout the project. I chose the topic, developed the problem statements and expectations, selected the predictors, and worked through the findings and model interpretations with AI assistance. I checked the AI's work by rerunning scripts, reviewing the 33 data tests, checking predictions by hand, and identifying inconsistencies such as the incorrect test count.</p>
+</section>
+
+<footer>
+<p>Data: California State Water Resources Control Board, Surface Water – Fecal Indicator Bacteria Monitoring Results, 2020 to present (California Open Data Portal, accessed 2026-11-30); NOAA NCEI GHCN-Daily, station USW00023188, San Diego International Airport (accessed 2026-11-30). Page data built <span id="built"></span> by scripts/11_page_data.R.</p>
+<p><a href="https://github.com/tylerjreyes/buan314-370-project-reyes">Repository</a> · <a href="https://github.com/tylerjreyes/buan314-370-project-reyes/blob/main/report/report.pdf">Static report (PDF)</a></p>
+</footer>
+</main>
+<div id="tip" role="tooltip"></div>
+
+<!-- PAGE-DATA-START: written by scripts/11_page_data.R; do not edit by hand -->
+<script id="page-data" type="application/json">{"outlets":[{"scope":"All beaches","outlet":"At an outlet","samples":1989,"above":445,"share":22.4},{"scope":"All beaches","outlet":"Not at an outlet","samples":12654,"above":7961,"share":62.9},{"scope":"Rest of county","outlet":"At an outlet","samples":1864,"above":325,"share":17.4},{"scope":"Rest of county","outlet":"Not at an outlet","samples":3461,"above":672,"share":19.4},{"scope":"South Bay shoreline","outlet":"At an outlet","samples":125,"above":120,"share":96},{"scope":"South Bay shoreline","outlet":"Not at an outlet","samples":9193,"above":7289,"share":79.3}],"by_band":[{"band":"0","samples":273,"above":186,"share":68.1,"area":"All beaches","dry_share":54.7,"above_dry":13.4},{"band":"1","samples":20,"above":17,"share":85,"area":"All beaches","dry_share":54.7,"above_dry":30.3},{"band":"2","samples":21,"above":17,"share":81,"area":"All beaches","dry_share":54.7,"above_dry":26.3},{"band":"3","samples":119,"above":87,"share":73.1,"area":"All beaches","dry_share":54.7,"above_dry":18.4},{"band":"4-7","samples":1064,"above":709,"share":66.6,"area":"All beaches","dry_share":54.7,"above_dry":11.9},{"band":"8-14","samples":1493,"above":970,"share":65,"area":"All beaches","dry_share":54.7,"above_dry":10.3},{"band":"15-30","samples":1953,"above":1115,"share":57.1,"area":"All beaches","dry_share":54.7,"above_dry":2.4},{"band":"31+","samples":9700,"above":5305,"share":54.7,"area":"All beaches","dry_share":54.7,"above_dry":0},{"band":"0","samples":180,"above":160,"share":88.9,"area":"South Bay shoreline","dry_share":77.3,"above_dry":11.6},{"band":"1","samples":12,"above":12,"share":100,"area":"South Bay shoreline","dry_share":77.3,"above_dry":22.7},{"band":"2","samples":11,"above":10,"share":90.9,"area":"South Bay shoreline","dry_share":77.3,"above_dry":13.6},{"band":"3","samples":79,"above":73,"share":92.4,"area":"South Bay shoreline","dry_share":77.3,"above_dry":15.1},{"band":"4-7","samples":687,"above":607,"share":88.4,"area":"South Bay shoreline","dry_share":77.3,"above_dry":11.1},{"band":"8-14","samples":958,"above":817,"share":85.3,"area":"South Bay shoreline","dry_share":77.3,"above_dry":8},{"band":"15-30","samples":1261,"above":993,"share":78.7,"area":"South Bay shoreline","dry_share":77.3,"above_dry":1.4},{"band":"31+","samples":6130,"above":4737,"share":77.3,"area":"South Bay shoreline","dry_share":77.3,"above_dry":0},{"band":"0","samples":93,"above":26,"share":28,"area":"Rest of county","dry_share":15.9,"above_dry":12.1},{"band":"1","samples":8,"above":5,"share":62.5,"area":"Rest of county","dry_share":15.9,"above_dry":46.6},{"band":"2","samples":10,"above":7,"share":70,"area":"Rest of county","dry_share":15.9,"above_dry":54.1},{"band":"3","samples":40,"above":14,"share":35,"area":"Rest of county","dry_share":15.9,"above_dry":19.1},{"band":"4-7","samples":377,"above":102,"share":27.1,"area":"Rest of county","dry_share":15.9,"above_dry":11.2},{"band":"8-14","samples":535,"above":153,"share":28.6,"area":"Rest of county","dry_share":15.9,"above_dry":12.7},{"band":"15-30","samples":692,"above":122,"share":17.6,"area":"Rest of county","dry_share":15.9,"above_dry":1.7},{"band":"31+","samples":3570,"above":568,"share":15.9,"area":"Rest of county","dry_share":15.9,"above_dry":0}],"month":[{"area":"Rest of county","month":"Jan","samples":224,"above":48,"share":21.4},{"area":"Rest of county","month":"Feb","samples":212,"above":52,"share":24.5},{"area":"Rest of county","month":"Mar","samples":234,"above":66,"share":28.2},{"area":"Rest of county","month":"Apr","samples":521,"above":149,"share":28.6},{"area":"Rest of county","month":"May","samples":584,"above":110,"share":18.8},{"area":"Rest of county","month":"Jun","samples":526,"above":85,"share":16.2},{"area":"Rest of county","month":"Jul","samples":595,"above":97,"share":16.3},{"area":"Rest of county","month":"Aug","samples":582,"above":113,"share":19.4},{"area":"Rest of county","month":"Sep","samples":527,"above":75,"share":14.2},{"area":"Rest of county","month":"Oct","samples":574,"above":69,"share":12},{"area":"Rest of county","month":"Nov","samples":351,"above":59,"share":16.8},{"area":"Rest of county","month":"Dec","samples":395,"above":74,"share":18.7},{"area":"South Bay shoreline","month":"Jan","samples":495,"above":397,"share":80.2},{"area":"South Bay shoreline","month":"Feb","samples":449,"above":405,"share":90.2},{"area":"South Bay shoreline","month":"Mar","samples":401,"above":383,"share":95.5},{"area":"South Bay shoreline","month":"Apr","samples":665,"above":587,"share":88.3},{"area":"South Bay shoreline","month":"May","samples":940,"above":794,"share":84.5},{"area":"South Bay shoreline","month":"Jun","samples":946,"above":761,"share":80.4},{"area":"South Bay shoreline","month":"Jul","samples":998,"above":779,"share":78.1},{"area":"South Bay shoreline","month":"Aug","samples":908,"above":740,"share":81.5},{"area":"South Bay shoreline","month":"Sep","samples":855,"above":601,"share":70.3},{"area":"South Bay shoreline","month":"Oct","samples":917,"above":624,"share":68},{"area":"South Bay shoreline","month":"Nov","samples":847,"above":634,"share":74.9},{"area":"South Bay shoreline","month":"Dec","samples":897,"above":704,"share":78.5}],"beaches":[{"station":"IB-020","beach":"Border Field State Park","area":"South Bay shoreline","outlet":"no","samples":111,"above":109,"share":98.2},{"station":"IB-030","beach":"Tijuana Slough National Wildlife Refuge","area":"South Bay shoreline","outlet":"yes","samples":125,"above":120,"share":96},{"station":"IB-010","beach":"Border Field State Park","area":"South Bay shoreline","outlet":"no","samples":111,"above":105,"share":94.6},{"station":"IB-050","beach":"Imperial Beach municipal beach, other","area":"South Bay shoreline","outlet":"no","samples":1014,"above":957,"share":94.4},{"station":"EH-010","beach":"Imperial Beach municipal beach, other","area":"South Bay shoreline","outlet":"no","samples":1060,"above":996,"share":94},{"station":"EH-030","beach":"Imperial Beach pier area","area":"South Bay shoreline","outlet":"no","samples":1162,"above":1087,"share":93.5},{"station":"IB-060","beach":"north Imperial Beach","area":"South Bay shoreline","outlet":"no","samples":1082,"above":972,"share":89.8},{"station":"IB-069","beach":"Silver Strand","area":"South Bay shoreline","outlet":"no","samples":581,"above":442,"share":76.1},{"station":"IB-070","beach":"Silver Strand State Beach","area":"South Bay shoreline","outlet":"no","samples":583,"above":426,"share":73.1},{"station":"IB-068","beach":"Silver Strand - Guard Shack","area":"South Bay shoreline","outlet":"no","samples":1166,"above":848,"share":72.7},{"station":"EH-050","beach":"Coronado, Central beach","area":"South Bay shoreline","outlet":"no","samples":582,"above":373,"share":64.1},{"station":"EH-060","beach":"Coronado north beach","area":"South Bay shoreline","outlet":"no","samples":572,"above":341,"share":59.6},{"station":"IB-079","beach":"Avenida Lunar","area":"South Bay shoreline","outlet":"no","samples":1166,"above":632,"share":54.2},{"station":"FM-070","beach":"La Jolla Cove","area":"Rest of county","outlet":"no","samples":200,"above":99,"share":49.5},{"station":"FM-010","beach":"Dog Beach, O.B.","area":"Rest of county","outlet":"yes","samples":176,"above":80,"share":45.5},{"station":"MB-205","beach":"Mission Bay, Vacation Isle","area":"Rest of county","outlet":"no","samples":193,"above":70,"share":36.3},{"station":"EH-070","beach":"San Diego Bay Coronado Cays","area":"Rest of county","outlet":"no","samples":196,"above":70,"share":35.7},{"station":"MB-041","beach":"Mission Bay","area":"Rest of county","outlet":"no","samples":108,"above":34,"share":31.5},{"station":"MB-131","beach":"Mission Bay, Sail Bay","area":"Rest of county","outlet":"no","samples":36,"above":11,"share":30.6},{"station":"MB-085","beach":"Mission Bay","area":"Rest of county","outlet":"no","samples":102,"above":28,"share":27.5},{"station":"MB-170","beach":"Mission Bay, Mariners Basin","area":"Rest of county","outlet":"no","samples":69,"above":19,"share":27.5},{"station":"OC-100","beach":"Harbor Beach","area":"Rest of county","outlet":"yes","samples":166,"above":43,"share":25.9},{"station":"MB-120","beach":"Mission Bay, Fanuel Park","area":"Rest of county","outlet":"no","samples":103,"above":26,"share":25.2},{"station":"MB-080","beach":"Mission Bay, Campland On The Bay","area":"Rest of county","outlet":"no","samples":187,"above":47,"share":25.1},{"station":"SE-060","beach":"Cardiff State Beach","area":"Rest of county","outlet":"yes","samples":174,"above":41,"share":23.6},{"station":"EH-080","beach":"San Diego Bay Glorietta Bay","area":"Rest of county","outlet":"no","samples":111,"above":26,"share":23.4},{"station":"EH-211","beach":"San Diego Bay","area":"Rest of county","outlet":"no","samples":65,"above":15,"share":23.1},{"station":"MB-100","beach":"Mission Bay","area":"Rest of county","outlet":"no","samples":105,"above":24,"share":22.9},{"station":"MB-053","beach":"Mission Bay, Leisure Lagoon","area":"Rest of county","outlet":"no","samples":101,"above":23,"share":22.8},{"station":"EH-380","beach":"San Dieguito River Beach","area":"Rest of county","outlet":"yes","samples":169,"above":36,"share":21.3},{"station":"EH-120","beach":"San Diego Bay Chula Vista","area":"Rest of county","outlet":"no","samples":105,"above":21,"share":20},{"station":"FM-030","beach":"Tourmaline Surfing Park","area":"Rest of county","outlet":"yes","samples":161,"above":31,"share":19.3},{"station":"MB-223","beach":"Mission Bay, Ventura Cove","area":"Rest of county","outlet":"no","samples":102,"above":18,"share":17.6},{"station":"FM-080","beach":"La Jolla Shores Beach","area":"Rest of county","outlet":"no","samples":192,"above":33,"share":17.2},{"station":"MB-070","beach":"Mission Bay, De Anza Cove","area":"Rest of county","outlet":"yes","samples":104,"above":16,"share":15.4},{"station":"EH-090","beach":"San Diego Bay","area":"Rest of county","outlet":"no","samples":180,"above":22,"share":12.2},{"station":"EH-510","beach":"USMC Camp Pendleton","area":"Rest of county","outlet":"yes","samples":67,"above":8,"share":11.9},{"station":"OC-090","beach":"Oceanside Pier area","area":"Rest of county","outlet":"no","samples":59,"above":7,"share":11.9},{"station":"FM-100","beach":"Torrey Pines State Beach","area":"Rest of county","outlet":"yes","samples":184,"above":21,"share":11.4},{"station":"MB-226","beach":"Mission Point Park","area":"Rest of county","outlet":"no","samples":149,"above":15,"share":10.1},{"station":"EH-480","beach":"Carlsbad City Beach","area":"Rest of county","outlet":"yes","samples":155,"above":15,"share":9.7},{"station":"MB-203","beach":"Mission Bay, Vacation Isle","area":"Rest of county","outlet":"no","samples":31,"above":3,"share":9.7},{"station":"EH-440","beach":"South Carlsbad State Beach","area":"Rest of county","outlet":"yes","samples":174,"above":15,"share":8.6},{"station":"EH-520","beach":"San Onofre State Beach","area":"Rest of county","outlet":"yes","samples":65,"above":5,"share":7.7},{"station":"OC-022","beach":"Buccaneer Beach","area":"Rest of county","outlet":"yes","samples":94,"above":7,"share":7.4},{"station":"MB-015","beach":"Mission Bay","area":"Rest of county","outlet":"no","samples":95,"above":6,"share":6.3},{"station":"EH-160","beach":"San Diego Bay","area":"Rest of county","outlet":"no","samples":32,"above":2,"share":6.2},{"station":"OC-080","beach":"Oceanside Pier area","area":"Rest of county","outlet":"no","samples":65,"above":4,"share":6.2},{"station":"EH-460","beach":"Carlsbad State Beach","area":"Rest of county","outlet":"no","samples":147,"above":9,"share":6.1},{"station":"MB-115","beach":"South Mission Beach Jetty","area":"Rest of county","outlet":"no","samples":168,"above":10,"share":6},{"station":"EH-410","beach":"Swami's Park","area":"Rest of county","outlet":"no","samples":175,"above":8,"share":4.6},{"station":"OC-110","beach":"Harbor Beach","area":"Rest of county","outlet":"no","samples":173,"above":8,"share":4.6},{"station":"EH-360","beach":"Powerhouse Park 15th Street","area":"Rest of county","outlet":"yes","samples":175,"above":7,"share":4},{"station":"EH-395","beach":"Del Mar, north of San Dieguito River outlet","area":"Rest of county","outlet":"no","samples":53,"above":0,"share":0},{"station":"EH-475","beach":"Carlsbad City Beach","area":"Rest of county","outlet":"no","samples":53,"above":0,"share":0}],"sampling":[{"band":"0","calendar_days":54,"days_without_samples":29,"per_day":5.1},{"band":"1","calendar_days":38,"days_without_samples":33,"per_day":0.5},{"band":"2","calendar_days":32,"days_without_samples":28,"per_day":0.7},{"band":"3","calendar_days":32,"days_without_samples":20,"per_day":3.7},{"band":"4-7","calendar_days":97,"days_without_samples":9,"per_day":11},{"band":"8-14","calendar_days":128,"days_without_samples":5,"per_day":11.7},{"band":"15-30","calendar_days":167,"days_without_samples":3,"per_day":11.7},{"band":"31+","calendar_days":789,"days_without_samples":15,"per_day":12.3}],"corr":{"labels":["Bacteria, log10","Above 1,413 (1 = yes)","Rain on sample day (in)","Rain day before (in)","Rain, previous 3 days (in)","Days since 0.2 in of rain","Within 72 h of rain (1 = yes)","Wet season (1 = yes)","South Bay shoreline (1 = yes)","At an outlet (1 = yes)","Latitude","Longitude"],"r":[[1,0.77,0.04,0.03,0.04,-0.09,0.05,-0.01,0.6,-0.28,-0.56,0.55],[0.77,1,0.03,0.03,0.04,-0.08,0.05,0.04,0.59,-0.28,-0.54,0.52],[0.04,0.03,1,0.12,0.07,-0.14,0.68,0.13,0.01,0.03,0.01,-0],[0.03,0.03,0.12,1,0.39,-0.08,0.22,0.09,-0.01,0.01,0.01,-0.01],[0.04,0.04,0.07,0.39,1,-0.12,0.52,0.13,-0.02,0.05,0.03,-0.02],[-0.09,-0.08,-0.14,-0.08,-0.12,1,-0.19,-0.12,-0,0.01,-0,-0],[0.05,0.05,0.68,0.22,0.52,-0.19,1,0.14,0.01,0.03,0,-0],[-0.01,0.04,0.13,0.09,0.13,-0.12,0.14,1,0.03,0.05,0.01,-0.01],[0.6,0.59,0.01,-0.01,-0.02,-0,0.01,0.03,1,-0.47,-0.76,0.75],[-0.28,-0.28,0.03,0.01,0.05,0.01,0.03,0.05,-0.47,1,0.58,-0.55],[-0.56,-0.54,0.01,0.01,0.03,-0,0,0.01,-0.76,0.58,1,-0.97],[0.55,0.52,-0,-0.01,-0.02,-0,-0,-0.01,0.75,-0.55,-0.97,1]]},"m1_pred_actual":{"bin":0.1,"cells":[{"x":2.45,"y":1.95,"n":23},{"x":2.45,"y":2.25,"n":72},{"x":2.45,"y":2.35,"n":27},{"x":2.45,"y":2.45,"n":31},{"x":2.45,"y":2.55,"n":43},{"x":2.45,"y":2.65,"n":41},{"x":2.45,"y":2.75,"n":29},{"x":2.45,"y":2.85,"n":32},{"x":2.45,"y":2.95,"n":25},{"x":2.45,"y":3.05,"n":16},{"x":2.45,"y":3.15,"n":17},{"x":2.45,"y":3.25,"n":18},{"x":2.45,"y":3.35,"n":9},{"x":2.45,"y":3.45,"n":6},{"x":2.45,"y":3.55,"n":1},{"x":2.45,"y":3.65,"n":2},{"x":2.45,"y":3.75,"n":6},{"x":2.45,"y":3.85,"n":3},{"x":2.45,"y":4.05,"n":1},{"x":2.45,"y":4.25,"n":1},{"x":2.45,"y":4.45,"n":1},{"x":2.45,"y":4.55,"n":1},{"x":2.55,"y":1.95,"n":24},{"x":2.55,"y":2.25,"n":105},{"x":2.55,"y":2.35,"n":44},{"x":2.55,"y":2.45,"n":59},{"x":2.55,"y":2.55,"n":86},{"x":2.55,"y":2.65,"n":52},{"x":2.55,"y":2.75,"n":62},{"x":2.55,"y":2.85,"n":43},{"x":2.55,"y":2.95,"n":41},{"x":2.55,"y":3.05,"n":36},{"x":2.55,"y":3.15,"n":25},{"x":2.55,"y":3.25,"n":18},{"x":2.55,"y":3.35,"n":12},{"x":2.55,"y":3.45,"n":8},{"x":2.55,"y":3.55,"n":5},{"x":2.55,"y":3.65,"n":5},{"x":2.55,"y":3.75,"n":4},{"x":2.55,"y":3.85,"n":6},{"x":2.55,"y":3.95,"n":4},{"x":2.55,"y":4.05,"n":1},{"x":2.55,"y":4.15,"n":1},{"x":2.55,"y":4.35,"n":1},{"x":2.55,"y":4.45,"n":1},{"x":2.65,"y":1.95,"n":35},{"x":2.65,"y":2.05,"n":2},{"x":2.65,"y":2.15,"n":1},{"x":2.65,"y":2.25,"n":102},{"x":2.65,"y":2.35,"n":40},{"x":2.65,"y":2.45,"n":50},{"x":2.65,"y":2.55,"n":105},{"x":2.65,"y":2.65,"n":52},{"x":2.65,"y":2.75,"n":61},{"x":2.65,"y":2.85,"n":48},{"x":2.65,"y":2.95,"n":34},{"x":2.65,"y":3.05,"n":33},{"x":2.65,"y":3.15,"n":29},{"x":2.65,"y":3.25,"n":20},{"x":2.65,"y":3.35,"n":13},{"x":2.65,"y":3.45,"n":15},{"x":2.65,"y":3.55,"n":6},{"x":2.65,"y":3.65,"n":9},{"x":2.65,"y":3.75,"n":6},{"x":2.65,"y":3.85,"n":2},{"x":2.65,"y":3.95,"n":5},{"x":2.65,"y":4.05,"n":3},{"x":2.65,"y":4.15,"n":1},{"x":2.65,"y":4.35,"n":1},{"x":2.65,"y":4.85,"n":1},{"x":2.65,"y":5.25,"n":1},{"x":2.75,"y":1.55,"n":1},{"x":2.75,"y":1.85,"n":1},{"x":2.75,"y":1.95,"n":131},{"x":2.75,"y":2.05,"n":4},{"x":2.75,"y":2.25,"n":294},{"x":2.75,"y":2.35,"n":103},{"x":2.75,"y":2.45,"n":115},{"x":2.75,"y":2.55,"n":241},{"x":2.75,"y":2.65,"n":122},{"x":2.75,"y":2.75,"n":105},{"x":2.75,"y":2.85,"n":112},{"x":2.75,"y":2.95,"n":98},{"x":2.75,"y":3.05,"n":82},{"x":2.75,"y":3.15,"n":52},{"x":2.75,"y":3.25,"n":54},{"x":2.75,"y":3.35,"n":53},{"x":2.75,"y":3.45,"n":39},{"x":2.75,"y":3.55,"n":26},{"x":2.75,"y":3.65,"n":13},{"x":2.75,"y":3.75,"n":14},{"x":2.75,"y":3.85,"n":19},{"x":2.75,"y":3.95,"n":10},{"x":2.75,"y":4.05,"n":8},{"x":2.75,"y":4.15,"n":7},{"x":2.75,"y":4.25,"n":11},{"x":2.75,"y":4.35,"n":4},{"x":2.75,"y":4.45,"n":3},{"x":2.75,"y":4.55,"n":3},{"x":2.75,"y":4.65,"n":2},{"x":2.75,"y":4.85,"n":1},{"x":2.75,"y":4.95,"n":1},{"x":2.75,"y":5.05,"n":1},{"x":2.75,"y":5.15,"n":1},{"x":2.75,"y":5.25,"n":2},{"x":2.75,"y":5.55,"n":1},{"x":2.85,"y":1.55,"n":1},{"x":2.85,"y":1.75,"n":1},{"x":2.85,"y":1.95,"n":28},{"x":2.85,"y":2.15,"n":2},{"x":2.85,"y":2.25,"n":39},{"x":2.85,"y":2.35,"n":20},{"x":2.85,"y":2.45,"n":18},{"x":2.85,"y":2.55,"n":55},{"x":2.85,"y":2.65,"n":14},{"x":2.85,"y":2.75,"n":24},{"x":2.85,"y":2.85,"n":19},{"x":2.85,"y":2.95,"n":16},{"x":2.85,"y":3.05,"n":26},{"x":2.85,"y":3.15,"n":27},{"x":2.85,"y":3.25,"n":20},{"x":2.85,"y":3.35,"n":13},{"x":2.85,"y":3.45,"n":12},{"x":2.85,"y":3.55,"n":7},{"x":2.85,"y":3.65,"n":8},{"x":2.85,"y":3.75,"n":7},{"x":2.85,"y":3.85,"n":6},{"x":2.85,"y":3.95,"n":4},{"x":2.85,"y":4.05,"n":5},{"x":2.85,"y":4.15,"n":1},{"x":2.85,"y":4.25,"n":1},{"x":2.85,"y":4.35,"n":1},{"x":2.85,"y":4.45,"n":2},{"x":2.85,"y":4.55,"n":1},{"x":2.95,"y":0.05,"n":1},{"x":2.95,"y":1.35,"n":1},{"x":2.95,"y":1.55,"n":1},{"x":2.95,"y":1.85,"n":2},{"x":2.95,"y":1.95,"n":50},{"x":2.95,"y":2.05,"n":3},{"x":2.95,"y":2.15,"n":6},{"x":2.95,"y":2.25,"n":140},{"x":2.95,"y":2.35,"n":53},{"x":2.95,"y":2.45,"n":82},{"x":2.95,"y":2.55,"n":198},{"x":2.95,"y":2.65,"n":101},{"x":2.95,"y":2.75,"n":100},{"x":2.95,"y":2.85,"n":93},{"x":2.95,"y":2.95,"n":114},{"x":2.95,"y":3.05,"n":85},{"x":2.95,"y":3.15,"n":72},{"x":2.95,"y":3.25,"n":66},{"x":2.95,"y":3.35,"n":37},{"x":2.95,"y":3.45,"n":50},{"x":2.95,"y":3.55,"n":38},{"x":2.95,"y":3.65,"n":29},{"x":2.95,"y":3.75,"n":17},{"x":2.95,"y":3.85,"n":12},{"x":2.95,"y":3.95,"n":13},{"x":2.95,"y":4.05,"n":8},{"x":2.95,"y":4.15,"n":10},{"x":2.95,"y":4.25,"n":5},{"x":2.95,"y":4.35,"n":7},{"x":2.95,"y":4.45,"n":3},{"x":2.95,"y":4.65,"n":1},{"x":2.95,"y":4.85,"n":2},{"x":2.95,"y":4.95,"n":2},{"x":2.95,"y":5.45,"n":1},{"x":3.05,"y":1.95,"n":4},{"x":3.05,"y":2.25,"n":3},{"x":3.05,"y":2.35,"n":1},{"x":3.05,"y":2.45,"n":1},{"x":3.05,"y":2.55,"n":5},{"x":3.05,"y":2.65,"n":2},{"x":3.05,"y":2.75,"n":4},{"x":3.05,"y":2.85,"n":6},{"x":3.05,"y":2.95,"n":4},{"x":3.05,"y":3.05,"n":4},{"x":3.05,"y":3.15,"n":2},{"x":3.05,"y":3.25,"n":2},{"x":3.05,"y":3.35,"n":6},{"x":3.05,"y":3.45,"n":5},{"x":3.05,"y":3.85,"n":1},{"x":3.15,"y":2.55,"n":5},{"x":3.15,"y":2.65,"n":1},{"x":3.15,"y":2.85,"n":1},{"x":3.15,"y":3.05,"n":3},{"x":3.15,"y":3.15,"n":1},{"x":3.15,"y":3.25,"n":2},{"x":3.15,"y":3.55,"n":2},{"x":3.15,"y":3.75,"n":1},{"x":3.15,"y":3.85,"n":1},{"x":3.15,"y":4.25,"n":1},{"x":3.45,"y":2.55,"n":1},{"x":3.45,"y":2.75,"n":1},{"x":3.45,"y":2.85,"n":1},{"x":3.45,"y":2.95,"n":4},{"x":3.45,"y":3.05,"n":2},{"x":3.45,"y":3.15,"n":3},{"x":3.45,"y":3.55,"n":1},{"x":3.55,"y":3.65,"n":1},{"x":3.55,"y":3.75,"n":2},{"x":3.55,"y":3.85,"n":1},{"x":3.55,"y":3.95,"n":2},{"x":3.65,"y":2.25,"n":3},{"x":3.65,"y":2.35,"n":1},{"x":3.65,"y":2.55,"n":4},{"x":3.65,"y":2.65,"n":8},{"x":3.65,"y":2.75,"n":8},{"x":3.65,"y":2.85,"n":18},{"x":3.65,"y":2.95,"n":11},{"x":3.65,"y":3.05,"n":12},{"x":3.65,"y":3.15,"n":13},{"x":3.65,"y":3.25,"n":21},{"x":3.65,"y":3.35,"n":13},{"x":3.65,"y":3.45,"n":11},{"x":3.65,"y":3.55,"n":15},{"x":3.65,"y":3.65,"n":16},{"x":3.65,"y":3.75,"n":11},{"x":3.65,"y":3.85,"n":7},{"x":3.65,"y":3.95,"n":12},{"x":3.65,"y":4.05,"n":13},{"x":3.65,"y":4.15,"n":12},{"x":3.65,"y":4.25,"n":9},{"x":3.65,"y":4.35,"n":15},{"x":3.65,"y":4.45,"n":8},{"x":3.65,"y":4.55,"n":11},{"x":3.65,"y":4.65,"n":7},{"x":3.65,"y":4.75,"n":7},{"x":3.65,"y":4.85,"n":7},{"x":3.65,"y":4.95,"n":11},{"x":3.65,"y":5.05,"n":7},{"x":3.65,"y":5.15,"n":5},{"x":3.65,"y":5.25,"n":3},{"x":3.65,"y":5.35,"n":5},{"x":3.75,"y":1.95,"n":1},{"x":3.75,"y":2.25,"n":5},{"x":3.75,"y":2.35,"n":7},{"x":3.75,"y":2.45,"n":2},{"x":3.75,"y":2.55,"n":33},{"x":3.75,"y":2.65,"n":11},{"x":3.75,"y":2.75,"n":20},{"x":3.75,"y":2.85,"n":33},{"x":3.75,"y":2.95,"n":30},{"x":3.75,"y":3.05,"n":32},{"x":3.75,"y":3.15,"n":46},{"x":3.75,"y":3.25,"n":50},{"x":3.75,"y":3.35,"n":46},{"x":3.75,"y":3.45,"n":43},{"x":3.75,"y":3.55,"n":36},{"x":3.75,"y":3.65,"n":35},{"x":3.75,"y":3.75,"n":22},{"x":3.75,"y":3.85,"n":45},{"x":3.75,"y":3.95,"n":20},{"x":3.75,"y":4.05,"n":26},{"x":3.75,"y":4.15,"n":20},{"x":3.75,"y":4.25,"n":26},{"x":3.75,"y":4.35,"n":16},{"x":3.75,"y":4.45,"n":18},{"x":3.75,"y":4.55,"n":10},{"x":3.75,"y":4.65,"n":10},{"x":3.75,"y":4.75,"n":15},{"x":3.75,"y":4.85,"n":11},{"x":3.75,"y":4.95,"n":15},{"x":3.75,"y":5.05,"n":19},{"x":3.75,"y":5.15,"n":8},{"x":3.75,"y":5.25,"n":6},{"x":3.75,"y":5.35,"n":14},{"x":3.75,"y":5.45,"n":6},{"x":3.75,"y":5.55,"n":6},{"x":3.75,"y":5.65,"n":5},{"x":3.75,"y":5.75,"n":2},{"x":3.75,"y":5.85,"n":1},{"x":3.75,"y":6.15,"n":1},{"x":3.75,"y":6.25,"n":1},{"x":3.75,"y":6.55,"n":1},{"x":3.85,"y":1.95,"n":4},{"x":3.85,"y":2.25,"n":24},{"x":3.85,"y":2.35,"n":13},{"x":3.85,"y":2.45,"n":23},{"x":3.85,"y":2.55,"n":86},{"x":3.85,"y":2.65,"n":59},{"x":3.85,"y":2.75,"n":80},{"x":3.85,"y":2.85,"n":75},{"x":3.85,"y":2.95,"n":71},{"x":3.85,"y":3.05,"n":89},{"x":3.85,"y":3.15,"n":75},{"x":3.85,"y":3.25,"n":68},{"x":3.85,"y":3.35,"n":68},{"x":3.85,"y":3.45,"n":84},{"x":3.85,"y":3.55,"n":58},{"x":3.85,"y":3.65,"n":70},{"x":3.85,"y":3.75,"n":55},{"x":3.85,"y":3.85,"n":50},{"x":3.85,"y":3.95,"n":48},{"x":3.85,"y":4.05,"n":54},{"x":3.85,"y":4.15,"n":49},{"x":3.85,"y":4.25,"n":42},{"x":3.85,"y":4.35,"n":30},{"x":3.85,"y":4.45,"n":48},{"x":3.85,"y":4.55,"n":35},{"x":3.85,"y":4.65,"n":37},{"x":3.85,"y":4.75,"n":34},{"x":3.85,"y":4.85,"n":29},{"x":3.85,"y":4.95,"n":24},{"x":3.85,"y":5.05,"n":25},{"x":3.85,"y":5.15,"n":17},{"x":3.85,"y":5.25,"n":11},{"x":3.85,"y":5.35,"n":17},{"x":3.85,"y":5.45,"n":13},{"x":3.85,"y":5.55,"n":6},{"x":3.85,"y":5.65,"n":10},{"x":3.85,"y":5.75,"n":2},{"x":3.85,"y":5.85,"n":1},{"x":3.85,"y":5.95,"n":1},{"x":3.85,"y":6.15,"n":1},{"x":3.85,"y":6.25,"n":1},{"x":3.85,"y":6.35,"n":2},{"x":3.95,"y":1.95,"n":6},{"x":3.95,"y":2.25,"n":10},{"x":3.95,"y":2.35,"n":6},{"x":3.95,"y":2.45,"n":9},{"x":3.95,"y":2.55,"n":86},{"x":3.95,"y":2.65,"n":35},{"x":3.95,"y":2.75,"n":56},{"x":3.95,"y":2.85,"n":72},{"x":3.95,"y":2.95,"n":109},{"x":3.95,"y":3.05,"n":123},{"x":3.95,"y":3.15,"n":131},{"x":3.95,"y":3.25,"n":151},{"x":3.95,"y":3.35,"n":148},{"x":3.95,"y":3.45,"n":123},{"x":3.95,"y":3.55,"n":137},{"x":3.95,"y":3.65,"n":109},{"x":3.95,"y":3.75,"n":98},{"x":3.95,"y":3.85,"n":100},{"x":3.95,"y":3.95,"n":81},{"x":3.95,"y":4.05,"n":84},{"x":3.95,"y":4.15,"n":90},{"x":3.95,"y":4.25,"n":66},{"x":3.95,"y":4.35,"n":93},{"x":3.95,"y":4.45,"n":79},{"x":3.95,"y":4.55,"n":65},{"x":3.95,"y":4.65,"n":72},{"x":3.95,"y":4.75,"n":87},{"x":3.95,"y":4.85,"n":64},{"x":3.95,"y":4.95,"n":78},{"x":3.95,"y":5.05,"n":75},{"x":3.95,"y":5.15,"n":90},{"x":3.95,"y":5.25,"n":40},{"x":3.95,"y":5.35,"n":63},{"x":3.95,"y":5.45,"n":56},{"x":3.95,"y":5.55,"n":39},{"x":3.95,"y":5.65,"n":39},{"x":3.95,"y":5.75,"n":35},{"x":3.95,"y":5.85,"n":19},{"x":3.95,"y":5.95,"n":23},{"x":3.95,"y":6.05,"n":14},{"x":3.95,"y":6.15,"n":20},{"x":3.95,"y":6.25,"n":16},{"x":3.95,"y":6.35,"n":6},{"x":3.95,"y":6.45,"n":4},{"x":3.95,"y":6.55,"n":3},{"x":4.05,"y":1.95,"n":4},{"x":4.05,"y":2.25,"n":4},{"x":4.05,"y":2.45,"n":1},{"x":4.05,"y":2.55,"n":26},{"x":4.05,"y":2.65,"n":18},{"x":4.05,"y":2.75,"n":25},{"x":4.05,"y":2.85,"n":31},{"x":4.05,"y":2.95,"n":31},{"x":4.05,"y":3.05,"n":45},{"x":4.05,"y":3.15,"n":29},{"x":4.05,"y":3.25,"n":35},{"x":4.05,"y":3.35,"n":43},{"x":4.05,"y":3.45,"n":45},{"x":4.05,"y":3.55,"n":36},{"x":4.05,"y":3.65,"n":50},{"x":4.05,"y":3.75,"n":46},{"x":4.05,"y":3.85,"n":50},{"x":4.05,"y":3.95,"n":30},{"x":4.05,"y":4.05,"n":38},{"x":4.05,"y":4.15,"n":31},{"x":4.05,"y":4.25,"n":40},{"x":4.05,"y":4.35,"n":56},{"x":4.05,"y":4.45,"n":37},{"x":4.05,"y":4.55,"n":37},{"x":4.05,"y":4.65,"n":25},{"x":4.05,"y":4.75,"n":19},{"x":4.05,"y":4.85,"n":28},{"x":4.05,"y":4.95,"n":28},{"x":4.05,"y":5.05,"n":30},{"x":4.05,"y":5.15,"n":17},{"x":4.05,"y":5.25,"n":21},{"x":4.05,"y":5.35,"n":30},{"x":4.05,"y":5.45,"n":28},{"x":4.05,"y":5.55,"n":26},{"x":4.05,"y":5.65,"n":20},{"x":4.05,"y":5.75,"n":19},{"x":4.05,"y":5.85,"n":18},{"x":4.05,"y":5.95,"n":13},{"x":4.05,"y":6.05,"n":5},{"x":4.05,"y":6.15,"n":3},{"x":4.05,"y":6.25,"n":2},{"x":4.05,"y":6.35,"n":6},{"x":4.05,"y":6.45,"n":1},{"x":4.05,"y":6.55,"n":1},{"x":4.05,"y":6.65,"n":3},{"x":4.15,"y":1.95,"n":2},{"x":4.15,"y":2.25,"n":2},{"x":4.15,"y":2.35,"n":7},{"x":4.15,"y":2.45,"n":10},{"x":4.15,"y":2.55,"n":14},{"x":4.15,"y":2.65,"n":23},{"x":4.15,"y":2.75,"n":32},{"x":4.15,"y":2.85,"n":33},{"x":4.15,"y":2.95,"n":56},{"x":4.15,"y":3.05,"n":64},{"x":4.15,"y":3.15,"n":76},{"x":4.15,"y":3.25,"n":74},{"x":4.15,"y":3.35,"n":81},{"x":4.15,"y":3.45,"n":94},{"x":4.15,"y":3.55,"n":116},{"x":4.15,"y":3.65,"n":98},{"x":4.15,"y":3.75,"n":102},{"x":4.15,"y":3.85,"n":90},{"x":4.15,"y":3.95,"n":83},{"x":4.15,"y":4.05,"n":90},{"x":4.15,"y":4.15,"n":104},{"x":4.15,"y":4.25,"n":83},{"x":4.15,"y":4.35,"n":82},{"x":4.15,"y":4.45,"n":74},{"x":4.15,"y":4.55,"n":79},{"x":4.15,"y":4.65,"n":60},{"x":4.15,"y":4.75,"n":66},{"x":4.15,"y":4.85,"n":72},{"x":4.15,"y":4.95,"n":71},{"x":4.15,"y":5.05,"n":62},{"x":4.15,"y":5.15,"n":62},{"x":4.15,"y":5.25,"n":68},{"x":4.15,"y":5.35,"n":58},{"x":4.15,"y":5.45,"n":34},{"x":4.15,"y":5.55,"n":29},{"x":4.15,"y":5.65,"n":18},{"x":4.15,"y":5.75,"n":19},{"x":4.15,"y":5.85,"n":23},{"x":4.15,"y":5.95,"n":21},{"x":4.15,"y":6.05,"n":14},{"x":4.15,"y":6.15,"n":9},{"x":4.15,"y":6.25,"n":17},{"x":4.15,"y":6.35,"n":14},{"x":4.15,"y":6.45,"n":11},{"x":4.15,"y":6.55,"n":11},{"x":4.15,"y":6.65,"n":1},{"x":4.25,"y":2.55,"n":1},{"x":4.25,"y":2.65,"n":1},{"x":4.25,"y":2.75,"n":3},{"x":4.25,"y":2.95,"n":2},{"x":4.25,"y":3.05,"n":7},{"x":4.25,"y":3.15,"n":9},{"x":4.25,"y":3.25,"n":7},{"x":4.25,"y":3.35,"n":5},{"x":4.25,"y":3.45,"n":6},{"x":4.25,"y":3.55,"n":8},{"x":4.25,"y":3.65,"n":9},{"x":4.25,"y":3.75,"n":6},{"x":4.25,"y":3.85,"n":10},{"x":4.25,"y":3.95,"n":8},{"x":4.25,"y":4.05,"n":16},{"x":4.25,"y":4.15,"n":11},{"x":4.25,"y":4.25,"n":8},{"x":4.25,"y":4.35,"n":13},{"x":4.25,"y":4.45,"n":8},{"x":4.25,"y":4.55,"n":13},{"x":4.25,"y":4.65,"n":18},{"x":4.25,"y":4.75,"n":10},{"x":4.25,"y":4.85,"n":13},{"x":4.25,"y":4.95,"n":11},{"x":4.25,"y":5.05,"n":10},{"x":4.25,"y":5.15,"n":6},{"x":4.25,"y":5.25,"n":5},{"x":4.25,"y":5.35,"n":8},{"x":4.25,"y":5.45,"n":4},{"x":4.25,"y":5.55,"n":4},{"x":4.25,"y":5.65,"n":5},{"x":4.25,"y":5.75,"n":1},{"x":4.25,"y":5.85,"n":4},{"x":4.25,"y":5.95,"n":5},{"x":4.25,"y":6.05,"n":2},{"x":4.25,"y":6.15,"n":1},{"x":4.25,"y":6.25,"n":1},{"x":4.25,"y":6.35,"n":1},{"x":4.25,"y":6.55,"n":2},{"x":4.25,"y":6.65,"n":2},{"x":4.35,"y":3.45,"n":1},{"x":4.35,"y":3.65,"n":2},{"x":4.35,"y":3.75,"n":1},{"x":4.35,"y":3.95,"n":1},{"x":4.35,"y":4.05,"n":1},{"x":4.35,"y":4.15,"n":5},{"x":4.35,"y":4.25,"n":3},{"x":4.35,"y":4.35,"n":1},{"x":4.35,"y":4.45,"n":4},{"x":4.35,"y":4.55,"n":6},{"x":4.35,"y":4.65,"n":4},{"x":4.35,"y":4.75,"n":2},{"x":4.35,"y":4.85,"n":3},{"x":4.35,"y":4.95,"n":1},{"x":4.35,"y":5.35,"n":2},{"x":4.35,"y":5.45,"n":1},{"x":4.35,"y":5.55,"n":2},{"x":4.35,"y":5.95,"n":1},{"x":4.35,"y":6.55,"n":1},{"x":4.45,"y":3.15,"n":1},{"x":4.45,"y":3.25,"n":1},{"x":4.45,"y":3.35,"n":1},{"x":4.45,"y":4.75,"n":2},{"x":4.45,"y":4.85,"n":3},{"x":4.45,"y":4.95,"n":1},{"x":4.65,"y":3.85,"n":1},{"x":4.65,"y":4.15,"n":2},{"x":4.75,"y":3.55,"n":1},{"x":4.75,"y":3.65,"n":2}]},"m1_errors":{"bin":0.1,"cells":[{"x":2.45,"y":-0.55,"n":9},{"x":2.45,"y":-0.45,"n":14},{"x":2.45,"y":-0.25,"n":7},{"x":2.45,"y":-0.15,"n":80},{"x":2.45,"y":-0.05,"n":29},{"x":2.45,"y":0.05,"n":39},{"x":2.45,"y":0.15,"n":42},{"x":2.45,"y":0.25,"n":33},{"x":2.45,"y":0.35,"n":32},{"x":2.45,"y":0.45,"n":27},{"x":2.45,"y":0.55,"n":18},{"x":2.45,"y":0.65,"n":22},{"x":2.45,"y":0.75,"n":17},{"x":2.45,"y":0.85,"n":8},{"x":2.45,"y":0.95,"n":10},{"x":2.45,"y":1.05,"n":3},{"x":2.45,"y":1.25,"n":4},{"x":2.45,"y":1.35,"n":7},{"x":2.45,"y":1.65,"n":1},{"x":2.45,"y":1.85,"n":1},{"x":2.45,"y":1.95,"n":1},{"x":2.45,"y":2.05,"n":1},{"x":2.55,"y":-0.65,"n":20},{"x":2.55,"y":-0.55,"n":4},{"x":2.55,"y":-0.35,"n":21},{"x":2.55,"y":-0.25,"n":116},{"x":2.55,"y":-0.15,"n":49},{"x":2.55,"y":-0.05,"n":73},{"x":2.55,"y":0.05,"n":74},{"x":2.55,"y":0.15,"n":56},{"x":2.55,"y":0.25,"n":45},{"x":2.55,"y":0.35,"n":47},{"x":2.55,"y":0.45,"n":37},{"x":2.55,"y":0.55,"n":25},{"x":2.55,"y":0.65,"n":22},{"x":2.55,"y":0.75,"n":16},{"x":2.55,"y":0.85,"n":9},{"x":2.55,"y":0.95,"n":6},{"x":2.55,"y":1.05,"n":2},{"x":2.55,"y":1.15,"n":6},{"x":2.55,"y":1.25,"n":5},{"x":2.55,"y":1.35,"n":6},{"x":2.55,"y":1.45,"n":1},{"x":2.55,"y":1.55,"n":1},{"x":2.55,"y":1.75,"n":1},{"x":2.55,"y":1.85,"n":1},{"x":2.65,"y":-0.75,"n":13},{"x":2.65,"y":-0.65,"n":24},{"x":2.65,"y":-0.55,"n":1},{"x":2.65,"y":-0.45,"n":12},{"x":2.65,"y":-0.35,"n":111},{"x":2.65,"y":-0.25,"n":48},{"x":2.65,"y":-0.15,"n":54},{"x":2.65,"y":-0.05,"n":101},{"x":2.65,"y":0.05,"n":61},{"x":2.65,"y":0.15,"n":50},{"x":2.65,"y":0.25,"n":41},{"x":2.65,"y":0.35,"n":34},{"x":2.65,"y":0.45,"n":32},{"x":2.65,"y":0.55,"n":22},{"x":2.65,"y":0.65,"n":15},{"x":2.65,"y":0.75,"n":17},{"x":2.65,"y":0.85,"n":8},{"x":2.65,"y":0.95,"n":9},{"x":2.65,"y":1.05,"n":7},{"x":2.65,"y":1.15,"n":2},{"x":2.65,"y":1.25,"n":4},{"x":2.65,"y":1.35,"n":4},{"x":2.65,"y":1.45,"n":1},{"x":2.65,"y":1.55,"n":1},{"x":2.65,"y":1.65,"n":1},{"x":2.65,"y":2.25,"n":1},{"x":2.65,"y":2.65,"n":1},{"x":2.75,"y":-1.25,"n":1},{"x":2.75,"y":-0.95,"n":1},{"x":2.75,"y":-0.85,"n":78},{"x":2.75,"y":-0.75,"n":57},{"x":2.75,"y":-0.55,"n":10},{"x":2.75,"y":-0.45,"n":324},{"x":2.75,"y":-0.35,"n":109},{"x":2.75,"y":-0.25,"n":153},{"x":2.75,"y":-0.15,"n":211},{"x":2.75,"y":-0.05,"n":112},{"x":2.75,"y":0.05,"n":107},{"x":2.75,"y":0.15,"n":104},{"x":2.75,"y":0.25,"n":96},{"x":2.75,"y":0.35,"n":68},{"x":2.75,"y":0.45,"n":56},{"x":2.75,"y":0.55,"n":55},{"x":2.75,"y":0.65,"n":41},{"x":2.75,"y":0.75,"n":37},{"x":2.75,"y":0.85,"n":19},{"x":2.75,"y":0.95,"n":16},{"x":2.75,"y":1.05,"n":16},{"x":2.75,"y":1.15,"n":12},{"x":2.75,"y":1.25,"n":8},{"x":2.75,"y":1.35,"n":8},{"x":2.75,"y":1.45,"n":9},{"x":2.75,"y":1.55,"n":8},{"x":2.75,"y":1.65,"n":4},{"x":2.75,"y":1.75,"n":4},{"x":2.75,"y":1.85,"n":2},{"x":2.75,"y":1.95,"n":1},{"x":2.75,"y":2.15,"n":2},{"x":2.75,"y":2.35,"n":2},{"x":2.75,"y":2.55,"n":2},{"x":2.75,"y":2.75,"n":1},{"x":2.85,"y":-1.25,"n":1},{"x":2.85,"y":-1.05,"n":1},{"x":2.85,"y":-0.95,"n":2},{"x":2.85,"y":-0.85,"n":26},{"x":2.85,"y":-0.65,"n":9},{"x":2.85,"y":-0.55,"n":39},{"x":2.85,"y":-0.45,"n":21},{"x":2.85,"y":-0.35,"n":23},{"x":2.85,"y":-0.25,"n":48},{"x":2.85,"y":-0.15,"n":23},{"x":2.85,"y":-0.05,"n":18},{"x":2.85,"y":0.05,"n":15},{"x":2.85,"y":0.15,"n":19},{"x":2.85,"y":0.25,"n":30},{"x":2.85,"y":0.35,"n":26},{"x":2.85,"y":0.45,"n":16},{"x":2.85,"y":0.55,"n":13},{"x":2.85,"y":0.65,"n":10},{"x":2.85,"y":0.75,"n":8},{"x":2.85,"y":0.85,"n":6},{"x":2.85,"y":0.95,"n":6},{"x":2.85,"y":1.05,"n":6},{"x":2.85,"y":1.15,"n":4},{"x":2.85,"y":1.25,"n":3},{"x":2.85,"y":1.35,"n":1},{"x":2.85,"y":1.45,"n":1},{"x":2.85,"y":1.55,"n":1},{"x":2.85,"y":1.65,"n":2},{"x":2.95,"y":-2.95,"n":1},{"x":2.95,"y":-1.65,"n":1},{"x":2.95,"y":-1.35,"n":1},{"x":2.95,"y":-1.05,"n":27},{"x":2.95,"y":-0.95,"n":26},{"x":2.95,"y":-0.85,"n":3},{"x":2.95,"y":-0.75,"n":10},{"x":2.95,"y":-0.65,"n":154},{"x":2.95,"y":-0.55,"n":66},{"x":2.95,"y":-0.45,"n":81},{"x":2.95,"y":-0.35,"n":206},{"x":2.95,"y":-0.25,"n":101},{"x":2.95,"y":-0.15,"n":97},{"x":2.95,"y":-0.05,"n":91},{"x":2.95,"y":0.05,"n":106},{"x":2.95,"y":0.15,"n":87},{"x":2.95,"y":0.25,"n":65},{"x":2.95,"y":0.35,"n":59},{"x":2.95,"y":0.45,"n":46},{"x":2.95,"y":0.55,"n":43},{"x":2.95,"y":0.65,"n":34},{"x":2.95,"y":0.75,"n":27},{"x":2.95,"y":0.85,"n":12},{"x":2.95,"y":0.95,"n":14},{"x":2.95,"y":1.05,"n":8},{"x":2.95,"y":1.15,"n":10},{"x":2.95,"y":1.25,"n":8},{"x":2.95,"y":1.35,"n":5},{"x":2.95,"y":1.45,"n":7},{"x":2.95,"y":1.55,"n":1},{"x":2.95,"y":1.65,"n":1},{"x":2.95,"y":1.95,"n":3},{"x":2.95,"y":2.05,"n":1},{"x":2.95,"y":2.55,"n":1},{"x":3.05,"y":-1.05,"n":4},{"x":3.05,"y":-0.75,"n":3},{"x":3.05,"y":-0.65,"n":2},{"x":3.05,"y":-0.55,"n":1},{"x":3.05,"y":-0.45,"n":4},{"x":3.05,"y":-0.35,"n":4},{"x":3.05,"y":-0.25,"n":5},{"x":3.05,"y":-0.15,"n":4},{"x":3.05,"y":-0.05,"n":3},{"x":3.05,"y":0.05,"n":5},{"x":3.05,"y":0.15,"n":2},{"x":3.05,"y":0.25,"n":3},{"x":3.05,"y":0.35,"n":6},{"x":3.05,"y":0.45,"n":3},{"x":3.05,"y":0.85,"n":1},{"x":3.15,"y":-0.55,"n":5},{"x":3.15,"y":-0.45,"n":1},{"x":3.15,"y":-0.25,"n":1},{"x":3.15,"y":-0.05,"n":4},{"x":3.15,"y":0.15,"n":2},{"x":3.15,"y":0.45,"n":2},{"x":3.15,"y":0.65,"n":1},{"x":3.15,"y":0.75,"n":1},{"x":3.15,"y":1.15,"n":1},{"x":3.45,"y":-0.85,"n":1},{"x":3.45,"y":-0.75,"n":1},{"x":3.45,"y":-0.55,"n":2},{"x":3.45,"y":-0.45,"n":3},{"x":3.45,"y":-0.35,"n":3},{"x":3.45,"y":-0.25,"n":2},{"x":3.45,"y":0.15,"n":1},{"x":3.55,"y":0.05,"n":1},{"x":3.55,"y":0.15,"n":1},{"x":3.55,"y":0.25,"n":2},{"x":3.55,"y":0.35,"n":1},{"x":3.55,"y":0.45,"n":1},{"x":3.65,"y":-1.35,"n":4},{"x":3.65,"y":-1.15,"n":2},{"x":3.65,"y":-1.05,"n":10},{"x":3.65,"y":-0.95,"n":7},{"x":3.65,"y":-0.85,"n":13},{"x":3.65,"y":-0.75,"n":14},{"x":3.65,"y":-0.65,"n":14},{"x":3.65,"y":-0.55,"n":13},{"x":3.65,"y":-0.45,"n":19},{"x":3.65,"y":-0.35,"n":13},{"x":3.65,"y":-0.25,"n":8},{"x":3.65,"y":-0.15,"n":18},{"x":3.65,"y":-0.05,"n":17},{"x":3.65,"y":0.05,"n":12},{"x":3.65,"y":0.15,"n":4},{"x":3.65,"y":0.25,"n":13},{"x":3.65,"y":0.35,"n":10},{"x":3.65,"y":0.45,"n":12},{"x":3.65,"y":0.55,"n":14},{"x":3.65,"y":0.65,"n":13},{"x":3.65,"y":0.75,"n":7},{"x":3.65,"y":0.85,"n":13},{"x":3.65,"y":0.95,"n":8},{"x":3.65,"y":1.05,"n":5},{"x":3.65,"y":1.15,"n":9},{"x":3.65,"y":1.25,"n":10},{"x":3.65,"y":1.35,"n":6},{"x":3.65,"y":1.45,"n":8},{"x":3.65,"y":1.55,"n":3},{"x":3.65,"y":1.65,"n":4},{"x":3.65,"y":1.75,"n":1},{"x":3.75,"y":-1.85,"n":1},{"x":3.75,"y":-1.45,"n":7},{"x":3.75,"y":-1.35,"n":6},{"x":3.75,"y":-1.25,"n":27},{"x":3.75,"y":-1.15,"n":11},{"x":3.75,"y":-1.05,"n":20},{"x":3.75,"y":-0.95,"n":26},{"x":3.75,"y":-0.85,"n":29},{"x":3.75,"y":-0.75,"n":32},{"x":3.75,"y":-0.65,"n":36},{"x":3.75,"y":-0.55,"n":47},{"x":3.75,"y":-0.45,"n":42},{"x":3.75,"y":-0.35,"n":49},{"x":3.75,"y":-0.25,"n":36},{"x":3.75,"y":-0.15,"n":43},{"x":3.75,"y":-0.05,"n":27},{"x":3.75,"y":0.05,"n":28},{"x":3.75,"y":0.15,"n":40},{"x":3.75,"y":0.25,"n":25},{"x":3.75,"y":0.35,"n":15},{"x":3.75,"y":0.45,"n":30},{"x":3.75,"y":0.55,"n":19},{"x":3.75,"y":0.65,"n":15},{"x":3.75,"y":0.75,"n":18},{"x":3.75,"y":0.85,"n":11},{"x":3.75,"y":0.95,"n":9},{"x":3.75,"y":1.05,"n":13},{"x":3.75,"y":1.15,"n":11},{"x":3.75,"y":1.25,"n":26},{"x":3.75,"y":1.35,"n":9},{"x":3.75,"y":1.45,"n":5},{"x":3.75,"y":1.55,"n":12},{"x":3.75,"y":1.65,"n":11},{"x":3.75,"y":1.75,"n":6},{"x":3.75,"y":1.85,"n":6},{"x":3.75,"y":1.95,"n":1},{"x":3.75,"y":2.05,"n":2},{"x":3.75,"y":2.45,"n":1},{"x":3.75,"y":2.55,"n":1},{"x":3.75,"y":2.75,"n":1},{"x":3.85,"y":-1.95,"n":2},{"x":3.85,"y":-1.85,"n":2},{"x":3.85,"y":-1.55,"n":30},{"x":3.85,"y":-1.45,"n":18},{"x":3.85,"y":-1.35,"n":50},{"x":3.85,"y":-1.25,"n":70},{"x":3.85,"y":-1.15,"n":72},{"x":3.85,"y":-1.05,"n":74},{"x":3.85,"y":-0.95,"n":78},{"x":3.85,"y":-0.85,"n":82},{"x":3.85,"y":-0.75,"n":79},{"x":3.85,"y":-0.65,"n":75},{"x":3.85,"y":-0.55,"n":73},{"x":3.85,"y":-0.45,"n":71},{"x":3.85,"y":-0.35,"n":67},{"x":3.85,"y":-0.25,"n":67},{"x":3.85,"y":-0.15,"n":65},{"x":3.85,"y":-0.05,"n":46},{"x":3.85,"y":0.05,"n":49},{"x":3.85,"y":0.15,"n":59},{"x":3.85,"y":0.25,"n":51},{"x":3.85,"y":0.35,"n":42},{"x":3.85,"y":0.45,"n":41},{"x":3.85,"y":0.55,"n":33},{"x":3.85,"y":0.65,"n":46},{"x":3.85,"y":0.75,"n":34},{"x":3.85,"y":0.85,"n":38},{"x":3.85,"y":0.95,"n":31},{"x":3.85,"y":1.05,"n":28},{"x":3.85,"y":1.15,"n":25},{"x":3.85,"y":1.25,"n":15},{"x":3.85,"y":1.35,"n":19},{"x":3.85,"y":1.45,"n":14},{"x":3.85,"y":1.55,"n":14},{"x":3.85,"y":1.65,"n":8},{"x":3.85,"y":1.75,"n":7},{"x":3.85,"y":1.85,"n":7},{"x":3.85,"y":1.95,"n":2},{"x":3.85,"y":2.05,"n":1},{"x":3.85,"y":2.25,"n":1},{"x":3.85,"y":2.35,"n":1},{"x":3.85,"y":2.45,"n":1},{"x":3.85,"y":2.55,"n":1},{"x":3.95,"y":-2.05,"n":6},{"x":3.95,"y":-1.75,"n":1},{"x":3.95,"y":-1.65,"n":12},{"x":3.95,"y":-1.55,"n":9},{"x":3.95,"y":-1.45,"n":49},{"x":3.95,"y":-1.35,"n":64},{"x":3.95,"y":-1.25,"n":45},{"x":3.95,"y":-1.15,"n":69},{"x":3.95,"y":-1.05,"n":95},{"x":3.95,"y":-0.95,"n":102},{"x":3.95,"y":-0.85,"n":138},{"x":3.95,"y":-0.75,"n":147},{"x":3.95,"y":-0.65,"n":141},{"x":3.95,"y":-0.55,"n":138},{"x":3.95,"y":-0.45,"n":124},{"x":3.95,"y":-0.35,"n":128},{"x":3.95,"y":-0.25,"n":101},{"x":3.95,"y":-0.15,"n":101},{"x":3.95,"y":-0.05,"n":77},{"x":3.95,"y":0.05,"n":101},{"x":3.95,"y":0.15,"n":81},{"x":3.95,"y":0.25,"n":72},{"x":3.95,"y":0.35,"n":76},{"x":3.95,"y":0.45,"n":102},{"x":3.95,"y":0.55,"n":66},{"x":3.95,"y":0.65,"n":64},{"x":3.95,"y":0.75,"n":93},{"x":3.95,"y":0.85,"n":57},{"x":3.95,"y":0.95,"n":76},{"x":3.95,"y":1.05,"n":75},{"x":3.95,"y":1.15,"n":89},{"x":3.95,"y":1.25,"n":55},{"x":3.95,"y":1.35,"n":62},{"x":3.95,"y":1.45,"n":54},{"x":3.95,"y":1.55,"n":46},{"x":3.95,"y":1.65,"n":45},{"x":3.95,"y":1.75,"n":35},{"x":3.95,"y":1.85,"n":21},{"x":3.95,"y":1.95,"n":22},{"x":3.95,"y":2.05,"n":18},{"x":3.95,"y":2.15,"n":17},{"x":3.95,"y":2.25,"n":15},{"x":3.95,"y":2.35,"n":13},{"x":3.95,"y":2.45,"n":3},{"x":3.95,"y":2.55,"n":4},{"x":3.95,"y":2.65,"n":1},{"x":4.05,"y":-2.05,"n":4},{"x":4.05,"y":-1.85,"n":1},{"x":4.05,"y":-1.75,"n":3},{"x":4.05,"y":-1.55,"n":4},{"x":4.05,"y":-1.45,"n":32},{"x":4.05,"y":-1.35,"n":19},{"x":4.05,"y":-1.25,"n":29},{"x":4.05,"y":-1.15,"n":24},{"x":4.05,"y":-1.05,"n":42},{"x":4.05,"y":-0.95,"n":39},{"x":4.05,"y":-0.85,"n":26},{"x":4.05,"y":-0.75,"n":35},{"x":4.05,"y":-0.65,"n":58},{"x":4.05,"y":-0.55,"n":34},{"x":4.05,"y":-0.45,"n":42},{"x":4.05,"y":-0.35,"n":50},{"x":4.05,"y":-0.25,"n":46},{"x":4.05,"y":-0.15,"n":44},{"x":4.05,"y":-0.05,"n":33},{"x":4.05,"y":0.05,"n":40},{"x":4.05,"y":0.15,"n":30},{"x":4.05,"y":0.25,"n":43},{"x":4.05,"y":0.35,"n":48},{"x":4.05,"y":0.45,"n":38},{"x":4.05,"y":0.55,"n":37},{"x":4.05,"y":0.65,"n":18},{"x":4.05,"y":0.75,"n":26},{"x":4.05,"y":0.85,"n":30},{"x":4.05,"y":0.95,"n":21},{"x":4.05,"y":1.05,"n":29},{"x":4.05,"y":1.15,"n":20},{"x":4.05,"y":1.25,"n":32},{"x":4.05,"y":1.35,"n":21},{"x":4.05,"y":1.45,"n":28},{"x":4.05,"y":1.55,"n":22},{"x":4.05,"y":1.65,"n":20},{"x":4.05,"y":1.75,"n":16},{"x":4.05,"y":1.85,"n":20},{"x":4.05,"y":1.95,"n":8},{"x":4.05,"y":2.05,"n":4},{"x":4.05,"y":2.15,"n":4},{"x":4.05,"y":2.25,"n":1},{"x":4.05,"y":2.35,"n":5},{"x":4.05,"y":2.45,"n":2},{"x":4.05,"y":2.55,"n":3},{"x":4.15,"y":-2.25,"n":1},{"x":4.15,"y":-2.15,"n":1},{"x":4.15,"y":-1.95,"n":1},{"x":4.15,"y":-1.85,"n":5},{"x":4.15,"y":-1.75,"n":8},{"x":4.15,"y":-1.65,"n":17},{"x":4.15,"y":-1.55,"n":16},{"x":4.15,"y":-1.45,"n":33},{"x":4.15,"y":-1.35,"n":29},{"x":4.15,"y":-1.25,"n":48},{"x":4.15,"y":-1.15,"n":59},{"x":4.15,"y":-1.05,"n":81},{"x":4.15,"y":-0.95,"n":67},{"x":4.15,"y":-0.85,"n":73},{"x":4.15,"y":-0.75,"n":86},{"x":4.15,"y":-0.65,"n":120},{"x":4.15,"y":-0.55,"n":103},{"x":4.15,"y":-0.45,"n":96},{"x":4.15,"y":-0.35,"n":103},{"x":4.15,"y":-0.25,"n":77},{"x":4.15,"y":-0.15,"n":98},{"x":4.15,"y":-0.05,"n":91},{"x":4.15,"y":0.05,"n":97},{"x":4.15,"y":0.15,"n":71},{"x":4.15,"y":0.25,"n":84},{"x":4.15,"y":0.35,"n":75},{"x":4.15,"y":0.45,"n":72},{"x":4.15,"y":0.55,"n":59},{"x":4.15,"y":0.65,"n":73},{"x":4.15,"y":0.75,"n":73},{"x":4.15,"y":0.85,"n":53},{"x":4.15,"y":0.95,"n":73},{"x":4.15,"y":1.05,"n":69},{"x":4.15,"y":1.15,"n":57},{"x":4.15,"y":1.25,"n":42},{"x":4.15,"y":1.35,"n":28},{"x":4.15,"y":1.45,"n":25},{"x":4.15,"y":1.55,"n":18},{"x":4.15,"y":1.65,"n":27},{"x":4.15,"y":1.75,"n":17},{"x":4.15,"y":1.85,"n":13},{"x":4.15,"y":1.95,"n":13},{"x":4.15,"y":2.05,"n":15},{"x":4.15,"y":2.15,"n":17},{"x":4.15,"y":2.25,"n":11},{"x":4.15,"y":2.35,"n":13},{"x":4.15,"y":2.45,"n":1},{"x":4.25,"y":-1.65,"n":1},{"x":4.25,"y":-1.55,"n":1},{"x":4.25,"y":-1.45,"n":3},{"x":4.25,"y":-1.35,"n":1},{"x":4.25,"y":-1.25,"n":2},{"x":4.25,"y":-1.15,"n":7},{"x":4.25,"y":-1.05,"n":8},{"x":4.25,"y":-0.95,"n":8},{"x":4.25,"y":-0.85,"n":6},{"x":4.25,"y":-0.75,"n":6},{"x":4.25,"y":-0.65,"n":9},{"x":4.25,"y":-0.55,"n":7},{"x":4.25,"y":-0.45,"n":7},{"x":4.25,"y":-0.35,"n":10},{"x":4.25,"y":-0.25,"n":11},{"x":4.25,"y":-0.15,"n":12},{"x":4.25,"y":-0.05,"n":11},{"x":4.25,"y":0.05,"n":12},{"x":4.25,"y":0.15,"n":10},{"x":4.25,"y":0.25,"n":9},{"x":4.25,"y":0.35,"n":14},{"x":4.25,"y":0.45,"n":16},{"x":4.25,"y":0.55,"n":13},{"x":4.25,"y":0.65,"n":10},{"x":4.25,"y":0.75,"n":11},{"x":4.25,"y":0.85,"n":9},{"x":4.25,"y":0.95,"n":6},{"x":4.25,"y":1.05,"n":4},{"x":4.25,"y":1.15,"n":9},{"x":4.25,"y":1.25,"n":3},{"x":4.25,"y":1.35,"n":6},{"x":4.25,"y":1.45,"n":3},{"x":4.25,"y":1.55,"n":4},{"x":4.25,"y":1.65,"n":4},{"x":4.25,"y":1.75,"n":2},{"x":4.25,"y":1.85,"n":3},{"x":4.25,"y":2.05,"n":2},{"x":4.25,"y":2.35,"n":2},{"x":4.25,"y":2.45,"n":2},{"x":4.35,"y":-0.95,"n":1},{"x":4.35,"y":-0.65,"n":2},{"x":4.35,"y":-0.55,"n":1},{"x":4.35,"y":-0.45,"n":1},{"x":4.35,"y":-0.25,"n":3},{"x":4.35,"y":-0.15,"n":4},{"x":4.35,"y":-0.05,"n":3},{"x":4.35,"y":0.05,"n":1},{"x":4.35,"y":0.15,"n":5},{"x":4.35,"y":0.25,"n":4},{"x":4.35,"y":0.35,"n":5},{"x":4.35,"y":0.45,"n":3},{"x":4.35,"y":0.55,"n":2},{"x":4.35,"y":1.05,"n":2},{"x":4.35,"y":1.15,"n":2},{"x":4.35,"y":1.25,"n":1},{"x":4.35,"y":1.65,"n":1},{"x":4.35,"y":2.15,"n":1},{"x":4.45,"y":-1.35,"n":1},{"x":4.45,"y":-1.15,"n":2},{"x":4.45,"y":0.35,"n":3},{"x":4.45,"y":0.45,"n":2},{"x":4.45,"y":0.55,"n":1},{"x":4.65,"y":-0.85,"n":1},{"x":4.65,"y":-0.55,"n":2},{"x":4.75,"y":-1.15,"n":1},{"x":4.75,"y":-1.05,"n":2}]},"m2_prob":[{"actual":"Above 1,413","bin":0.025,"n":8},{"actual":"Above 1,413","bin":0.05,"n":13},{"actual":"Above 1,413","bin":0.075,"n":53},{"actual":"Above 1,413","bin":0.1,"n":68},{"actual":"Above 1,413","bin":0.125,"n":54},{"actual":"Above 1,413","bin":0.15,"n":112},{"actual":"Above 1,413","bin":0.175,"n":179},{"actual":"Above 1,413","bin":0.2,"n":154},{"actual":"Above 1,413","bin":0.225,"n":68},{"actual":"Above 1,413","bin":0.25,"n":78},{"actual":"Above 1,413","bin":0.275,"n":92},{"actual":"Above 1,413","bin":0.3,"n":90},{"actual":"Above 1,413","bin":0.325,"n":9},{"actual":"Above 1,413","bin":0.35,"n":6},{"actual":"Above 1,413","bin":0.375,"n":4},{"actual":"Above 1,413","bin":0.475,"n":1},{"actual":"Above 1,413","bin":0.525,"n":2},{"actual":"Above 1,413","bin":0.6,"n":6},{"actual":"Above 1,413","bin":0.65,"n":185},{"actual":"Above 1,413","bin":0.675,"n":200},{"actual":"Above 1,413","bin":0.7,"n":670},{"actual":"Above 1,413","bin":0.725,"n":628},{"actual":"Above 1,413","bin":0.75,"n":458},{"actual":"Above 1,413","bin":0.775,"n":1639},{"actual":"Above 1,413","bin":0.8,"n":1590},{"actual":"Above 1,413","bin":0.825,"n":571},{"actual":"Above 1,413","bin":0.85,"n":142},{"actual":"Above 1,413","bin":0.875,"n":523},{"actual":"Above 1,413","bin":0.9,"n":601},{"actual":"Above 1,413","bin":0.925,"n":144},{"actual":"Above 1,413","bin":0.95,"n":14},{"actual":"Above 1,413","bin":0.975,"n":29},{"actual":"Above 1,413","bin":1,"n":7},{"actual":"Above 1,413","bin":1.025,"n":2},{"actual":"Above 1,413","bin":1.1,"n":3},{"actual":"Above 1,413","bin":1.125,"n":3},{"actual":"At or below 1,413","bin":0.025,"n":80},{"actual":"At or below 1,413","bin":0.05,"n":121},{"actual":"At or below 1,413","bin":0.075,"n":311},{"actual":"At or below 1,413","bin":0.1,"n":429},{"actual":"At or below 1,413","bin":0.125,"n":346},{"actual":"At or below 1,413","bin":0.15,"n":596},{"actual":"At or below 1,413","bin":0.175,"n":936},{"actual":"At or below 1,413","bin":0.2,"n":662},{"actual":"At or below 1,413","bin":0.225,"n":148},{"actual":"At or below 1,413","bin":0.25,"n":231},{"actual":"At or below 1,413","bin":0.275,"n":231},{"actual":"At or below 1,413","bin":0.3,"n":195},{"actual":"At or below 1,413","bin":0.325,"n":17},{"actual":"At or below 1,413","bin":0.35,"n":8},{"actual":"At or below 1,413","bin":0.375,"n":7},{"actual":"At or below 1,413","bin":0.475,"n":6},{"actual":"At or below 1,413","bin":0.525,"n":4},{"actual":"At or below 1,413","bin":0.65,"n":49},{"actual":"At or below 1,413","bin":0.675,"n":172},{"actual":"At or below 1,413","bin":0.7,"n":319},{"actual":"At or below 1,413","bin":0.725,"n":171},{"actual":"At or below 1,413","bin":0.75,"n":129},{"actual":"At or below 1,413","bin":0.775,"n":456},{"actual":"At or below 1,413","bin":0.8,"n":363},{"actual":"At or below 1,413","bin":0.825,"n":102},{"actual":"At or below 1,413","bin":0.85,"n":13},{"actual":"At or below 1,413","bin":0.875,"n":74},{"actual":"At or below 1,413","bin":0.9,"n":50},{"actual":"At or below 1,413","bin":0.925,"n":10},{"actual":"At or below 1,413","bin":1.025,"n":1}],"estimates":[{"predictor":"Intercept","m1":2.863,"m1_lo":2.795,"m1_hi":2.93,"m2":0.2384,"m2_lo":0.2043,"m2_hi":0.2725},{"predictor":"South Bay shoreline (1 = yes)","m1":1.248,"m1_lo":1.218,"m1_hi":1.278,"m2":0.6063,"m2_lo":0.5911,"m2_hi":0.6214},{"predictor":"At an outlet (1 = yes)","m1":0.02332,"m1_lo":-0.01879,"m1_hi":0.06544,"m2":-0.009032,"m2_lo":-0.03028,"m2_hi":0.01222},{"predictor":"Days since 0.2 in of rain","m1":-0.0008199,"m1_lo":-0.001004,"m1_hi":-0.000636,"m2":-0.0003378,"m2_lo":-0.0004307,"m2_hi":-0.000245},{"predictor":"Rain in previous 3 days (in)","m1":0.5617,"m1_lo":0.3431,"m1_hi":0.7803,"m2":0.2672,"m2_lo":0.1569,"m2_hi":0.3775},{"predictor":"Month: Feb","m1":0.0702,"m1_lo":-0.01294,"m1_hi":0.1533,"m2":0.06017,"m2_lo":0.01822,"m2_hi":0.1021},{"predictor":"Month: Mar","m1":0.05835,"m1_lo":-0.02797,"m1_hi":0.1447,"m2":0.07824,"m2_lo":0.03469,"m2_hi":0.1218},{"predictor":"Month: Apr","m1":0.06371,"m1_lo":-0.01164,"m1_hi":0.1391,"m2":0.04449,"m2_lo":0.006466,"m2_hi":0.08251},{"predictor":"Month: May","m1":0.1119,"m1_lo":0.04069,"m1_hi":0.183,"m2":-0.0038,"m2_lo":-0.03971,"m2_hi":0.03211},{"predictor":"Month: Jun","m1":-0.008549,"m1_lo":-0.0793,"m1_hi":0.06221,"m2":-0.02509,"m2_lo":-0.06079,"m2_hi":0.01062},{"predictor":"Month: Jul","m1":-0.04559,"m1_lo":-0.1149,"m1_hi":0.02375,"m2":-0.02935,"m2_lo":-0.06433,"m2_hi":0.005641},{"predictor":"Month: Aug","m1":-0.01238,"m1_lo":-0.08228,"m1_hi":0.05752,"m2":0.009475,"m2_lo":-0.02579,"m2_hi":0.04474},{"predictor":"Month: Sep","m1":-0.1407,"m1_lo":-0.2119,"m1_hi":-0.06957,"m2":-0.09531,"m2_lo":-0.1312,"m2_hi":-0.0594},{"predictor":"Month: Oct","m1":-0.2783,"m1_lo":-0.3489,"m1_hi":-0.2077,"m2":-0.1181,"m2_lo":-0.1537,"m2_hi":-0.08251},{"predictor":"Month: Nov","m1":-0.2135,"m1_lo":-0.2861,"m1_hi":-0.141,"m2":-0.05578,"m2_lo":-0.09239,"m2_hi":-0.01916},{"predictor":"Month: Dec","m1":-0.1886,"m1_lo":-0.2605,"m1_hi":-0.1168,"m2":-0.03133,"m2_lo":-0.06758,"m2_hi":0.004918}],"fit":{"rows":14643,"m1_r2":0.38,"m1_rmse":0.78,"m2_r2":0.37,"m2_min":0.039,"m2_max":1.131,"below0":0,"above1":16,"accuracy":80.2,"majority":57.4,"confusion":{"pred_above_actual_above":7417,"pred_above_actual_below":1913,"pred_below_actual_above":989,"pred_below_actual_below":4324}},"scenarios":[{"case":"Spring storm, regular beach","south_bay":0,"outlet_nearby":0,"days_since_rain":2,"rain_prev_3d_in":0.5,"month":"Apr","copies":1605,"chance":41.6},{"case":"Dry fall day, regular beach","south_bay":0,"outlet_nearby":0,"days_since_rain":30,"rain_prev_3d_in":0,"month":"Oct","copies":362,"chance":11},{"case":"Summer day in the South Bay","south_bay":1,"outlet_nearby":0,"days_since_rain":112,"rain_prev_3d_in":0,"month":"Jul","copies":9400,"chance":77.8}],"meta":{"rows":14643,"stations":78,"first":"2022-05-05","last":"2025-12-31","built":"2026-12-09 16:45 PST"}}</script>
+<!-- PAGE-DATA-END -->
+
+<script>
+(function(){
+"use strict";
+var D = JSON.parse(document.getElementById("page-data").textContent);
+if (!D.meta) { document.querySelectorAll("figure").forEach(function(f){ f.insertAdjacentHTML("beforeend","<p class='warn'>Data missing: run scripts/11_page_data.R.</p>"); }); return; }
+var C = {sb:"#D55E00", rest:"#0072B2", all:"#555555", outlet:"#009E73", notOutlet:"#C8C8C8", within:"#E69F00", outside:"#C8C8C8",
+         above:"#CC79A7", below:"#56B4E9", std:"#333333", grid:"#E5E5E5", ink:"#222222"};
+var AREA = {"South Bay shoreline":C.sb, "Rest of county":C.rest, "All beaches":C.all};
+var BANDS = ["0","1","2","3","4-7","8-14","15-30","31+"];
+var BANDLAB = {"0":"0 (rain that day)","1":"1 day","2":"2 days","3":"3 days","4-7":"4–7 days","8-14":"8–14 days","15-30":"15–30 days","31+":"31+ days"};
+var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+var NS = "http://www.w3.org/2000/svg";
+
+function fmt(x, d){ return Number(x).toLocaleString("en-US",{minimumFractionDigits:d||0, maximumFractionDigits:d||0}); }
+function pct(x){ return fmt(x,1) + "%"; }
+function el(tag, a, parent, text){ var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (text !== undefined) e.textContent = text; if (parent) parent.appendChild(e); return e; }
+function clear(svg){ while (svg.firstChild) svg.removeChild(svg.firstChild); }
+function lin(d0,d1,r0,r1){ return function(v){ return r0 + (v-d0)/(d1-d0)*(r1-r0); }; }
+document.querySelectorAll(".nrows").forEach(function(s){ s.textContent = fmt(D.meta.rows); });
+document.getElementById("built").textContent = D.meta.built;
+
+// ---------- tooltip (mouse, touch and keyboard) ----------
+var tip = document.getElementById("tip");
+function showTip(evt, html){
+  tip.innerHTML = html; tip.style.display = "block";
+  var x, y;
+  if (evt && evt.clientX !== undefined && (evt.clientX || evt.clientY)) { x = evt.clientX; y = evt.clientY; }
+  else { var r = evt.target.getBoundingClientRect(); x = r.left + r.width/2; y = r.top; }
+  var w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.max(4, Math.min(window.innerWidth - w - 4, x + 12)) + "px";
+  tip.style.top = Math.max(4, (y - h - 12 < 4 ? y + 16 : y - h - 12)) + "px";
+}
+function hideTip(){ tip.style.display = "none"; }
+function hover(node, html){
+  node.setAttribute("tabindex","0"); node.setAttribute("class",(node.getAttribute("class")||"") + " focusable");
+  node.setAttribute("aria-label", html.replace(/<[^>]+>/g," ").replace(/\s+/g," ").trim());
+  node.addEventListener("pointerenter", function(e){ showTip(e, html); });
+  node.addEventListener("pointermove", function(e){ showTip(e, html); });
+  node.addEventListener("pointerleave", hideTip);
+  node.addEventListener("pointerdown", function(e){ showTip(e, html); });
+  node.addEventListener("focus", function(e){ showTip(e, html); });
+  node.addEventListener("blur", hideTip);
+}
+document.addEventListener("scroll", hideTip, {passive:true});
+
+function yAxis(svg, y, x0, x1, ticks, unit, title, fmtTick){
+  ticks.forEach(function(t){ el("line",{x1:x0,x2:x1,y1:y(t),y2:y(t),stroke:C.grid},svg); el("text",{x:x0-6,y:y(t)+4,"text-anchor":"end","font-size":11},svg,(fmtTick?fmtTick(t):t)+(unit||"")); });
+  if (title) { var g = el("text",{x:14,y:(y(ticks[0])+y(ticks[ticks.length-1]))/2,"text-anchor":"middle","font-size":12,transform:"rotate(-90 14 "+((y(ticks[0])+y(ticks[ticks.length-1]))/2)+")"},svg,title); }
+}
+function legend(boxId, items){
+  var box = document.getElementById(boxId);
+  items.forEach(function(it){ box.insertAdjacentHTML("beforeend","<span style='display:inline-flex;align-items:center;gap:.35rem'><span class='swatch' style='background:"+it[1]+";border-radius:"+(it[2]?"2px":"50%")+"'></span>"+it[0]+"</span>"); });
+}
+function toggles(boxId, names, colors, onChange){
+  var box = document.getElementById(boxId), state = {};
+  names.forEach(function(n){ state[n] = true;
+    var lab = document.createElement("label");
+    lab.innerHTML = "<input type='checkbox' checked> <span class='swatch' style='background:"+colors[n]+"'></span>" + n;
+    lab.querySelector("input").addEventListener("change", function(e){ state[n] = e.target.checked; onChange(state); });
+    box.appendChild(lab); });
+  return state;
+}
+
+// ---------- Figure 1: outlets ----------
+(function(){
+  var svg = document.getElementById("fig1-svg"), rows = D.outlets;
+  legend("fig1-legend", [["Not at an outlet",C.notOutlet,1],["At an outlet",C.outlet,1]]);
+  var L=60,R=630,T=20,B=280, y=lin(0,100,B,T), scopes=["All beaches","Rest of county","South Bay shoreline"];
+  yAxis(svg,y,L,R,[0,25,50,75,100],"","Above 1,413 copies/100 mL (%)");
+  var gw=(R-L)/3, bw=gw*0.32;
+  scopes.forEach(function(s,i){
+    ["Not at an outlet","At an outlet"].forEach(function(o,j){
+      var r = rows.filter(function(z){return z.scope===s && z.outlet===o;})[0]; if(!r) return;
+      var x = L + gw*i + gw*0.16 + j*(bw+gw*0.04);
+      el("rect",{x:x,y:y(r.share),width:bw,height:B-y(r.share),fill:o==="At an outlet"?C.outlet:C.notOutlet},svg);
+      el("text",{x:x+bw/2,y:y(r.share)-16,"text-anchor":"middle","font-size":11,"font-weight":600},svg,pct(r.share));
+      el("text",{x:x+bw/2,y:y(r.share)-4,"text-anchor":"middle","font-size":10},svg,"n="+fmt(r.samples));
+    });
+    el("text",{x:L+gw*i+gw/2,y:B+20,"text-anchor":"middle","font-size":12},svg,s);
+  });
+})();
+
+// ---------- Figure 2: return to normal (interactive) ----------
+(function(){
+  var svg = document.getElementById("fig2-svg"), areas=["South Bay shoreline","Rest of county"];
+  var rows = D.by_band.filter(function(r){ return r.area!=="All beaches"; });
+  var state = toggles("fig2-controls", areas, AREA, draw);
+  function draw(){
+    clear(svg);
+    var L=60,R=630, x=function(i){ return L + (i+0.5)*(R-L)/BANDS.length; }, off={"South Bay shoreline":-7,"Rest of county":7};
+    var yt=lin(0,100,210,15), mx=Math.max.apply(null, rows.map(function(r){return r.above_dry;})), mn=Math.min(0,Math.min.apply(null, rows.map(function(r){return r.above_dry;})));
+    var hi=Math.ceil(mx/10)*10, lo=Math.floor(mn/10)*10, yb=lin(lo,hi,420,270), tb=[]; for(var t=lo;t<=hi;t+=10) tb.push(t);
+    yAxis(svg,yt,L,R,[0,25,50,75,100],"","Above 1,413 (%)");
+    yAxis(svg,yb,L,R,tb,"","Points above 31+ day level");
+    el("line",{x1:L,x2:R,y1:yb(0),y2:yb(0),stroke:C.std,"stroke-dasharray":"5 4"},svg);
+    areas.forEach(function(a){ if(!state[a]) return;
+      var dry = rows.filter(function(r){return r.area===a && r.band==="31+";})[0].share;
+      el("line",{x1:L,x2:R,y1:yt(dry),y2:yt(dry),stroke:AREA[a],"stroke-dasharray":"5 4","stroke-width":1.2},svg);
+      rows.filter(function(r){return r.area===a;}).forEach(function(r){
+        var i = BANDS.indexOf(r.band), small = r.samples<30;
+        var html = "<b>"+a+"</b><br>"+(r.band==="0"?"Rain of 0.2 in or more that day":BANDLAB[r.band]+" since 0.2 in of rain")+"<br>Above 1,413: "+pct(r.share)+" ("+fmt(r.above)+" of "+fmt(r.samples)+" samples)<br>"+(r.above_dry>=0?"+":"")+fmt(r.above_dry,1)+" points vs 31+ dry days"+(small?"<br><span class=warn>Fewer than 30 samples</span>":"");
+        [[yt(r.share)],[yb(r.above_dry)]].forEach(function(yy){
+          var c = el("circle",{cx:x(i)+off[a],cy:yy[0],r:6,fill:small?"#fff":AREA[a],stroke:AREA[a],"stroke-width":2},svg); hover(c, html); });
+      });
+    });
+    BANDS.forEach(function(b,i){ el("text",{x:x(i),y:445,"text-anchor":"middle","font-size":11},svg,b); });
+    el("text",{x:(L+R)/2,y:465,"text-anchor":"middle","font-size":12},svg,"Days since 0.2 inch of rain");
+  }
+  draw();
+})();
+
+// ---------- Figure 3: by month (interactive) ----------
+(function(){
+  var svg = document.getElementById("fig3-svg"), areas=["South Bay shoreline","Rest of county"];
+  legend("fig3-legend", areas.map(function(a){return [a,AREA[a]];}));
+  var L=60,R=630,T=15,B=270, y=lin(0,100,B,T), x=function(i){ return L+(i+0.5)*(R-L)/12; };
+  yAxis(svg,y,L,R,[0,25,50,75,100],"","Above 1,413 copies/100 mL (%)");
+  areas.forEach(function(a){
+    var pts = MONTHS.map(function(m,i){ var r = D.month.filter(function(z){return z.area===a && z.month===m;})[0]; return x(i)+","+y(r.share); });
+    el("polyline",{points:pts.join(" "),fill:"none",stroke:AREA[a],"stroke-width":2.2},svg);
+    MONTHS.forEach(function(m,i){ var r = D.month.filter(function(z){return z.area===a && z.month===m;})[0]; el("circle",{cx:x(i),cy:y(r.share),r:4,fill:AREA[a]},svg); });
+  });
+  MONTHS.forEach(function(m,i){
+    el("text",{x:x(i),y:B+18,"text-anchor":"middle","font-size":11},svg,m);
+    var html = "<b>"+m+"</b>"; areas.forEach(function(a){ var r = D.month.filter(function(z){return z.area===a && z.month===m;})[0]; html += "<br><span style='color:"+AREA[a]+"'>●</span> "+a+": "+pct(r.share)+" of "+fmt(r.samples)+" samples"; });
+    var band = el("rect",{x:x(i)-(R-L)/24,y:T,width:(R-L)/12,height:B-T,fill:"transparent"},svg); hover(band, html);
+  });
+})();
+
+// ---------- Figure 4: every beach (interactive) ----------
+(function(){
+  var svg = document.getElementById("fig4-svg"), areas=["South Bay shoreline","Rest of county"];
+  document.getElementById("fig4-n").textContent = D.beaches.length;
+  var state = toggles("fig4-controls", areas, AREA, draw);
+  function draw(){
+    clear(svg);
+    var rows = D.beaches.filter(function(r){ return state[r.area]; }).sort(function(a,b){ return b.share-a.share; });
+    var L=250,R=575,T=10,step=15,H=T+Math.max(rows.length,1)*step+45;
+    svg.setAttribute("viewBox","0 0 640 "+H);
+    if (!rows.length){ el("text",{x:320,y:40,"text-anchor":"middle","font-size":13},svg,"No beaches selected: turn an area on."); return; }
+    var x=lin(0,100,L,R), B=T+rows.length*step;
+    [0,25,50,75,100].forEach(function(t){ el("line",{x1:x(t),x2:x(t),y1:T,y2:B,stroke:C.grid},svg); el("text",{x:x(t),y:B+14,"text-anchor":"middle","font-size":11},svg,t); });
+    el("text",{x:(L+R)/2,y:B+32,"text-anchor":"middle","font-size":12},svg,"Above 1,413 copies/100 mL (%)");
+    rows.forEach(function(r,i){
+      var yy=T+i*step+step/2, name=r.beach.length>34?r.beach.slice(0,33)+"…":r.beach;
+      el("text",{x:L-6,y:yy+4,"text-anchor":"end","font-size":10.5},svg,name+" ("+r.station+")");
+      el("line",{x1:x(0),x2:x(r.share),y1:yy,y2:yy,stroke:AREA[r.area],"stroke-opacity":0.5},svg);
+      var c = el("circle",{cx:x(r.share),cy:yy,r:4.5,fill:AREA[r.area]},svg);
+      el("text",{x:x(r.share)+8,y:yy+4,"font-size":9.5},svg,pct(r.share));
+      var hit = el("rect",{x:0,y:yy-step/2,width:640,height:step,fill:"transparent"},svg);
+      hover(hit, "<b>"+r.beach+"</b> ("+r.station+")<br>Above 1,413: "+pct(r.share)+" ("+fmt(r.above)+" of "+fmt(r.samples)+" samples)<br>"+r.area+"; at an outlet: "+r.outlet);
+    });
+  }
+  draw();
+})();
+
+// ---------- Figure 5: sampling after rain ----------
+(function(){
+  var svg = document.getElementById("fig5-svg"), rows = D.sampling;
+  legend("fig5-legend", [["Within 72 h of rain",C.within,1],["Outside 72 h",C.outside,1]]);
+  var L=60,R=630,T=25,B=260, mx=Math.ceil(Math.max.apply(null,rows.map(function(r){return r.per_day;}))/5)*5, y=lin(0,mx,B,T), w=(R-L)/8;
+  var tk=[]; for(var t=0;t<=mx;t+=5) tk.push(t);
+  yAxis(svg,y,L,R,tk,"","Average samples per calendar day");
+  var days=0;
+  BANDS.forEach(function(b,i){ var r = rows.filter(function(z){return z.band===b;})[0]; days += r.calendar_days;
+    var x=L+i*w+w*0.15;
+    el("rect",{x:x,y:y(r.per_day),width:w*0.7,height:B-y(r.per_day),fill:i<4?C.within:C.outside},svg);
+    el("text",{x:x+w*0.35,y:y(r.per_day)-16,"text-anchor":"middle","font-size":11,"font-weight":600},svg,fmt(r.per_day,1));
+    el("text",{x:x+w*0.35,y:y(r.per_day)-4,"text-anchor":"middle","font-size":9.5},svg,"("+r.calendar_days+" days)");
+    el("text",{x:x+w*0.35,y:B+16,"text-anchor":"middle","font-size":11},svg,b); });
+  el("text",{x:(L+R)/2,y:B+36,"text-anchor":"middle","font-size":12},svg,"Days since 0.2 inch of rain");
+  document.getElementById("fig5-days").textContent = fmt(days);
+})();
+
+// ---------- Figure 6: correlation heat map ----------
+(function(){
+  var svg = document.getElementById("fig6-svg"), lab = D.corr.labels, r = D.corr.r, n = lab.length;
+  var L=200,T=10,cs=(630-L)/(n-1);
+  function mix(a,b,t){ a=[parseInt(a.substr(1,2),16),parseInt(a.substr(3,2),16),parseInt(a.substr(5,2),16)]; b=[parseInt(b.substr(1,2),16),parseInt(b.substr(3,2),16),parseInt(b.substr(5,2),16)];
+    return "rgb("+a.map(function(v,i){return Math.round(v+(b[i]-v)*t);}).join(",")+")"; }
+  function col(v){ return v<0 ? mix("#F7F7F7","#2166AC",Math.min(1,-v)) : mix("#F7F7F7","#B2182B",Math.min(1,v)); }
+  for (var i=1;i<n;i++){
+    el("text",{x:L-6,y:T+(i-1)*cs+cs/2+4,"text-anchor":"end","font-size":10.5},svg,lab[i]);
+    for (var j=0;j<i;j++){
+      var v=r[i][j], g=el("rect",{x:L+j*cs,y:T+(i-1)*cs,width:cs-1,height:cs-1,fill:col(v)},svg);
+      el("text",{x:L+j*cs+cs/2,y:T+(i-1)*cs+cs/2+4,"text-anchor":"middle","font-size":10,fill:Math.abs(v)>0.6?"#fff":C.ink,style:"fill:"+(Math.abs(v)>0.6?"#fff":C.ink)},svg,v.toFixed(2));
+      hover(g, lab[i]+"<br>"+lab[j]+"<br>Correlation: "+v.toFixed(2));
+    } }
+  var B=T+(n-1)*cs;
+  for (var k=0;k<n-1;k++){ var xx=L+k*cs+cs/2; el("text",{x:xx,y:B+8,"text-anchor":"end","font-size":10.5,transform:"rotate(-45 "+xx+" "+(B+8)+")"},svg,lab[k]); }
+  svg.setAttribute("viewBox","0 0 640 "+(B+150));
+  var lx=20,ly=B+100; [-1,-0.5,0,0.5,1].forEach(function(v,i){ el("rect",{x:lx+i*30,y:ly,width:30,height:12,fill:col(v)},svg); el("text",{x:lx+i*30+15,y:ly+26,"text-anchor":"middle","font-size":10},svg,v); });
+  el("text",{x:lx,y:ly-6,"font-size":11},svg,"Correlation");
+})();
+
+// ---------- Explorer ----------
+(function(){
+  var areas=["Rest of county","South Bay shoreline","All beaches"], areaBox=document.getElementById("ex-area"), sel=document.getElementById("ex-band");
+  var cur = {area:"Rest of county", band:"3"};
+  areas.forEach(function(a){ var lab=document.createElement("label");
+    lab.innerHTML="<input type='radio' name='ex-area' value='"+a+"'"+(a===cur.area?" checked":"")+"> <span class='swatch' style='background:"+AREA[a]+"'></span>"+a;
+    lab.querySelector("input").addEventListener("change",function(e){ cur.area=e.target.value; draw(); }); areaBox.appendChild(lab); });
+  BANDS.forEach(function(b){ var o=document.createElement("option"); o.value=b; o.textContent=BANDLAB[b]; if(b===cur.band) o.selected=true; sel.appendChild(o); });
+  sel.addEventListener("change",function(){ cur.band=sel.value; draw(); });
+  var svg=document.getElementById("ex-svg"), out=document.getElementById("ex-summary");
+  function draw(){
+    clear(svg);
+    var rows = D.by_band.filter(function(r){ return r.area===cur.area; });
+    var pick = rows.filter(function(r){ return r.band===cur.band; })[0];
+    if (!rows.length || !pick || !pick.samples){ out.innerHTML="<span class='warn'>No samples for this choice.</span>"; return; }
+    var dry = rows.filter(function(r){return r.band==="31+";})[0].share;
+    var where = cur.area==="All beaches" ? "At all beaches" : (cur.area==="Rest of county" ? "In the rest of the county" : "On the South Bay shoreline");
+    var when = cur.band==="0" ? "on a day with at least 0.2 inch of rain" : (cur.band==="31+" ? "after 31 or more days without 0.2 inch of rain" : BANDLAB[cur.band]+" after at least 0.2 inch of rain");
+    out.innerHTML = where+", "+when+", <b>"+pct(pick.share)+"</b> of "+fmt(pick.samples)+" samples were above 1,413 copies per 100 mL ("+fmt(pick.above)+" samples). After 31+ dry days the share was "+pct(dry)+"."+(pick.samples<30?" <span class='warn'>Fewer than 30 samples: treat this number with caution.</span>":"");
+    var L=60,R=630,T=15,B=250,y=lin(0,100,B,T),w=(R-L)/8;
+    yAxis(svg,y,L,R,[0,25,50,75,100],"","Above 1,413 (%)");
+    rows.forEach(function(r){ var i=BANDS.indexOf(r.band), x=L+i*w+w*0.15, on=r.band===cur.band;
+      el("rect",{x:x,y:y(r.share),width:w*0.7,height:B-y(r.share),fill:AREA[cur.area],"fill-opacity":on?1:0.3,stroke:on?C.ink:"none","stroke-width":2},svg);
+      el("text",{x:x+w*0.35,y:y(r.share)-4,"text-anchor":"middle","font-size":10.5,"font-weight":on?700:400},svg,pct(r.share));
+      el("text",{x:x+w*0.35,y:B+16,"text-anchor":"middle","font-size":11},svg,r.band); });
+    el("line",{x1:L,x2:R,y1:y(dry),y2:y(dry),stroke:C.std,"stroke-dasharray":"5 4"},svg);
+    el("text",{x:(L+R)/2,y:B+36,"text-anchor":"middle","font-size":12},svg,"Days since 0.2 inch of rain");
+  }
+  draw();
+})();
+
+// ---------- Figures 7 and 8: Model 1 (binned) ----------
+function binned(svgId, cells, bin, xr, yr, xlab, ylab, ref){
+  var svg=document.getElementById(svgId), L=60,R=630,T=15,B=(svgId==="fig7-svg"?370:280);
+  var x=lin(xr[0],xr[1],L,R), y=lin(yr[0],yr[1],B,T), mx=Math.max.apply(null,cells.map(function(c){return c.n;}));
+  var ty=[]; for(var t=Math.ceil(yr[0]);t<=yr[1];t++) ty.push(t);
+  yAxis(svg,y,L,R,ty,"",ylab);
+  for (var t2=Math.ceil(xr[0]*2)/2;t2<=xr[1];t2+=0.5){ el("text",{x:x(t2),y:B+16,"text-anchor":"middle","font-size":11},svg,t2%1===0?t2:t2.toFixed(1)); }
+  el("text",{x:(L+R)/2,y:B+36,"text-anchor":"middle","font-size":12},svg,xlab);
+  cells.forEach(function(c){ var rr=el("rect",{x:x(c.x-bin/2),y:y(c.y+bin/2),width:Math.max(1,x(c.x+bin/2)-x(c.x-bin/2)),height:Math.max(1,y(c.y-bin/2)-y(c.y+bin/2)),fill:C.rest,"fill-opacity":(0.15+0.85*Math.sqrt(c.n/mx)).toFixed(3)},svg);
+    var t=document.createElementNS(NS,"title"); t.textContent=fmt(c.n)+" samples"; rr.appendChild(t); });
+  ref(svg,x,y);
+}
+binned("fig7-svg", D.m1_pred_actual.cells, D.m1_pred_actual.bin, [0,7], [0,7], "Predicted (log10 copies per 100 mL)", "Actual (log10 copies per 100 mL)",
+  function(svg,x,y){ el("line",{x1:x(0),y1:y(0),x2:x(7),y2:y(7),stroke:C.std,"stroke-dasharray":"6 4","stroke-width":1.5},svg); });
+(function(){ var c=D.m1_errors.cells, xs=c.map(function(z){return z.x;}), ys=c.map(function(z){return z.y;});
+  var xr=[Math.floor(Math.min.apply(null,xs)*2)/2, Math.ceil(Math.max.apply(null,xs)*2)/2], ym=Math.ceil(Math.max(Math.abs(Math.min.apply(null,ys)),Math.max.apply(null,ys)));
+  binned("fig8-svg", c, D.m1_errors.bin, xr, [-ym,ym], "Predicted (log10 copies per 100 mL)", "Prediction error (log10 units)",
+    function(svg,x,y){ el("line",{x1:x(xr[0]),x2:x(xr[1]),y1:y(0),y2:y(0),stroke:C.std,"stroke-dasharray":"6 4","stroke-width":1.5},svg); }); })();
+
+// ---------- Figure 9: Model 2 probabilities ----------
+(function(){
+  var svg=document.getElementById("fig9-svg"), groups=[["Above 1,413",C.above],["At or below 1,413",C.below]];
+  var L=60,R=630,x=lin(-0.05,1.2,L,R), panels=[[20,170],[215,365]];
+  groups.forEach(function(g,k){ var rows=D.m2_prob.filter(function(r){return r.actual===g[0];}), mx=Math.max.apply(null,rows.map(function(r){return r.n;}));
+    var top=Math.ceil(mx/250)*250, y=lin(0,top,panels[k][1],panels[k][0]), tk=[]; for(var t=0;t<=top;t+=(top>1000?500:250)) tk.push(t);
+    yAxis(svg,y,L,R,tk,"",k===0?"":"");
+    el("text",{x:(L+R)/2,y:panels[k][0]-4,"text-anchor":"middle","font-size":12,"font-weight":700},svg,"Actually "+g[0].toLowerCase());
+    rows.forEach(function(r){ el("rect",{x:x(r.bin),y:y(r.n),width:x(r.bin+0.025)-x(r.bin)-0.5,height:panels[k][1]-y(r.n),fill:g[1]},svg); });
+    [[0.5,"6 4"],[0,"2 3"],[1,"2 3"]].forEach(function(v){ el("line",{x1:x(v[0]),x2:x(v[0]),y1:panels[k][0],y2:panels[k][1],stroke:C.std,"stroke-dasharray":v[1]},svg); });
+  });
+  [0,0.3,0.6,0.9,1.2].forEach(function(t){ el("text",{x:x(t),y:382,"text-anchor":"middle","font-size":11},svg,t.toFixed(1)); });
+  el("text",{x:(L+R)/2,y:398,"text-anchor":"middle","font-size":12},svg,"Predicted probability (not capped)");
+  el("text",{x:14,y:190,"text-anchor":"middle","font-size":12,transform:"rotate(-90 14 190)"},svg,"Samples");
+})();
+
+// ---------- Tables ----------
+(function(){
+  function sig(v){ var a=Math.abs(v); return a<0.01 ? v.toFixed(5) : v.toFixed(3); }
+  var t="<thead><tr><th>Predictor</th><th>Model 1: log<sub>10</sub> bacteria [95% CI]</th><th>Model 2: probability above 1,413 [95% CI]</th></tr></thead><tbody>";
+  D.estimates.forEach(function(r){ t+="<tr><td>"+r.predictor+"</td><td>"+sig(r.m1)+" ["+sig(r.m1_lo)+", "+sig(r.m1_hi)+"]</td><td>"+sig(r.m2)+" ["+sig(r.m2_lo)+", "+sig(r.m2_hi)+"]</td></tr>"; });
+  document.getElementById("tab-est").innerHTML=t+"</tbody>";
+  var f=D.fit, rows=[["Model 1: log10 bacteria","Rows used",fmt(f.rows)],["","R-squared",f.m1_r2.toFixed(2)],["","RMSE (log10 units)",f.m1_rmse.toFixed(2)],
+    ["Model 2: above 1,413","Rows used",fmt(f.rows)],["","R-squared",f.m2_r2.toFixed(2)],["","Smallest / largest predicted probability",f.m2_min.toFixed(3)+" / "+f.m2_max.toFixed(3)],
+    ["","Predictions below 0 / above 1",f.below0+" / "+f.above1],["","Share classified correctly at 0.5",pct(f.accuracy)],["","Share correct by always guessing above",pct(f.majority)]];
+  document.getElementById("tab-fit").innerHTML="<thead><tr><th>Model</th><th style='text-align:left'>Measure</th><th>Value</th></tr></thead><tbody>"+rows.map(function(r){return "<tr><td>"+r[0]+"</td><td style='text-align:left'>"+r[1]+"</td><td>"+r[2]+"</td></tr>";}).join("")+"</tbody>";
+  var c=f.confusion;
+  document.getElementById("tab-conf").innerHTML="<thead><tr><th>Predicted</th><th>Actually above</th><th>Actually at or below</th><th>Total</th></tr></thead><tbody>"+
+    "<tr><td>Above 1,413</td><td>"+fmt(c.pred_above_actual_above)+"</td><td>"+fmt(c.pred_above_actual_below)+"</td><td>"+fmt(c.pred_above_actual_above+c.pred_above_actual_below)+"</td></tr>"+
+    "<tr><td>At or below 1,413</td><td>"+fmt(c.pred_below_actual_above)+"</td><td>"+fmt(c.pred_below_actual_below)+"</td><td>"+fmt(c.pred_below_actual_above+c.pred_below_actual_below)+"</td></tr>"+
+    "<tr><td><b>Total</b></td><td>"+fmt(c.pred_above_actual_above+c.pred_below_actual_above)+"</td><td>"+fmt(c.pred_above_actual_below+c.pred_below_actual_below)+"</td><td>"+fmt(f.rows)+"</td></tr></tbody>";
+  document.getElementById("tab-scen").innerHTML="<thead><tr><th>Case</th><th>South Bay</th><th>Days since rain</th><th>Rain, 3 days (in)</th><th>Month</th><th>Copies per 100 mL</th><th>Chance above 1,413</th></tr></thead><tbody>"+
+    D.scenarios.map(function(r){ return "<tr><td>"+r.case+"</td><td>"+(r.south_bay?"yes":"no")+"</td><td>"+r.days_since_rain+"</td><td>"+r.rain_prev_3d_in.toFixed(1)+"</td><td>"+r.month+"</td><td>"+fmt(r.copies)+"</td><td>"+pct(r.chance)+"</td></tr>"; }).join("")+"</tbody>";
+})();
+})();
+</script>
+</body>
+</html>

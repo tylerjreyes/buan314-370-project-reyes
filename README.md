@@ -38,7 +38,7 @@ Details: `documentation/data_provenance.md`. The state file is updated by the pu
 ## Software
 
 - R 4.6.1 and RStudio
-- Packages: readr, dplyr, tidyr, ggplot2, stringr (exact versions: `documentation/software_versions.txt`)
+- Packages: readr, dplyr, tidyr, ggplot2, stringr, jsonlite (exact versions: `documentation/software_versions.txt`)
 
 To restore the same versions, open `documentation/software_versions.txt` and paste its last lines into the R Console: they install the `remotes` package and then each package at the recorded version. Package updates can change results, so use these lines if a newer version gives different output.
 
@@ -46,7 +46,7 @@ To restore the same versions, open `documentation/software_versions.txt` and pas
 
 1. Install R and RStudio, then download this repository (green **Code** button → **Download ZIP**, and unzip it).
 2. Open `buan314-370-project-reyes.Rproj` in RStudio.
-3. In the Console, install the packages: `install.packages(c("readr", "dplyr", "tidyr", "ggplot2", "stringr"))`. For the exact versions I used, paste instead the install lines at the bottom of `documentation/software_versions.txt`.
+3. In the Console, install the packages: `install.packages(c("readr", "dplyr", "tidyr", "ggplot2", "stringr", "jsonlite"))`. For the exact versions I used, paste instead the install lines at the bottom of `documentation/software_versions.txt`.
 4. Restart R (**Session → Restart R**).
 5. In the Console, run `source("run_all.R")`. It runs every script in order and lists the files it wrote.
 
@@ -86,6 +86,8 @@ To restore the same versions, open `documentation/software_versions.txt` and pas
 | 11 | `08_models.R` | Linear regression for log10 bacteria and linear probability model for above 1,413, on all rows | processed file | `output/tables/m1_*`, `m2_*`, `model_fit_summary.md`, `output/figures/fig14`-`fig16.*` | readr, dplyr, ggplot2 |
 | 12 | `08b_scenarios.R` | Predictions from both models for three cases | processed file | `output/tables/scenario_predictions.csv` | readr, dplyr |
 | 13 | `09_record_versions.R` | Records the R and package versions; checks no loaded package is left out | all scripts (text) | `documentation/software_versions.txt` | none beyond base R |
+| 14 | `10_report_tables.R` | Builds the static report's tables, equations and appendices and copies its figures, all from output files | `output/tables/*`, `documentation/codebook.md`, `documentation/wrangling_log.md`, `output/figures/*.pdf` | `report/static/tables/*.tex`, `report/static/figures/*.pdf` | readr, dplyr |
+| 15 | `11_page_data.R` | Builds the data for the interactive page from the processed data and writes it into `docs/index.html` | processed file, raw NOAA file | `output/tables/page_data.json`, data block in `docs/index.html`, "Page data" section of the wrangling log | readr, dplyr, jsonlite |
 
 ## AI-use statement
 

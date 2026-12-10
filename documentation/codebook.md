@@ -1,6 +1,6 @@
 # Codebook
 
-_Built by scripts/04_build_codebook.R on 2026-12-09 16:10 PST from data/processed/beach_samples_clean.csv (14,643 rows, 22 columns). Type, share missing and range are computed from the data. One row of the data is one water sample._
+_Built by scripts/04_build_codebook.R on 2026-12-09 16:45 PST from data/processed/beach_samples_clean.csv (14,643 rows, 22 columns). Type, share missing and range are computed from the data. One row of the data is one water sample._
 
 | Name | Label | Type | Units | Allowed values or range | Share missing | From (raw column) | Transformation | Notes |
 |---|---|---|---|---|---|---|---|---|

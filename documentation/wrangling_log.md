@@ -1,6 +1,6 @@
 # Wrangling log
 
-_Rewritten by scripts/03_clean_data.R on 2026-12-09 16:10 PST. Steps follow documentation/cleaning_plan.md (all option (a), approved 2026-12-02)._
+_Rewritten by scripts/03_clean_data.R on 2026-12-09 16:45 PST. Steps follow documentation/cleaning_plan.md (all option (a), approved 2026-12-02)._
 
 | Step | What changed | Why | Rows before | Rows after | Script |
 |---|---|---|---|---|---|
@@ -22,3 +22,12 @@ _Rewritten by scripts/03_clean_data.R on 2026-12-09 16:10 PST. Steps follow docu
 | 16 | Added outlet_nearby (1 = near a river, lagoon or storm-drain mouth) from the lookup: 1989 rows yes, 12654 no, 0 not yet assigned | Named in all three problem statements; assigned by Tyler from County records | 14,643 | 14,643 | 03_clean_data.R |
 | 17 | Kept all rows although DataQuality is 'Unknown data quality' for every row (column not carried forward) | Not reviewed by the state, not failed; stated as a limitation | 14,643 | 14,643 | 03_clean_data.R |
 | 18 | Kept the largest rain day unchanged (2.73 in on 2024-01-22) | Matches a known storm; plausible | 14,643 | 14,643 | 03_clean_data.R |
+
+## Page data (scripts/11_page_data.R, for docs/index.html)
+
+No rows are dropped or changed. The page receives summaries of the 14,643 processed rows:
+- Shares above 1,413 are rounded to 0.1 percentage point; correlations to 0.01; model estimates to 4 significant digits.
+- Figure 4 lists only beaches with 30 or more samples (55 of 78), as in the static report.
+- Figures 7 and 8 (Model 1) are drawn from counts of samples in 0.1 x 0.1 log10-unit cells instead of 14,643 single points.
+- Figure 9 (Model 2) is drawn from counts in predicted-probability bins 0.025 wide, as in the static figure.
+- Sampling per day (Figure 5) uses every calendar day from 2022-05-05 to 2025-12-31 from the raw NOAA file, as in scripts/05_explore.R.
