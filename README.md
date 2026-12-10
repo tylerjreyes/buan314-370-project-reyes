@@ -8,7 +8,7 @@
 
 | Deliverable | Link |
 |---|---|
-| Static report (PDF) | _[link to come]_ |
+| Static report (PDF) | [report/report.pdf](report/report.pdf) (LaTeX source in `report/static`, compiled in Overleaf) |
 | Interactive report (GitHub Pages) | _[link to come]_ |
 | Recorded presentation | _[link to come]_ |
 | Slides (PDF) | _[link to come]_ |
