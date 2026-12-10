@@ -2,6 +2,16 @@
 
 _Written by Tyler Reyes, in my own words, without the assistant open. Evidence: documentation/postmortem_evidence.md and documentation/prompt_log.md._
 
+## Overall assessment (Tyler, 2026-12-10)
+
+Overall, I think Claude has been a strong partner throughout this project, but there were definitely times when it needed more supervision than I expected. It did a really good job organizing the project, writing R scripts, cleaning the data, creating visualizations, and keeping track of everything we completed. It also helped me better understand some of the statistical concepts and how to interpret the results of my models.
+
+However, there were several times when I had to correct Claude, rerun scripts, or ask it to explain something further. Some of the mistakes, such as the incorrect beach rankings, carried over into later parts of the project. I appreciated that Claude acknowledged its mistakes and corrected them, but it also showed me why I cannot always take its responses at face value.
+
+One of my biggest takeaways is that using AI does not eliminate the need to understand the material yourself. Instead of spending most of my time writing code, I spent more time directing the analysis, checking results, making decisions, and interpreting the findings. Claude saved me a significant amount of time throughout this project, but without my supervision, several mistakes could have ended up in the final submission.
+
+Overall, I would rate Claude around an 8 out of 10 for this project. It was extremely useful and made the project much more manageable, but there is still room for improvement in its accuracy, efficiency, and ability to check its own work before moving forward.
+
 ## Task table
 
 Rating: strong partner / useful with supervision / left more to be desired.
