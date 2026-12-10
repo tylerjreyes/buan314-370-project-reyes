@@ -1,2 +1,26 @@
-% 06_findings_recommendations.tex
-% Content comes from report/draft/report_draft.md (Tyler's words). Empty until the draft section is written.
+% Text: Tyler's words, verbatim from report/draft/report_draft.md (only LaTeX escaping and log10 -> log$_{10}$).
+% Additions by Claude, marked [ADDED]: figure/table/equation references and citations in parentheses, figures, tables.
+\section{Findings and recommendations}\label{sec:findings}
+\subsection*{Answer to the descriptive statement}
+Based on my analysis, I believe San Diego County should reconsider whether a single 72-hour rainfall advisory is appropriate for every beach. Outside the South Bay, the percentage of samples exceeding the safety standard remained elevated between 4 and 14 days after rainfall compared to extended periods of dry weather. This suggests that the risk of contamination does not necessarily return to normal immediately after the current advisory ends.
+
+However, the South Bay presents a different problem. With approximately 79.5\% of all samples and 77.3\% of samples during extended dry periods exceeding the safety standard, rainfall is clearly not the only factor associated with contamination. Extending a rainfall advisory alone would not adequately address the ongoing water-quality issues in this area.
+
+Although the findings support reconsidering the current approach, I would not recommend immediately replacing the 72-hour rule with a specific number of days. The lack of samples collected immediately after rainfall makes it difficult to determine an appropriate advisory length. More testing is needed before making a change that could affect public health.
+
+\subsection*{What the models add}
+The predictive models provide additional insight into how geographic location, rainfall, and season relate to bacteria contamination. The classification model correctly identified approximately 80\% of historical samples, demonstrating that these variables can help distinguish between higher-risk and lower-risk conditions.
+
+The models also reinforce the importance of separating the South Bay from the rest of San Diego County. Even after accounting for rainfall, season, and proximity to an outlet, being located in the South Bay was associated with substantially higher bacteria levels and a greater probability of exceeding the safety standard.
+
+However, the models should be used as a tool to support the county's decisions rather than replace actual water testing. Predicting a lower probability of contamination does not guarantee that a beach is safe, especially given the amount of variation that remains unexplained.
+
+\subsection*{What the manager should do next}
+My first recommendation is to increase water sampling during the first three days following significant rainfall. Only 3\% of the samples in this analysis were collected within the current 72-hour advisory period, making it difficult to evaluate whether the rule is effective. Increasing sampling during and immediately after this period would provide a better understanding of how quickly bacteria levels return to normal.
+
+My second recommendation is to evaluate separate advisory approaches for the South Bay and the rest of San Diego County. The consistently high bacteria levels in the South Bay suggest that contamination in this area requires an approach that considers more than just recent rainfall.
+
+My third recommendation is to evaluate whether advisory lengths should differ by beach, season, and rainfall amount. Rather than assuming every beach responds to rainfall in the same way, the county could use historical contamination patterns to identify areas that require additional monitoring before warnings are lifted.
+
+Finally, I recommend using predictive models to help prioritize where and when samples should be collected. Although the current models are not accurate enough to independently determine whether the ocean is safe, they could help the county allocate its testing resources toward beaches and conditions associated with higher contamination risks.
+

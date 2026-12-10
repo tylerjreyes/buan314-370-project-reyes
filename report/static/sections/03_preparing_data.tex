@@ -1,2 +1,8 @@
-% 03_preparing_data.tex
-% Content comes from report/draft/report_draft.md (Tyler's words). Empty until the draft section is written.
+% Text: Tyler's words, verbatim from report/draft/report_draft.md (only LaTeX escaping and log10 -> log$_{10}$).
+% Additions by Claude, marked [ADDED]: figure/table/equation references and citations in parentheses, figures, tables.
+\section{Preparing the data}\label{sec:prep}
+The first step in preparing the data was filtering the original statewide dataset to include only San Diego County enterococcus samples collected using the ddPCR testing method. I chose to begin the analysis in May 2022 because this was when San Diego County transitioned to the new testing method, allowing bacteria levels to be compared consistently throughout the study \citep{sdc_ddpcr_comparison}. This reduced the dataset from 631,235 rows to 14,643 (all steps in Appendix~\ref{app:wrangling}).
+
+I decided to keep the 1,639 samples recorded as 375 or less and the 21 samples with capped bacteria levels rather than remove potentially valuable observations. These samples were flagged to acknowledge their measurement limitations. Additionally, because bacteria levels ranged from 0 to 4 million DNA copies per 100 mL, I used a log$_{10}$ transformation to make the highly skewed distribution easier to analyze.
+
+Rainfall data were then joined by date, with every water sample successfully matching a rainfall record. I also categorized each sampling station based on whether it was located in the South Bay and whether it was near a river, lagoon, or storm-drain outlet. These variables allowed me to compare geographic differences in contamination. No additional rows were removed after the initial filtering, leaving 14,643 observations with no missing values in the final dataset.

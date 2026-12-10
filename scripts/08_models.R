@@ -178,6 +178,23 @@ p3 <- ggplot(tibble(prob = prob, actual = factor(ifelse(d$exceeds_1413 == 1, "Ab
        x = "Predicted probability (not capped)", y = "Samples", caption = CAPTION_SOURCE)
 save_fig(p3, "fig16_m2_probability_by_actual", height = 5.5)
 
+# ---------- tables the report reads (scripts/10_report_tables.R) ----------
+write_csv(tibble(predicted = c("Above 1,413", "At or below 1,413"),
+                 actual_above = c(conf[1, 1], conf[2, 1]), actual_at_or_below = c(conf[1, 2], conf[2, 2]),
+                 total = c(sum(conf[1, ]), sum(conf[2, ]))),
+          "output/tables/m2_confusion_table.csv")
+write_csv(tibble(
+  model = c(rep("Model 1: log10 bacteria", 3), rep("Model 2: above 1,413 (LPM)", 9)),
+  measure = c("Rows used", "R-squared", "RMSE (log10 units)",
+              "Rows used", "R-squared", "Smallest predicted probability", "Largest predicted probability",
+              "Predictions below 0", "Predictions above 1", "Share outside 0-1 (%)",
+              "Share classified correctly at 0.5 (%)", "Share correct by always guessing above (%)"),
+  value = c(n1, round(r2_1, 4), round(rmse_1, 4),
+            n2, round(r2_2, 4), round(min(prob), 4), round(max(prob), 4),
+            below0, above1, round(100 * (below0 + above1) / n2, 1),
+            round(100 * accuracy, 1), round(100 * majority, 1))),
+  "output/tables/model_fit_measures.csv")
+
 # ---------- fit summary for the report ----------
 writeLines(c(
   "# Model fit summary (written by scripts/08_models.R)", "",

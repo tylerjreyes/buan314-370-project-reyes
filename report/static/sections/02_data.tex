@@ -1,2 +1,6 @@
-% 02_data.tex
-% Content comes from report/draft/report_draft.md (Tyler's words). Empty until the draft section is written.
+% Text: Tyler's words, verbatim from report/draft/report_draft.md (only LaTeX escaping and log10 -> log$_{10}$).
+% Additions by Claude, marked [ADDED]: figure/table/equation references and citations in parentheses, figures, tables.
+\section{Data}\label{sec:data}
+The bacteria data used in this project came from the California State Water Resources Control Board, while rainfall data came from NOAA's weather station at San Diego International Airport \citep{swrcb_fib, menne_ghcnd}. The original bacteria dataset contained 631,235 rows and 81 columns, which was narrowed down to 14,643 water samples across 78 sampling stations in San Diego County between May 5, 2022, and December 31, 2025. Each row represents an individual water sample measured using the ddPCR testing method, with bacteria levels measured in DNA copies per 100 mL and compared against the safety standard of 1,413 copies (key variables in Table~\ref{tab:keyvars}). Daily rainfall records covering 1,553 days were joined to the bacteria dataset by date, allowing me to examine how recent rainfall and the number of days since significant rainfall relate to bacteria levels. Of the final samples, 9,318 were collected along the South Bay shoreline and 5,325 were collected throughout the rest of the county.
+
+\input{tables/key_variables}

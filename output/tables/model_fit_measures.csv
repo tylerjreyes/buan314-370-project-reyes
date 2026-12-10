@@ -1,0 +1,13 @@
+model,measure,value
+Model 1: log10 bacteria,Rows used,14643
+Model 1: log10 bacteria,R-squared,0.3819
+Model 1: log10 bacteria,RMSE (log10 units),0.779
+"Model 2: above 1,413 (LPM)",Rows used,14643
+"Model 2: above 1,413 (LPM)",R-squared,0.3681
+"Model 2: above 1,413 (LPM)",Smallest predicted probability,0.039
+"Model 2: above 1,413 (LPM)",Largest predicted probability,1.1306
+"Model 2: above 1,413 (LPM)",Predictions below 0,0
+"Model 2: above 1,413 (LPM)",Predictions above 1,16
+"Model 2: above 1,413 (LPM)",Share outside 0-1 (%),0.1
+"Model 2: above 1,413 (LPM)",Share classified correctly at 0.5 (%),80.2
+"Model 2: above 1,413 (LPM)",Share correct by always guessing above (%),57.4

@@ -1,2 +1,46 @@
-% 05_predictive_models.tex
-% Content comes from report/draft/report_draft.md (Tyler's words). Empty until the draft section is written.
+% Text: Tyler's words, verbatim from report/draft/report_draft.md (only LaTeX escaping and log10 -> log$_{10}$).
+% Additions by Claude, marked [ADDED]: figure/table/equation references and citations in parentheses, figures, tables.
+\section{Predictive models}\label{sec:models}
+\subsection{Why these predictors}
+I chose five predictors for both models: South Bay location, proximity to an outlet, days since significant rainfall, total rainfall over the previous three days, and month. I expected higher bacteria levels in the South Bay due to ongoing sewage contamination near the Tijuana River and higher levels near outlets because of runoff entering the ocean. I also expected bacteria levels to decrease as more time passed after rainfall, increase with greater amounts of recent rainfall, and generally be higher during the spring than the fall. Most of these expectations were supported by the models, except for proximity to an outlet, which did not have a clear relationship with bacteria levels after accounting for the other predictors. One possible explanation is the limited number of samples collected near outlets immediately following rainfall, when runoff would be expected to have the greatest impact.
+
+\subsection{Model 1: Bacteria level (regression)}
+The first model predicts bacteria levels using a log$_{10}$ scale (Equation~\ref{eq:m1}; estimates in Table~\ref{tab:estimates}). Holding the other predictors fixed, being located in the South Bay is associated with an increase of 1.25 log$_{10}$ units, meaning predicted bacteria levels are approximately 18 times higher than outside the South Bay. Each additional inch of rainfall over the previous three days is associated with an increase of 0.56 log$_{10}$ units, or approximately 3.6 times the predicted bacteria level.
+\input{tables/equation_m1}
+\input{tables/equation_symbols}
+
+Holding the other predictors fixed, each additional day since rainfall is associated with a decrease of 0.0008 log$_{10}$ units in predicted bacteria levels, which is approximately a 0.2\% decrease in bacteria levels per day. This is a relatively small decrease compared to the relationship between bacteria levels and geographic location.
+
+The model has an R-squared of 0.38, meaning that approximately 38\% of the variation in log-transformed bacteria levels is explained by the selected predictors (Table~\ref{tab:fit}). The RMSE of 0.78 log$_{10}$ units represents an error of approximately a factor of six when converted back to the original scale (Figures~\ref{fig:m1pred} and~\ref{fig:m1err}). While the model helps identify general patterns in contamination, it is not accurate enough to determine the exact bacteria level at a beach on a given day.
+\begin{figure}[!htbp]\centering
+\begin{minipage}[b]{0.43\linewidth}\centering
+\includegraphics[width=\linewidth]{fig14_m1_predicted_vs_actual}
+\caption{Model~1: predicted against actual bacteria level (log$_{10}$ copies per 100~mL). The dashed line marks a perfect prediction.}
+\label{fig:m1pred}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.54\linewidth}\centering
+\includegraphics[width=\linewidth]{fig15_m1_errors_vs_predicted}
+\caption{Model~1: prediction errors (actual minus predicted) against predicted values.}
+\label{fig:m1err}
+\end{minipage}
+\end{figure}
+\input{tables/model_estimates}
+\input{tables/model_fit}
+
+\subsection{Model 2: Above 1,413 yes/no (linear probability model)}
+The second model predicts the probability that a water sample will exceed the safety standard of 1,413 DNA copies per 100 mL (Equation~\ref{eq:m2}). Holding the other predictors fixed, South Bay beaches are 60.6 percentage points more likely to exceed the safety standard than beaches outside the South Bay. Holding the other predictors fixed, each additional inch of rain in the previous three days is associated with a 26.7 percentage point increase in the probability of exceeding the safety standard.
+\input{tables/equation_m2}
+
+Overall, Model 2 correctly classified 80.2\% of samples using a probability cutoff of 0.5, compared to 57.4\% by always predicting above the safety standard (Table~\ref{tab:confusion}). However, the R-squared values of 0.38 for Model 1 and 0.37 for Model 2 show that much of the variation remains unexplained. Both models were evaluated using the same data they were trained on, so they may not perform as well on new samples.
+
+Another limitation of the linear probability model is that predicted probabilities can fall outside the range of zero to one. In this model, 16 predictions, or approximately 0.1\% of all observations, exceeded one, while none fell below zero (Figure~\ref{fig:m2prob}). Although this affected only a small percentage of observations, it demonstrates why a different classification model could be more appropriate in the future.
+\input{tables/confusion_table}
+\begin{figure}[!htbp]\centering
+\includegraphics[width=0.6\linewidth]{fig16_m2_probability_by_actual}
+\caption{Model~2: predicted probability of being above 1,413, shown separately for samples that were actually above and actually at or below. The dashed line is the 0.5 cutoff.}
+\label{fig:m2prob}
+\end{figure}
+
+\subsection{Predictions for three days the manager would ask about}
+For a beach outside the South Bay two days after half an inch of rainfall in April, the models predicted a bacteria level of 1,605 DNA copies per 100 mL and a 41.6\% chance of exceeding the safety standard, although only five similar samples were available (Table~\ref{tab:scenarios}). For a beach outside the South Bay after 30 dry days in October, the predicted bacteria level decreased to 362 copies, with an 11.0\% chance of exceeding the standard. In comparison, a South Bay beach after 112 dry days in July still had a predicted bacteria level of 9,400 copies and a 77.8\% chance of exceeding the standard. These scenarios demonstrate how the models could help the manager identify higher-risk conditions and prioritize testing, but they should not be used independently to determine whether the water is safe.
+\input{tables/scenarios}

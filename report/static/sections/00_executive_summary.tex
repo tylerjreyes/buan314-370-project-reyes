@@ -1,2 +1,13 @@
-% 00_executive_summary.tex
-% Content comes from report/draft/report_draft.md (Tyler's words). Empty until the draft section is written.
+% Text: Tyler's words, verbatim from report/draft/report_draft.md (only LaTeX escaping and log10 -> log$_{10}$).
+% Additions by Claude, marked [ADDED]: figure/table/equation references and citations in parentheses, figures, tables.
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+San Diego County currently recommends avoiding the ocean for 72 hours following significant rainfall. This project examines whether that advisory accurately reflects bacteria contamination across different beaches and whether historical data can help the county make more informed decisions.
+
+The analysis uses 14,643 water samples collected across 78 sampling stations in San Diego County between May 2022 and December 2025, combined with daily rainfall data from San Diego International Airport.
+
+Three main findings emerged. First, geographic location had a strong relationship with contamination, with 79.5\% of South Bay samples exceeding the safety standard compared to 18.7\% outside the South Bay. Second, outside the South Bay, approximately 27–29\% of samples exceeded the standard between 4 and 14 days after rainfall, compared to 15.9\% after extended dry periods. Third, only 3\% of samples were collected within 72 hours of significant rainfall, limiting the ability to evaluate the current advisory.
+
+Two predictive models were developed to estimate bacteria levels and the probability of exceeding the safety standard. The classification model correctly classified 80.2\% of historical samples, although neither model was tested on new data.
+
+Based on these findings, I recommend increasing sampling immediately following rainfall, evaluating separate advisory approaches for the South Bay and the rest of the county, and using predictive models to prioritize water testing. Further analysis is necessary before determining whether the current 72-hour advisory should be replaced.

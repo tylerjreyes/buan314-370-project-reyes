@@ -24,14 +24,15 @@ STEPS <- data.frame(
   script = c("01_download_data.R", "00_inspect_raw_data.R", "00_screen_correlation.R",
              "02_audit_raw_data.R", "03_clean_data.R", "03b_validate_data.R",
              "04_build_codebook.R", "05_explore.R", "06_figure_style.R", "07_figures.R",
-             "08_models.R", "08b_scenarios.R", "09_record_versions.R"),
+             "08_models.R", "08b_scenarios.R", "09_record_versions.R",
+             "10_report_tables.R"),
   what = c("Download raw data (skips files already present)", "Inspect the raw bacteria file",
            "Screen correlations (rain vs bacteria)", "Audit the raw data",
            "Clean and join into the processed file", "Validate the processed data (33 tests)",
            "Build the codebook", "Exploration tables and correlation matrix",
            "Figure style, palette and color-vision check", "Report figures",
            "Fit both regression models", "Scenario predictions",
-           "Record R and package versions"),
+           "Record R and package versions", "Report tables, equations and figures"),
   stringsAsFactors = FALSE)
 
 run_start <- Sys.time()

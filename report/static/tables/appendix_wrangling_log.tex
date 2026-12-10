@@ -1,0 +1,32 @@
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{0.7cm}>{\raggedright\arraybackslash}p{6cm}>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{1.5cm}>{\raggedright\arraybackslash}p{1.5cm}}
+\caption{Wrangling log: every cleaning step, in order (from documentation/wrangling\_log.md, written by the cleaning script).}\label{tab:wrangling}\\
+\toprule
+Step & What changed & Why & Rows before & Rows after \\
+\midrule
+\endfirsthead
+\toprule
+Step & What changed & Why & Rows before & Rows after \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+1 & Kept San Diego County (ParentProject contains 'San Diego') enterococcus results tested by ddPCR, 2022-05-05 to 2025-12-31 & Project scope in all three problem statements; one method and one unit & 631,235 & 14,643 \\
+2 & Kept 8 of 81 columns: StationCode, StationName, SampleDate, SampleDateTime, Result, ResultQualCode, TargetLatitude, TargetLongitude & Only these are used; the rest stay in the raw file & 14,643 & 14,643 \\
+3 & Renamed to station\_code, station\_name, sample\_date, sample\_datetime, result\_copies\_100ml, result\_qualifier, latitude, longitude & Plain names for code and figures; originals recorded in the codebook & 14,643 & 14,643 \\
+4 & Converted result, latitude and longitude to numbers and sample\_date to a date (no values changed; 0 failed conversions) & Stored as text in the file & 14,643 & 14,643 \\
+5 & Added below\_limit (1 = result recorded as '375 or less'): 1639 flagged; values kept as recorded & Publisher's value kept; flag lets the analysis treat them separately & 14,643 & 14,643 \\
+6 & Added above\_limit (1 = result capped at the test's upper limit): 21 flagged; values kept & True value is at least this high & 14,643 & 14,643 \\
+7 & Kept results equal to 0 unchanged (1 row) & Plausible; log10(result + 1) handles 0 & 14,643 & 14,643 \\
+8 & Kept results above 100,000 unchanged (1528 rows) & Real sewage events, not errors & 14,643 & 14,643 \\
+9 & Kept all samples taken at the same beach on the same day (85 rows in 33 beach-days) & Each is a real water sample; one row is one sample & 14,643 & 14,643 \\
+10 & Added log10\_bacteria = log10(result\_copies\_100ml + 1) & Numeric target on a log scale; results are very skewed & 14,643 & 14,643 \\
+11 & Added exceeds\_1413 = 1 if result\_copies\_100ml \textgreater{} 1,413, else 0 (8406 of 14643 = 1) & Yes-or-no target: above the state safety standard & 14,643 & 14,643 \\
+12 & Joined airport rainfall by sample date (many samples to one day); added rain\_same\_day\_in, rain\_prev\_1d\_in, rain\_prev\_3d\_in, days\_since\_rain, within\_72h\_of\_rain; 0 samples without a rainfall match & Rain is a driver in all three problem statements & 14,643 & 14,643 \\
+13 & Added month (Jan to Dec, ordered) and wet\_season (1 = October to April) & Season as a driver & 14,643 & 14,643 \\
+14 & Added south\_bay = 1 for all IB- stations plus EH-010, EH-030, EH-050, EH-060 (14 stations, 9318 rows) & South Bay shoreline, Mexico border to Coronado, as defined in the problem statements & 14,643 & 14,643 \\
+15 & Added beach\_name from data/lookup/station\_lookup.csv (3297 rows got a supplied place name) & Readable beach names; 13 stations had only a code & 14,643 & 14,643 \\
+16 & Added outlet\_nearby (1 = near a river, lagoon or storm-drain mouth) from the lookup: 1989 rows yes, 12654 no, 0 not yet assigned & Named in all three problem statements; assigned by Tyler from County records & 14,643 & 14,643 \\
+17 & Kept all rows although DataQuality is 'Unknown data quality' for every row (column not carried forward) & Not reviewed by the state, not failed; stated as a limitation & 14,643 & 14,643 \\
+18 & Kept the largest rain day unchanged (2.73 in on 2024-01-22) & Matches a known storm; plausible & 14,643 & 14,643 \\
+\end{longtable}}

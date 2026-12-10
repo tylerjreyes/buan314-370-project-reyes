@@ -1,6 +1,6 @@
 # Wrangling log
 
-_Rewritten by scripts/03_clean_data.R on 2026-12-09 15:14 PST. Steps follow documentation/cleaning_plan.md (all option (a), approved 2026-12-02)._
+_Rewritten by scripts/03_clean_data.R on 2026-12-09 16:10 PST. Steps follow documentation/cleaning_plan.md (all option (a), approved 2026-12-02)._
 
 | Step | What changed | Why | Rows before | Rows after | Script |
 |---|---|---|---|---|---|

@@ -1,168 +1,100 @@
-# Report draft: When Is It Safe to Surf After Rain? Bacteria Levels at San Diego Beaches
+1. Business problem
+The setting:
 
-HOW TO USE THIS FILE
-- Write your text after every ✏️ line. Delete the ✏️ prompt when you're done, or leave it; Claude ignores it.
-- Lines starting with ">" are help: what goes in the section, your own words already on file, and the numbers you can use. Claude does not copy ">" lines into the report.
-- Plain sentences are fine. Write for the beach-program manager, not a programmer. Use the numbers given here; Claude checks every number against the output files later (Prompt 10.2).
-- Claude fills in the title page, data table, equations, model tables, figures, references and appendices. You write the words.
-- Target: 10-14 pages in the finished PDF. With 9 figures and several tables, that's about 2,500-3,500 words of your text.
+San Diego County's Beach and Bay Water Quality Monitoring Program is responsible for monitoring bacteria levels and determining when warnings should be posted or lifted at local beaches. The county currently recommends that people avoid entering the ocean for 72 hours following significant rainfall because runoff can introduce bacteria and other contaminants into the water. As someone who surfs in San Diego, I wanted to understand whether this rule accurately reflects water conditions across different beaches or if certain areas remain contaminated for longer than others. Understanding these differences could help the county make more informed decisions while allowing surfers and swimmers to better understand the risks of entering the ocean.
 
----
+Scope of the report:
 
-## Title page
-> Claude fills in: title, your name, course, date, links to the repository, interactive report and recording (the last two "to come" for now).
+This report focuses on the descriptive and predictive problem statements, while the prescriptive problem statement will be addressed as an opportunity for future analysis in Section 8.
+2. Data
+The bacteria data used in this project came from the California State Water Resources Control Board, while rainfall data came from NOAA's weather station at San Diego International Airport. The original bacteria dataset contained 631,235 rows and 81 columns, which was narrowed down to 14,643 water samples across 78 sampling stations in San Diego County between May 5, 2022, and December 31, 2025. Each row represents an individual water sample measured using the ddPCR testing method, with bacteria levels measured in DNA copies per 100 mL and compared against the safety standard of 1,413 copies. Daily rainfall records covering 1,553 days were joined to the bacteria dataset by date, allowing me to examine how recent rainfall and the number of days since significant rainfall relate to bacteria levels. Of the final samples, 9,318 were collected along the South Bay shoreline and 5,325 were collected throughout the rest of the county.
+3. Preparing the data
+The first step in preparing the data was filtering the original statewide dataset to include only San Diego County enterococcus samples collected using the ddPCR testing method. I chose to begin the analysis in May 2022 because this was when San Diego County transitioned to the new testing method, allowing bacteria levels to be compared consistently throughout the study. This reduced the dataset from 631,235 rows to 14,643.
 
----
+I decided to keep the 1,639 samples recorded as 375 or less and the 21 samples with capped bacteria levels rather than remove potentially valuable observations. These samples were flagged to acknowledge their measurement limitations. Additionally, because bacteria levels ranged from 0 to 4 million DNA copies per 100 mL, I used a log10 transformation to make the highly skewed distribution easier to analyze.
 
-## Executive summary (250 words at most)
-> Write this LAST. Five things, about one or two sentences each: the problem, the data, your three main findings with numbers, what the models can and cannot predict, and what you recommend.
+Rainfall data were then joined by date, with every water sample successfully matching a rainfall record. I also categorized each sampling station based on whether it was located in the South Bay and whether it was near a river, lagoon, or storm-drain outlet. These variables allowed me to compare geographic differences in contamination. No additional rows were removed after the initial filtering, leaving 14,643 observations with no missing values in the final dataset.
+4. Exploratory analysis
+4.1 How often do samples fail, and where?
+Across all 14,643 water samples, 57.4% exceeded the safety standard of 1,413 DNA copies per 100 mL, with a median bacteria level of 2,165. However, when separating the South Bay from the rest of San Diego County, there was a significant difference in contamination levels. Approximately 79.5% of South Bay samples exceeded the standard, compared to only 18.7% throughout the rest of the county. This demonstrates that contamination is not evenly distributed across San Diego and that the South Bay experiences consistently worse water quality.
+4.2 Do outlet beaches fail more?
+Initially, I expected beaches near river, lagoon, or storm-drain outlets to have higher bacteria levels because these outlets carry runoff into the ocean. However, only 22.4% of samples near outlets exceeded the safety standard, compared to 62.9% of samples not near outlets. This result is largely influenced by the South Bay, where only 125 of the 9,318 samples were classified as being near an outlet. When excluding the South Bay, the difference was much smaller, with 17.4% of outlet samples exceeding the standard compared to 19.4% of non-outlet samples, suggesting that being near an outlet does not have as large of an effect as I originally expected.
+4.3 How long after rain until beaches are back to normal?
+One of the most important findings was that a return to normal bacteria levels does not necessarily mean that the water is safe. Outside the South Bay, approximately 27–29% of samples exceeded the safety standard between 4 and 14 days after rainfall, compared to 15.9% after at least 31 days without significant rainfall. Both geographic areas only returned to within five percentage points of their normal dry-weather exceedance rates after 15–30 days, while the South Bay still had a dry-weather exceedance rate of 77.3%. These findings suggest that elevated contamination may persist beyond the current 72-hour advisory, although the limited number of samples collected immediately after rainfall makes it difficult to determine exactly how long the advisory should last.
+4.4 Does the time of year matter?
+Outside the South Bay, bacteria contamination was more common during the spring than during the fall. Approximately 28.2% of samples in March and 28.6% in April exceeded the safety standard, compared to only 12.0% in October. However, the South Bay experienced exceedance rates of approximately 79–80% during both the wet and dry seasons. This suggests that seasonality is more useful for understanding water quality outside the South Bay, where contamination is less consistently elevated throughout the year.
+4.5 Which beaches are worst and best?
+The beaches with the highest percentage of samples exceeding the safety standard were concentrated along the southern portion of San Diego County. Border Field had exceedance rates between 94.6% and 98.2%, followed by Tijuana Slough at 96.0% and Imperial Beach between 89.8% and 94.4%. In comparison, Swami's had an exceedance rate of only 4.6%, while Buccaneer, Oceanside Pier, and Carlsbad had rates between approximately 6% and 8%. These differences further demonstrate why a single countywide approach may not accurately represent the contamination risks at individual beaches.
+4.6 Are samples taken when it matters?
+One of the most surprising findings was how infrequently water samples were collected immediately following rainfall. On the first and second days after significant rainfall, the county averaged only 0.5 and 0.7 samples per day, respectively, compared to 12.3 samples per day during dry weather. Additionally, no samples were collected for at least three days following each of the five largest rainfall days in the dataset. Since the project focuses on the effectiveness of the 72-hour advisory, the lack of sampling during this period makes it difficult to understand when bacteria levels peak and how quickly they decrease.
+4.7 Correlation matrix
+The correlation matrix shows that being located in the South Bay had the strongest individual relationship with bacteria levels and exceeding the safety standard, with correlations of 0.60 and 0.59, respectively. In comparison, all rainfall variables had correlations below 0.10 in magnitude, suggesting that rainfall alone had a relatively weak linear relationship with contamination in the available data. Latitude and longitude were also highly correlated at -0.97, while South Bay location and latitude had a correlation of -0.76, demonstrating that several geographic variables capture similar information.
+5. Predictive models
+5.1 Why these predictors
+I chose five predictors for both models: South Bay location, proximity to an outlet, days since significant rainfall, total rainfall over the previous three days, and month. I expected higher bacteria levels in the South Bay due to ongoing sewage contamination near the Tijuana River and higher levels near outlets because of runoff entering the ocean. I also expected bacteria levels to decrease as more time passed after rainfall, increase with greater amounts of recent rainfall, and generally be higher during the spring than the fall. Most of these expectations were supported by the models, except for proximity to an outlet, which did not have a clear relationship with bacteria levels after accounting for the other predictors. One possible explanation is the limited number of samples collected near outlets immediately following rainfall, when runoff would be expected to have the greatest impact.
+5.2 Model 1: Bacteria level (regression)
+The first model predicts bacteria levels using a log10 scale. Holding the other predictors fixed, being located in the South Bay is associated with an increase of 1.25 log10 units, meaning predicted bacteria levels are approximately 18 times higher than outside the South Bay. Each additional inch of rainfall over the previous three days is associated with an increase of 0.56 log10 units, or approximately 3.6 times the predicted bacteria level.
 
-✏️ The problem:
+Holding the other predictors fixed, each additional day since rainfall is associated with a decrease of 0.0008 log10 units in predicted bacteria levels, which is approximately a 0.2% decrease in bacteria levels per day. This is a relatively small decrease compared to the relationship between bacteria levels and geographic location.
 
-✏️ The data:
+The model has an R-squared of 0.38, meaning that approximately 38% of the variation in log-transformed bacteria levels is explained by the selected predictors. The RMSE of 0.78 log10 units represents an error of approximately a factor of six when converted back to the original scale. While the model helps identify general patterns in contamination, it is not accurate enough to determine the exact bacteria level at a beach on a given day.
+5.3 Model 2: Above 1,413 yes/no (linear probability model)
+The second model predicts the probability that a water sample will exceed the safety standard of 1,413 DNA copies per 100 mL. Holding the other predictors fixed, South Bay beaches are 60.6 percentage points more likely to exceed the safety standard than beaches outside the South Bay. Holding the other predictors fixed, each additional inch of rain in the previous three days is associated with a 26.7 percentage point increase in the probability of exceeding the safety standard.
 
-✏️ Finding 1 (with a number):
+Overall, Model 2 correctly classified 80.2% of samples using a probability cutoff of 0.5, compared to 57.4% by always predicting above the safety standard. However, the R-squared values of 0.38 for Model 1 and 0.37 for Model 2 show that much of the variation remains unexplained. Both models were evaluated using the same data they were trained on, so they may not perform as well on new samples.
 
-✏️ Finding 2 (with a number):
+Another limitation of the linear probability model is that predicted probabilities can fall outside the range of zero to one. In this model, 16 predictions, or approximately 0.1% of all observations, exceeded one, while none fell below zero. Although this affected only a small percentage of observations, it demonstrates why a different classification model could be more appropriate in the future.
+5.4 Predictions for three days the manager would ask about
+For a beach outside the South Bay two days after half an inch of rainfall in April, the models predicted a bacteria level of 1,605 DNA copies per 100 mL and a 41.6% chance of exceeding the safety standard, although only five similar samples were available. For a beach outside the South Bay after 30 dry days in October, the predicted bacteria level decreased to 362 copies, with an 11.0% chance of exceeding the standard. In comparison, a South Bay beach after 112 dry days in July still had a predicted bacteria level of 9,400 copies and a 77.8% chance of exceeding the standard. These scenarios demonstrate how the models could help the manager identify higher-risk conditions and prioritize testing, but they should not be used independently to determine whether the water is safe.
+6. Findings and recommendations
+Answer to the descriptive statement
+Based on my analysis, I believe San Diego County should reconsider whether a single 72-hour rainfall advisory is appropriate for every beach. Outside the South Bay, the percentage of samples exceeding the safety standard remained elevated between 4 and 14 days after rainfall compared to extended periods of dry weather. This suggests that the risk of contamination does not necessarily return to normal immediately after the current advisory ends.
 
-✏️ Finding 3 (with a number):
+However, the South Bay presents a different problem. With approximately 79.5% of all samples and 77.3% of samples during extended dry periods exceeding the safety standard, rainfall is clearly not the only factor associated with contamination. Extending a rainfall advisory alone would not adequately address the ongoing water-quality issues in this area.
 
-✏️ What the models can and cannot predict:
+Although the findings support reconsidering the current approach, I would not recommend immediately replacing the 72-hour rule with a specific number of days. The lack of samples collected immediately after rainfall makes it difficult to determine an appropriate advisory length. More testing is needed before making a change that could affect public health.
+What the models add
+The predictive models provide additional insight into how geographic location, rainfall, and season relate to bacteria contamination. The classification model correctly identified approximately 80% of historical samples, demonstrating that these variables can help distinguish between higher-risk and lower-risk conditions.
 
-✏️ What I recommend:
+The models also reinforce the importance of separating the South Bay from the rest of San Diego County. Even after accounting for rainfall, season, and proximity to an outlet, being located in the South Bay was associated with substantially higher bacteria levels and a greater probability of exceeding the safety standard.
 
----
+However, the models should be used as a tool to support the county's decisions rather than replace actual water testing. Predicting a lower probability of contamination does not guarantee that a beach is safe, especially given the amount of variation that remains unexplained.
+What the manager should do next
+My first recommendation is to increase water sampling during the first three days following significant rainfall. Only 3% of the samples in this analysis were collected within the current 72-hour advisory period, making it difficult to evaluate whether the rule is effective. Increasing sampling during and immediately after this period would provide a better understanding of how quickly bacteria levels return to normal.
 
-## 1. Business problem
-> Goes here: the setting (who, what decision), all three problem statements (Claude pastes them from your proposal, word for word), and which two this report takes up (descriptive and predictive).
+My second recommendation is to evaluate separate advisory approaches for the South Bay and the rest of San Diego County. The consistently high bacteria levels in the South Bay suggest that contamination in this area requires an approach that considers more than just recent rainfall.
 
-✏️ The setting, 2-4 sentences (who is the beach-program manager, what decision they make about posting warnings, what the 72-hour rule is, why it matters to surfers and swimmers):
+My third recommendation is to evaluate whether advisory lengths should differ by beach, season, and rainfall amount. Rather than assuming every beach responds to rainfall in the same way, the county could use historical contamination patterns to identify areas that require additional monitoring before warnings are lifted.
 
-✏️ One sentence saying this report takes up the descriptive and predictive statements, and the prescriptive one is for later (Section 8):
+Finally, I recommend using predictive models to help prioritize where and when samples should be collected. Although the current models are not accurate enough to independently determine whether the ocean is safe, they could help the county allocate its testing resources toward beaches and conditions associated with higher contamination risks.
+7. Limitations
+There are several limitations to this analysis that should be considered before using the findings to make changes to San Diego County's current beach advisory policies.
 
----
+First, the analysis only includes San Diego County water samples collected between May 2022 and December 2025. Additionally, all rainfall data came from a single weather station at San Diego International Airport. Rainfall can vary significantly throughout the county, meaning that the recorded rainfall may not accurately represent the conditions at every beach.
 
-## 2. Data
-> Goes here: one paragraph on where the data come from, what one row is, how big it is and what it covers. Claude adds a table of the key variables from the codebook.
-> Numbers you can use: state file 631,235 rows x 81 columns (downloaded 2026-11-30); kept 14,643 samples at 78 stations, May 5, 2022 to Dec 31, 2025; one row = one water sample; rainfall: 1,553 days at San Diego International Airport (NOAA station USW00023188); test method ddPCR, standard 1,413 DNA copies per 100 mL; 9,318 samples (14 stations) on the South Bay shoreline, 5,325 elsewhere.
+Second, the limited number of samples collected immediately after rainfall is one of the largest limitations of the project. Only 433 samples were collected within 72 hours of significant rainfall, and sampling was particularly limited during the first two days. As a result, the data may not fully capture peak contamination levels or how quickly bacteria levels decrease after a storm. The dataset also does not include records of when actual beach warnings were posted or lifted, preventing a direct evaluation of past advisory decisions.
 
-✏️ Data paragraph (source, what a row is, size, dates covered, how rain was joined):
+There are also limitations related to how bacteria levels were measured and recorded. A total of 1,639 samples were recorded as 375 copies or less, while 21 samples had capped bacteria levels, meaning their exact values were unknown. Every observation was also labeled as having unknown data quality by the state. Although these observations were retained, their measurement limitations should be considered when interpreting the results. Additionally, the classification of beaches near outlets was created manually, which introduces the possibility of misclassification.
 
----
+Finally, this analysis identifies relationships between variables rather than establishing cause and effect. Other factors, such as sewage discharges, ocean currents, tides, and local runoff, could help explain bacteria levels but were not included in the models. Both predictive models were also evaluated using the same observations they were trained on, meaning their performance on new data has not yet been established.
+8. Next steps
+In BUAN 381, I would like to build on this project by testing both predictive models using water samples collected in 2026 that were not included in the original analysis. This would provide a better understanding of how accurately the models perform on new observations. I would also like to explore other classification methods, such as logistic regression, to address the limitations of the linear probability model.
 
-## 3. Preparing the data
-> Goes here: only the cleaning decisions that matter, each with its reason and its effect on the row count. Full list goes in Appendix B automatically.
-> Decisions that matter (from the wrangling log):
->   - Step 1: kept San Diego County enterococcus samples tested by ddPCR, 2022-05-05 to 2025-12-31: 631,235 rows -> 14,643.
->   - Steps 5-6: 1,639 results recorded as "375 or less" and 21 capped results were kept as recorded and flagged (no rows dropped).
->   - Step 10: bacteria put on a log10 scale because results are very skewed (0 to 4,000,000).
->   - Step 12: airport rainfall joined by date; every sample matched (0 missing).
->   - Steps 14-16: South Bay yes/no (14 stations), beach names and outlet yes/no added from a lookup table you approved.
->   - Step 17: every row is marked "Unknown data quality" by the state; all kept.
->   - Result: no rows were dropped after step 1; 0 missing values.
+Additionally, incorporating rainfall data from multiple weather stations, sewage discharge records, ocean currents, and tidal conditions could help explain more of the variation in bacteria levels. Collecting more observations immediately after rainfall would also improve the ability to evaluate the current 72-hour advisory.
 
-✏️ For 3-5 of these: what you decided, why, and what it did to the row count:
+The next stage of this project would address the prescriptive problem statement by determining how long beach advisories should remain posted following significant rainfall. The objective would be to minimize unnecessary advisory days while keeping the percentage of unposted days with bacteria levels above the safety standard below 5% and remaining within the county's sampling capacity.
 
----
+To complete this analysis, I would need historical records of when warnings were posted and lifted at individual beaches, along with more frequent water-quality measurements. This would allow me to compare alternative advisory policies and evaluate whether they could improve beach access without increasing public health risks.
 
-## 4. Exploratory analysis
-> Organized by sub-question. For each figure: say what it shows, with numbers. Your "What I found" words from the exploration are below; turn each into 2-4 sentences. Claude places the figure and writes "Figure N" where you refer to it.
+Executive summary
+233 words — within the 250-word limit.
 
-### 4.1 How often do samples fail, and where? (South Bay vs rest of county)
-> Your words on file: "over hald do fail" / "south bay isnt usually safe to swim in"
-> Numbers: 57.4% of 14,643 samples above 1,413 (8,406); median 2,165. South Bay 79.5% (9,318; median 7,173) vs rest of county 18.7% (5,325; median 449).
+San Diego County currently recommends avoiding the ocean for 72 hours following significant rainfall. This project examines whether that advisory accurately reflects bacteria contamination across different beaches and whether historical data can help the county make more informed decisions.
 
-✏️
+The analysis uses 14,643 water samples collected across 78 sampling stations in San Diego County between May 2022 and December 2025, combined with daily rainfall data from San Diego International Airport.
 
-### 4.2 Do outlet beaches fail more? (Figure: outlets)
-> Your words on file: "outlets dont have as huge as an efefct as south bay"
-> Numbers: overall 22.4% of outlet samples (1,989) vs 62.9% non-outlet (12,654); only 125 of 9,318 South Bay samples are at an outlet; outside the South Bay 17.4% (1,864) vs 19.4% (3,461).
+Three main findings emerged. First, geographic location had a strong relationship with contamination, with 79.5% of South Bay samples exceeding the safety standard compared to 18.7% outside the South Bay. Second, outside the South Bay, approximately 27–29% of samples exceeded the standard between 4 and 14 days after rainfall, compared to 15.9% after extended dry periods. Third, only 3% of samples were collected within 72 hours of significant rainfall, limiting the ability to evaluate the current advisory.
 
-✏️
+Two predictive models were developed to estimate bacteria levels and the probability of exceeding the safety standard. The classification model correctly classified 80.2% of historical samples, although neither model was tested on new data.
 
-### 4.3 How long after rain until beaches are back to normal? (Figure: return to normal by area)
-> Your words on file: "lots of water isnt safe to begin with" / "it might take longer for areas to go back to normal"
-> Numbers: rest of county 27-29% above 1,413 for 4-14 days after rain (912) vs 15.9% after 31+ dry days (3,570); South Bay 85-92% vs 77.3% (6,130). Each back within 5 points of its dry rate only at 15-30 days. Only 433 samples (3.0%) within 72 hours of rain.
-
-✏️
-
-### 4.4 Does the time of year matter? (Figure: by month)
-> Your words on file: "spring is worse than fall if you arent in the south bay"
-> Numbers: outside the South Bay, March 28.2% (234) and April 28.6% (521) vs October 12.0% (574); South Bay about 79-80% in both wet and dry season.
-
-✏️
-
-### 4.5 Which beaches are worst and best? (Figure: beaches ranked)
-> Your words on file: "those areas are the wore"
-> Numbers: Border Field 94.6-98.2%, Tijuana Slough 96.0%, Imperial Beach 89.8-94.4%; lowest with 30+ samples: Swami's 4.6%, Buccaneer, Oceanside Pier and Carlsbad 6-8%.
-
-✏️
-
-### 4.6 Are samples taken when it matters? (Figure: sampling after rain)
-> Your words on file: "they dont test when it matters most for this project"
-> Numbers: 0.5 and 0.7 samples per day on days 1 and 2 after rain vs 12.3 in dry weather; no samples for at least 3 days after each of the 5 wettest days.
-
-✏️
-
-### 4.7 Correlation matrix (Figure: heat map)
-> Numbers: south_bay correlates 0.60 with log10 bacteria and 0.59 with above 1,413; every rain variable under 0.1; latitude and longitude -0.97; south_bay and latitude -0.76.
-
-✏️ 2-3 sentences on what the heat map shows:
-
----
-
-## 5. Predictive models
-> Claude adds: both fitted equations, the estimate tables, the fit numbers, the classification table, the three model figures and the scenario table, all built from output/tables.
-> Predictors (same in both): South Bay, at an outlet, days since rain, rain in the previous 3 days, month (compared with January). All 14,643 rows; no rows left out.
-
-### 5.1 Why these predictors
-> Your expected directions (on file, written before fitting): a higher, "higher becaue te tijuana sewage runs off there"; b higher, "yes the outlet runs more ewege and bacteria into the ocean"; c lower, "water clears over time"; d higher, "rain washes stuff in"; e higher in spring, "more rain then". Outlets came out with no clear effect; your explanation: "theres not enough outlet data directly after it rains..."
-
-✏️ 3-5 sentences: why you chose these five, what you expected, which came out as expected, and why outlets didn't:
-
-### 5.2 Model 1: bacteria level (regression)
-> Your interpretation sentence on file (#3): "Holding the other predictors fixed, each additional day since rainfall is associated with a decrease of 0.0008 log10 units in predicted bacteria levels, which is approximately a 0.2% decrease in bacteria levels per day."
-> Numbers: R-squared 0.38; RMSE 0.78 log10 units (about a factor of 6); South Bay +1.25 log10 units; rain +0.56 per inch.
-
-✏️ What each slope means (use your sentence above, add South Bay and rain) and how well it fits:
-
-### 5.3 Model 2: above 1,413 yes/no (linear probability model)
-> Your sentences on file (#1, #2, #4) — reuse them here.
-> Numbers: R-squared 0.37; 80.2% classified correctly (11,741 of 14,643) vs 57.4% by always guessing "above"; predictions from 0.04 to 1.13; 16 (0.1%) above 1, none below 0.
-
-✏️ What the slopes mean, how well it classifies, and the share outside 0-1:
-
-### 5.4 Predictions for three days the manager would ask about
-> Numbers: spring storm day, regular beach (2 days after 0.5 in, April): 1,605 copies, 41.6% chance above 1,413 (only 5 similar samples). Dry fall day, regular beach (30 days dry, October): 362 copies, 11.0%. Dry July day in the South Bay (112 days dry): 9,400 copies, 77.8% (607 similar samples).
-
-✏️ 2-4 sentences on what these mean for the manager:
-
----
-
-## 6. Findings and recommendations
-> Goes here: the answer to the descriptive statement (should the 72-hour rule change?), what the models add, what the manager should do or look at next. This is the most important section and it must be yours.
-
-✏️ Answer to the descriptive statement:
-
-✏️ What the models add:
-
-✏️ What the manager should do or look at next (2-4 recommendations):
-
----
-
-## 7. Limitations
-> Cover: coverage (one county, 2022-2025, one rain gauge at the airport), who/what is missing (almost no samples 1-2 days after rain; warnings actually posted are not in the data), measurement (ddPCR; 1,639 "375 or less" values; 21 capped; "Unknown data quality" on every row; outlet list made by hand), what description cannot establish (cause), and that each model was judged on the rows it was fitted to.
-
-✏️
-
----
-
-## 8. Next steps
-> Goes here: how the predictions could be tested and improved in BUAN 381 (e.g., test on 2026 samples the model hasn't seen, other model types for yes/no), and the prescriptive statement again with the decision, objective, constraint and further data needed (a record of past warning postings by beach and date).
-
-✏️
-
----
-
-## References and appendices
-> Claude fills in: data citations (state file, NOAA), Appendix A codebook, Appendix B wrangling log, Appendix C your AI-use statement (already on file).
+Based on these findings, I recommend increasing sampling immediately following rainfall, evaluating separate advisory approaches for the South Bay and the rest of the county, and using predictive models to prioritize water testing. Further analysis is necessary before determining whether the current 72-hour advisory should be replaced.

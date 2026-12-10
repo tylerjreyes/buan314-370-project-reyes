@@ -1,2 +1,16 @@
-% 01_business_problem.tex
-% Content comes from report/draft/report_draft.md (Tyler's words). Empty until the draft section is written.
+% Text: Tyler's words, verbatim from report/draft/report_draft.md (only LaTeX escaping and log10 -> log$_{10}$).
+% Additions by Claude, marked [ADDED]: figure/table/equation references and citations in parentheses, figures, tables.
+\section{Business problem}\label{sec:problem}
+\subsection*{Setting}
+San Diego County's Beach and Bay Water Quality Monitoring Program is responsible for monitoring bacteria levels and determining when warnings should be posted or lifted at local beaches. The county currently recommends that people avoid entering the ocean for 72 hours following significant rainfall because runoff can introduce bacteria and other contaminants into the water \citep{sdc_dehq_summary}. As someone who surfs in San Diego, I wanted to understand whether this rule accurately reflects water conditions across different beaches or if certain areas remain contaminated for longer than others. Understanding these differences could help the county make more informed decisions while allowing surfers and swimmers to better understand the risks of entering the ocean.
+
+\subsection*{Problem statements}
+% [ADDED] Tyler's three statements, verbatim from documentation/proposal.md
+\textbf{Descriptive (what happened).} The San Diego County beach-program manager wants to compare bacteria levels and the percentage of samples above the state safety standard of 1,413 DNA copies per 100 mL across San Diego County beaches from May 2022 through December 2025. Each row represents one water sample, compared by month, days since rainfall of at least 0.2 inches, whether the site is near a river, lagoon, or storm-drain outlet based on county records, and whether the beach is along the South Bay shoreline (yes/no), to determine if the 72-hour warning rule should change. The South Bay shoreline includes beaches from the Mexico border to Coronado that may be affected by Tijuana River flows.
+
+\textbf{Predictive (what could happen).} Each morning before lab results come back, the San Diego County beach-program manager wants to predict bacteria levels in DNA copies per 100 mL and whether they will exceed 1,413 DNA copies per 100 mL. Using individual water samples from May 2022 through December 2025, the predictions would consider rainfall totals from the previous 1–3 days, days since rain, month, beach location, nearby outlets identified in county records, and whether the beach is along the South Bay shoreline (yes/no) to help decide whether to post or lift warnings.
+
+\textbf{Prescriptive (what should be done).} The San Diego County beach-program manager needs to decide how many days to keep warnings posted at each beach after rainfall of at least 0.2 inches, using individual water samples collected from May 2022 through December 2025. The goal is to minimize warning days when bacteria levels are below 1,413 DNA copies per 100 mL while keeping the percentage of sampled days without warnings that exceed this standard under 5\%, using the current number of weekly water samples. The recommended warning length may differ for South Bay beaches because elevated bacteria levels can also occur during dry weather.
+
+\subsection*{Scope of the report}
+This report focuses on the descriptive and predictive problem statements, while the prescriptive problem statement will be addressed as an opportunity for future analysis in Section 8.

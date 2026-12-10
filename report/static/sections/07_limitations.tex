@@ -1,2 +1,12 @@
-% 07_limitations.tex
-% Content comes from report/draft/report_draft.md (Tyler's words). Empty until the draft section is written.
+% Text: Tyler's words, verbatim from report/draft/report_draft.md (only LaTeX escaping and log10 -> log$_{10}$).
+% Additions by Claude, marked [ADDED]: figure/table/equation references and citations in parentheses, figures, tables.
+\section{Limitations}\label{sec:limits}
+There are several limitations to this analysis that should be considered before using the findings to make changes to San Diego County's current beach advisory policies.
+
+First, the analysis only includes San Diego County water samples collected between May 2022 and December 2025. Additionally, all rainfall data came from a single weather station at San Diego International Airport. Rainfall can vary significantly throughout the county, meaning that the recorded rainfall may not accurately represent the conditions at every beach.
+
+Second, the limited number of samples collected immediately after rainfall is one of the largest limitations of the project. Only 433 samples were collected within 72 hours of significant rainfall, and sampling was particularly limited during the first two days. As a result, the data may not fully capture peak contamination levels or how quickly bacteria levels decrease after a storm. The dataset also does not include records of when actual beach warnings were posted or lifted, preventing a direct evaluation of past advisory decisions.
+
+There are also limitations related to how bacteria levels were measured and recorded. A total of 1,639 samples were recorded as 375 copies or less, while 21 samples had capped bacteria levels, meaning their exact values were unknown. Every observation was also labeled as having unknown data quality by the state. Although these observations were retained, their measurement limitations should be considered when interpreting the results. Additionally, the classification of beaches near outlets was created manually, which introduces the possibility of misclassification.
+
+Finally, this analysis identifies relationships between variables rather than establishing cause and effect. Other factors, such as sewage discharges, ocean currents, tides, and local runoff, could help explain bacteria levels but were not included in the models. Both predictive models were also evaluated using the same observations they were trained on, meaning their performance on new data has not yet been established.

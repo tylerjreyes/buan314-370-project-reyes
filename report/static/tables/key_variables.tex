@@ -1,0 +1,18 @@
+\begin{table}[htbp]\centering\small
+\caption{Key variables (from the codebook, Appendix~\ref{app:codebook}). One row is one water sample; 14,643 rows.}
+\label{tab:keyvars}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.1cm}>{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{3.2cm}}
+\toprule
+Variable & Meaning & Units & Values or range \\
+\midrule
+\texttt{log10\_\allowbreak{}bacteria} & Enterococcus level on a log scale (numeric target) & log10 of (DNA copies per 100 mL + 1) & 0 to 6.602 \\
+\texttt{exceeds\_\allowbreak{}1413} & Above the state safety standard (yes-or-no target) & 1 = above 1,413 copies per 100 mL, 0 = not & 0 (6237), 1 (8406) \\
+\texttt{result\_\allowbreak{}copies\_\allowbreak{}100ml} & Enterococcus level in the sample & DNA copies per 100 mL & 0 to 4,000,000 \\
+\texttt{south\_\allowbreak{}bay} & On the South Bay shoreline (Mexico border to Coronado) & 1 = yes, 0 = no & 0 (5325), 1 (9318) \\
+\texttt{outlet\_\allowbreak{}nearby} & Sampling site is at an outlet, river, lagoon, creek, estuary or drain & 1 = yes, 0 = no & 0 (12654), 1 (1989) \\
+\texttt{days\_\allowbreak{}since\_\allowbreak{}rain} & Days since the last day with at least 0.2 inch of rain & days (0 = at least 0.2 in on the sample date) & 0 to 318 \\
+\texttt{rain\_\allowbreak{}prev\_\allowbreak{}3d\_\allowbreak{}in} & Total rainfall over the 3 days before the sample & inches & 0 to 1.11 \\
+\texttt{month} & Month the sample was collected & Jan to Dec (ordered) & May, Jun, Jul, Aug, Sep, Oct, Nov, Dec, Jan, Feb, Mar, Apr \\
+\bottomrule
+\end{tabular}
+\end{table}

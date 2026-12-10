@@ -1,0 +1,36 @@
+{\footnotesize
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}p{3.8cm}>{\raggedright\arraybackslash}p{1.4cm}>{\raggedright\arraybackslash}p{2.4cm}>{\raggedright\arraybackslash}p{2.8cm}>{\raggedright\arraybackslash}p{1cm}}
+\caption{Codebook: the 22 variables in the processed data (from documentation/codebook.md).}\label{tab:codebook}\\
+\toprule
+Variable & Label & Type & Units & Values or range & Missing \\
+\midrule
+\endfirsthead
+\toprule
+Variable & Label & Type & Units & Values or range & Missing \\
+\midrule
+\endhead
+\bottomrule
+\endlastfoot
+\texttt{station\_\allowbreak{}code} & Sampling station ID & text & none & 78 distinct values & 0.0\% \\
+\texttt{station\_\allowbreak{}name} & Station name as recorded by the publisher & text & none & 78 distinct values & 0.0\% \\
+\texttt{beach\_\allowbreak{}name} & Readable beach name & text & none & 75 distinct values & 0.0\% \\
+\texttt{latitude} & Latitude of the sampling site & numeric & decimal degrees (north) & 32.53 to 33.39 & 0.0\% \\
+\texttt{longitude} & Longitude of the sampling site & numeric & decimal degrees (negative = west) & -117.6 to -117.1 & 0.0\% \\
+\texttt{south\_\allowbreak{}bay} & On the South Bay shoreline (Mexico border to Coronado) & binary (0/1) & 1 = yes, 0 = no & 0 (5325), 1 (9318) & 0.0\% \\
+\texttt{outlet\_\allowbreak{}nearby} & Sampling site is at an outlet, river, lagoon, creek, estuary or drain & binary (0/1) & 1 = yes, 0 = no & 0 (12654), 1 (1989) & 0.0\% \\
+\texttt{sample\_\allowbreak{}date} & Date the water sample was collected & date & date (YYYY-MM-DD) & 2022-05-05 to 2025-12-31 & 0.0\% \\
+\texttt{sample\_\allowbreak{}datetime} & Date and time the water sample was collected & text & text, YYYY-MM-DD HH:MM & 14260 distinct values & 0.0\% \\
+\texttt{month} & Month the sample was collected & text & Jan to Dec (ordered) & May, Jun, Jul, Aug, Sep, Oct, Nov, Dec, Jan, Feb, Mar, Apr & 0.0\% \\
+\texttt{wet\_\allowbreak{}season} & Collected in the wet season (October to April) & binary (0/1) & 1 = yes, 0 = no & 0 (7461), 1 (7182) & 0.0\% \\
+\texttt{result\_\allowbreak{}copies\_\allowbreak{}100ml} & Enterococcus level in the sample & integer & DNA copies per 100 mL & 0 to 4,000,000 & 0.0\% \\
+\texttt{result\_\allowbreak{}qualifier} & Result qualifier code & text & "=", "\textless{}" or "\textgreater{}" & =, \textless{}, \textgreater{} & 0.0\% \\
+\texttt{below\_\allowbreak{}limit} & Result is below the test's limit (recorded as 375, meaning 375 or less) & binary (0/1) & 1 = yes, 0 = no & 0 (13004), 1 (1639) & 0.0\% \\
+\texttt{above\_\allowbreak{}limit} & Result is capped at the test's upper limit (true value is higher) & binary (0/1) & 1 = yes, 0 = no & 0 (14622), 1 (21) & 0.0\% \\
+\texttt{log10\_\allowbreak{}bacteria} & Enterococcus level on a log scale (numeric target) & numeric & log10 of (DNA copies per 100 mL + 1) & 0 to 6.602 & 0.0\% \\
+\texttt{exceeds\_\allowbreak{}1413} & Above the state safety standard (yes-or-no target) & binary (0/1) & 1 = above 1,413 copies per 100 mL, 0 = not & 0 (6237), 1 (8406) & 0.0\% \\
+\texttt{rain\_\allowbreak{}same\_\allowbreak{}day\_\allowbreak{}in} & Rainfall on the sample date & numeric & inches & 0 to 1.3 & 0.0\% \\
+\texttt{rain\_\allowbreak{}prev\_\allowbreak{}1d\_\allowbreak{}in} & Rainfall on the day before the sample & numeric & inches & 0 to 1.02 & 0.0\% \\
+\texttt{rain\_\allowbreak{}prev\_\allowbreak{}3d\_\allowbreak{}in} & Total rainfall over the 3 days before the sample & numeric & inches & 0 to 1.11 & 0.0\% \\
+\texttt{days\_\allowbreak{}since\_\allowbreak{}rain} & Days since the last day with at least 0.2 inch of rain & integer & days (0 = at least 0.2 in on the sample date) & 0 to 318 & 0.0\% \\
+\texttt{within\_\allowbreak{}72h\_\allowbreak{}of\_\allowbreak{}rain} & Within 3 days of at least 0.2 inch of rain & binary (0/1) & 1 = yes, 0 = no & 0 (14210), 1 (433) & 0.0\% \\
+\end{longtable}}
