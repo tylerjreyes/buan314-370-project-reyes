@@ -55,3 +55,6 @@ data/raw/safetoswim_geomeans_*.csv
 
 # RStudio project and session files
 .RDataTmp
+
+# Overleaf upload zip (rebuilt from report/static whenever needed)
+report/overleaf_report.zip
