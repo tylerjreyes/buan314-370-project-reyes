@@ -1,6 +1,6 @@
 # Data audit (raw data, before cleaning)
 
-_Written by scripts/02_audit_raw_data.R on 2026-12-09 16:45 PST. Report only: nothing was fixed, dropped or saved._
+_Written by scripts/02_audit_raw_data.R on 2026-12-10 13:33 PST. Report only: nothing was fixed, dropped or saved._
 
 - **Bacteria file:** safetoswim_geomeans_2020-present.csv, 631,235 rows x 81 columns.
 - **Project scope** (used below where marked): San Diego County (ParentProject contains "San Diego"), enterococcus, ddPCR method, 2022-05-05 to 2025-12-31: 14,643 rows at 78 stations. This is a filter for the audit only; no rows were removed from any file.
